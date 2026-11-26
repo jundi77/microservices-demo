@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Satu run eksperimen: mode autoscale + skenario beban Locust.
-#   ./scripts/run-experiment.sh scenarios/step.env cpu
+#   ./scripts/run-experiment.sh scenarios/step.env cpu      (mode: none | fixedN | cpu | memory)
 #
 # Fase: reset replika & pasang HPA -> settle -> warm-up -> pengukuran (shape STAGES) -> cool-down -> collect
 # Hasil di results/<id>/ kompatibel dengan collector Pak Roy
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 scenarios/<skenario>.env none|cpu|memory" >&2
+    echo "Usage: $0 scenarios/<skenario>.env none|fixedN|cpu|memory" >&2
     exit 2
 fi
 
@@ -53,12 +53,17 @@ locust -f "$LOCUSTFILE" --headless --host "$TARGET_URL" \
 
 export MEASUREMENT_START_EPOCH=$(date +%s)
 log "Pengukuran mulai: $MEASUREMENT_START_EPOCH"
+# CPU/RSS proses locust + keadaan host tiap 5 detik (uji: apakah load generator jadi bottleneck?)
+python3 "$ROOT/tools/host_monitor.py" "$OUT/host-monitor.csv" 5 > "$OUT/host-monitor.log" 2>&1 &
+MONITOR_PID=$!
 set +e
 locust -f "$LOCUSTFILE,$ROOT/locust/shape.py" --headless --host "$TARGET_URL" \
     --csv "$OUT/locust" --csv-full-history --html "$OUT/locust-report.html" --only-summary \
     > "$OUT/locust.log" 2>&1
 export LOCUST_RC=$?
 set -e
+kill "$MONITOR_PID" 2>/dev/null || true
+wait "$MONITOR_PID" 2>/dev/null || true
 export MEASUREMENT_END_EPOCH=$(date +%s)
 # Locust keluar dengan kode 1 bila ada request gagal; itu data, bukan error runner.
 log "Pengukuran selesai: $MEASUREMENT_END_EPOCH (locust rc=$LOCUST_RC)"
@@ -72,6 +77,9 @@ EOF
 
 kubectl -n "$NAMESPACE" get deployment,hpa -o wide > "$OUT/k8s-after.txt" 2>&1 || true
 kubectl -n "$NAMESPACE" get hpa -o yaml > "$OUT/hpa.yaml" 2>&1 || true
+# Keadaan semua pod dan kejadian terbaru (OOMKilled, Evicted, probe gagal) untuk diagnosis
+kubectl get pods -A -o wide > "$OUT/pods-after.txt" 2>&1 || true
+kubectl get events -A --sort-by=.lastTimestamp 2>/dev/null | tail -n 300 > "$OUT/events-after.txt" || true
 
 # Kejadian scale HPA selama pengukuran
 kubectl -n "$NAMESPACE" get events --field-selector reason=SuccessfulRescale -o json 2>/dev/null \

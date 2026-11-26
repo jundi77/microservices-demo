@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Pasang mode autoscale untuk SCALE_TARGETS di namespace boutique.
 #   none    replika tetap = FIXED_REPLICAS, semua HPA dihapus
+#   fixedN  replika tetap = N (mis. fixed3), semua HPA dihapus; baseline statis
 #   cpu     HPA ContainerResource cpu    (container "server"), target HPA_CPU_UTILIZATION %
 #   memory  HPA ContainerResource memory (container "server"), target HPA_MEMORY_UTILIZATION %
 #
@@ -12,11 +13,11 @@ set -euo pipefail
 . "$(dirname -- "$0")/lib.sh"
 need kubectl
 
-MODE=${1:?Usage: set-autoscale.sh none|cpu|memory}
+MODE=${1:?Usage: set-autoscale.sh none|fixedN|cpu|memory}
 DRY_RUN=${DRY_RUN:-0}
 
 case "$MODE" in
-    none)   ;;
+    none|fixed[0-9]*) ;;
     cpu)    RESOURCE=cpu;    UTILIZATION=$HPA_CPU_UTILIZATION ;;
     memory) RESOURCE=memory; UTILIZATION=$HPA_MEMORY_UTILIZATION ;;
     *) echo "Mode tidak dikenal: $MODE" >&2; exit 1 ;;
@@ -30,17 +31,17 @@ else
     echo "Hapus HPA lama di namespace $NAMESPACE"
     kubectl -n "$NAMESPACE" delete hpa -l experiment=boutique-autoscale --ignore-not-found
 
-    if [ "$MODE" = none ]; then
-        START_REPLICAS=$FIXED_REPLICAS
-    else
-        START_REPLICAS=$HPA_MIN
-    fi
+    case "$MODE" in
+        none)   START_REPLICAS=$FIXED_REPLICAS ;;
+        fixed*) START_REPLICAS=${MODE#fixed} ;;
+        *)      START_REPLICAS=$HPA_MIN ;;
+    esac
     for d in $SCALE_TARGETS; do
         kubectl -n "$NAMESPACE" scale deployment "$d" --replicas="$START_REPLICAS"
     done
 fi
 
-if [ "$MODE" != none ]; then
+if [ "$MODE" = cpu ] || [ "$MODE" = memory ]; then
     for d in $SCALE_TARGETS; do
         cat <<EOF | $APPLY
 apiVersion: autoscaling/v2

@@ -52,7 +52,7 @@ def binned(rows, column):
 def parse_stages(text):
     stages, start = [], 0
     for item in text.split():
-        duration, users = item.split(":")
+        duration, users = item.split(":")[:2]  # field ketiga (spawn_rate) dilewati
         stages.append((start, start + int(duration), int(users)))
         start += int(duration)
     return stages
