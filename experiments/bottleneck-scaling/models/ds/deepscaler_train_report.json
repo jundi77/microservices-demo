@@ -1,0 +1,19 @@
+{
+ "windows": 327,
+ "runs": [
+  "/m/train/seq_boutique-train_mix-cpu-20261121T222646Z-r1_o0.npz",
+  "/m/train/seq_boutique-train_mix-cpu-20261121T222646Z-r1_o10.npz",
+  "/m/train/seq_boutique-train_mix-cpu-20261121T222646Z-r1_o20.npz",
+  "/m/train/seq_boutique-train_mix-cpu-20261121T235000Z-r2_o0.npz",
+  "/m/train/seq_boutique-train_mix-cpu-20261121T235000Z-r2_o10.npz",
+  "/m/train/seq_boutique-train_mix-cpu-20261121T235000Z-r2_o20.npz",
+  "/m/train/seq_boutique-train_mix-keda-latency-20261122T004718Z-r1_o0.npz",
+  "/m/train/seq_boutique-train_mix-keda-latency-20261122T004718Z-r1_o10.npz",
+  "/m/train/seq_boutique-train_mix-keda-latency-20261122T004718Z-r1_o20.npz"
+ ],
+ "train_seconds": 10.0,
+ "test": "None",
+ "persistence_mae_pods": 0.07800000160932541,
+ "epochs": "5",
+ "iters": "5"
+}

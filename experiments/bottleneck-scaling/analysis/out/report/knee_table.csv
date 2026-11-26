@@ -1,0 +1,9 @@
+,knee_step,knee_burst,knee_periodic
+alloc,0.00 (n=3),0.15 (n=3),0.09 (n=3)
+cpu,0.00 (n=3),0.43 (n=3),0.08 (n=3)
+deepscaler2,0.09 (n=3),0.27 (n=3),0.17 (n=3)
+deepscaler,0.09 (n=3),0.28 (n=3),0.15 (n=3)
+pbscaler,0.24 (n=3),0.72 (n=3),0.34 (n=3)
+keda-latency,0.27 (n=3),0.42 (n=3),0.43 (n=3)
+pbscaler-fixcap,0.42 (n=3),0.72 (n=3),0.48 (n=3)
+none,0.48 (n=3),0.73 (n=3),0.69 (n=3)

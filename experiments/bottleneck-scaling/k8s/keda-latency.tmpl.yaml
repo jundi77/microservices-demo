@@ -1,0 +1,31 @@
+# Per-service latency autoscaler (simple, SLO-aware, NOT bottleneck-aware).
+# metricType Value: desired = ceil(current * p90 / target). AverageValue would divide
+# latency by replica count, which is meaningless for a latency metric.
+# Requires KEDA in the cluster (not installed yet -> plan P2).
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: ${SVC}
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+spec:
+  scaleTargetRef:
+    name: ${SVC}
+  minReplicaCount: ${MIN_REPLICAS}
+  maxReplicaCount: ${MAX_REPLICAS}
+  pollingInterval: ${KEDA_POLLING_S}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      name: keda-${SVC}
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: ${HPA_SCALE_DOWN_WINDOW}
+  triggers:
+  - type: prometheus
+    metricType: Value
+    metadata:
+      serverAddress: ${PROMETHEUS_URL}
+      threshold: "${KEDA_P90_TARGET_MS}"
+      # clamp_min: an idle service has NaN p90; treat as 0 so it can scale in
+      query: clamp_min(histogram_quantile(0.90, sum by (le) (rate(response_latency_ms_bucket{namespace="${NS}",direction="inbound",srv_port!="4191",app="${SVC}"}[1m]))), 0) or vector(0)

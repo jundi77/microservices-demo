@@ -1,0 +1,15 @@
+# One pod budget for every mode (HPA and KEDA cannot see replica_guard).
+# Pods beyond the quota are refused at creation; the refusal shows as
+# FailedCreate events on the ReplicaSet, which collect.sh keeps in k8s-after.txt.
+# CAUTION: counts ALL pods in $NS. Do not apply in a namespace shared with other
+# experiments (plan: open question on NAMESPACE=default).
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: bottleneck-pod-budget
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+spec:
+  hard:
+    pods: "${QUOTA_PODS}"

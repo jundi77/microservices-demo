@@ -1,0 +1,16 @@
+mode,normal,presale,sale,aftermath
+cpu,0.0,0.0,0.238,0.0
+alloc,0.0,0.0,0.242,0.0
+keda-latency,0.0,0.0,0.53,0.0
+deepscaler2,0.0,0.0,0.56,0.0
+fixed2,0.0,0.0,0.584,0.0
+deepscaler,0.0,0.0,0.695,0.0
+keda-slo,0.0,0.0,0.777,0.369
+microscaler,0.0,0.0,0.899,0.0
+pbscaler,0.0,0.0,0.902,0.0
+microscaler-fixscore,0.0,0.0,1.0,0.0
+pbscaler-fixcap,0.0,0.0,1.0,0.0
+random,0.0,0.0,1.0,0.373
+showar,0.0,0.0,1.0,0.384
+microscaler-fixed,0.0,0.0,1.0,0.384
+none,0.0,0.0,1.0,0.383

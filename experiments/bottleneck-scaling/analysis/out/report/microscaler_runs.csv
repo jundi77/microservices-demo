@@ -1,0 +1,10 @@
+mode,rep,score,thread_crashes,bo_evaluations,action_rows,pods_mean
+microscaler,1,0.593,10,50,45,12.0
+microscaler,2,0.587,13,65,60,12.4
+microscaler,3,0.66,16,80,79,12.5
+microscaler-fixed,1,0.715,0,128,83,13.3
+microscaler-fixed,2,0.701,0,143,94,12.4
+microscaler-fixed,3,0.716,0,111,77,12.1
+microscaler-fixscore,1,0.684,0,111,72,11.4
+microscaler-fixscore,2,0.65,0,107,72,12.4
+microscaler-fixscore,3,0.652,0,99,58,12.2

@@ -1,0 +1,57 @@
+2026-11-16T22:39:24Z
+namespace/cert-manager
+namespace/default
+namespace/fairrec
+namespace/fairvpa
+namespace/fairvpa-mn
+namespace/gadget
+namespace/ingress-nginx
+namespace/kube-node-lease
+namespace/kube-public
+namespace/kube-system
+namespace/linkerd
+namespace/linkerd-viz
+namespace/local-path-storage
+namespace/monitoring
+namespace/netobserv
+namespace/netobserv-privileged
+namespace/observability
+0
+error: the server doesn't have a resource type "scaledobject"
+# default ns objects
+deployment.apps/adservice
+deployment.apps/cartservice
+deployment.apps/checkoutservice
+deployment.apps/currencyservice
+deployment.apps/emailservice
+deployment.apps/frontend
+deployment.apps/paymentservice
+deployment.apps/productcatalogservice
+deployment.apps/recommendationservice
+deployment.apps/redis-cart
+deployment.apps/shippingservice
+serviceaccount/adservice
+serviceaccount/cartservice
+serviceaccount/checkoutservice
+serviceaccount/currencyservice
+serviceaccount/default
+serviceaccount/emailservice
+serviceaccount/frontend
+serviceaccount/loadgenerator
+serviceaccount/paymentservice
+serviceaccount/productcatalogservice
+serviceaccount/recommendationservice
+serviceaccount/shippingservice
+# external metrics apiservice
+# deploy replicas
+adservice               1
+cartservice             1
+checkoutservice         1
+currencyservice         1
+emailservice            1
+frontend                1
+paymentservice          1
+productcatalogservice   1
+recommendationservice   1
+redis-cart              1
+shippingservice         1

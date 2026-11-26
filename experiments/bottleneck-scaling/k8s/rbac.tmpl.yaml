@@ -1,0 +1,43 @@
+# Minimum rights for an in-cluster scaler controller: read deployments/pods,
+# read and patch deployments/scale in ${NS} only.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bottleneck-scaler
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bottleneck-scaler
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments/scale"]
+  verbs: ["get", "patch", "update"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bottleneck-scaler
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bottleneck-scaler
+subjects:
+- kind: ServiceAccount
+  name: bottleneck-scaler
+  namespace: ${NS}

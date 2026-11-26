@@ -1,0 +1,228 @@
+{
+ "A": {
+  "k_requests_per_action": 1.392,
+  "max_abs_err_pct": 1.2,
+  "frontend_server_over_client": 1.255
+ },
+ "B": {
+  "frontend_req_per_user_s": 0.3195,
+  "ranking": {
+   "frontend": {
+    "V": 1.0,
+    "D_ms": 1.78,
+    "N_sat_users": 352.27
+   },
+   "currencyservice": {
+    "V": 3.35,
+    "D_ms": 0.45,
+    "N_sat_users": 412.39
+   },
+   "recommendationservice": {
+    "V": 0.62,
+    "D_ms": 1.49,
+    "N_sat_users": 682.42
+   },
+   "productcatalogservice": {
+    "V": 4.56,
+    "D_ms": 0.16,
+    "N_sat_users": 850.57
+   },
+   "adservice": {
+    "V": 0.58,
+    "D_ms": 1.25,
+    "N_sat_users": 1284.75
+   }
+  }
+ },
+ "C": {
+  "n_points": 45019,
+  "u_bin_where_median_throttle_ge_0_1": {
+   "frontend": "(0.4, 0.5]",
+   "recommendationservice": "(0.4, 0.5]",
+   "currencyservice": "(0.5, 0.6]"
+  }
+ },
+ "D": {
+  "cpu": {
+   "runs": 45,
+   "rec_zero_mean": 0.047,
+   "rec_zero_max": 0.691,
+   "fe_zero_mean": 0.002,
+   "runs_any_outage": 10
+  },
+  "fixed10": {
+   "runs": 3,
+   "rec_zero_mean": 0.0,
+   "rec_zero_max": 0.0,
+   "fe_zero_mean": 0.0,
+   "runs_any_outage": 0
+  },
+  "memory": {
+   "runs": 41,
+   "rec_zero_mean": 0.285,
+   "rec_zero_max": 0.82,
+   "fe_zero_mean": 0.0,
+   "runs_any_outage": 25
+  },
+  "none": {
+   "runs": 44,
+   "rec_zero_mean": 0.251,
+   "rec_zero_max": 0.778,
+   "fe_zero_mean": 0.004,
+   "runs_any_outage": 25
+  }
+ },
+ "F_lag_decomposition": [
+  {
+   "svc": "currencyservice",
+   "new_size": 2,
+   "decided_s": 314,
+   "ready_s": 349,
+   "startup_s": 35
+  },
+  {
+   "svc": "recommendationservice",
+   "new_size": 2,
+   "decided_s": 404,
+   "ready_s": 439,
+   "startup_s": 35
+  },
+  {
+   "svc": "frontend",
+   "new_size": 3,
+   "decided_s": 419,
+   "ready_s": 439,
+   "startup_s": 20
+  },
+  {
+   "svc": "currencyservice",
+   "new_size": 4,
+   "decided_s": 509,
+   "ready_s": 529,
+   "startup_s": 20
+  },
+  {
+   "svc": "frontend",
+   "new_size": 4,
+   "decided_s": 509,
+   "ready_s": 529,
+   "startup_s": 20
+  },
+  {
+   "svc": "productcatalogservice",
+   "new_size": 2,
+   "decided_s": 509,
+   "ready_s": 529,
+   "startup_s": 20
+  },
+  {
+   "svc": "recommendationservice",
+   "new_size": 3,
+   "decided_s": 509,
+   "ready_s": 559,
+   "startup_s": 50
+  },
+  {
+   "svc": "productcatalogservice",
+   "new_size": 3,
+   "decided_s": 524,
+   "ready_s": 559,
+   "startup_s": 35
+  },
+  {
+   "svc": "recommendationservice",
+   "new_size": 4,
+   "decided_s": 524,
+   "ready_s": 589,
+   "startup_s": 65
+  },
+  {
+   "svc": "cartservice",
+   "new_size": 2,
+   "decided_s": 539,
+   "ready_s": 589,
+   "startup_s": 50
+  },
+  {
+   "svc": "productcatalogservice",
+   "new_size": 4,
+   "decided_s": 554,
+   "ready_s": 589,
+   "startup_s": 35
+  }
+ ],
+ "F": {
+  "phases": [
+   {
+    "phase": "normal+presale",
+    "windows": 8,
+    "viol_1min": 0.0,
+    "p95_med": 18.0,
+    "pods": 12.279,
+    "viol_per_second": 0.096
+   },
+   {
+    "phase": "doors+peak",
+    "windows": 4,
+    "viol_1min": 0.5,
+    "p95_med": 240.0,
+    "pods": 21.166,
+    "viol_per_second": 0.567
+   },
+   {
+    "phase": "decay+2nd wave",
+    "windows": 5,
+    "viol_1min": 0.0,
+    "p95_med": 115.0,
+    "pods": 24.5,
+    "viol_per_second": 0.193
+   },
+   {
+    "phase": "aftermath",
+    "windows": 4,
+    "viol_1min": 0.0,
+    "p95_med": 28.5,
+    "pods": 21.522,
+    "viol_per_second": 0.042
+   }
+  ],
+  "lag": {
+   "frontend": {
+    "before": 3,
+    "max": 4,
+    "reached_at_s": 529,
+    "lag_s": 49
+   },
+   "recommendationservice": {
+    "before": 2,
+    "max": 4,
+    "reached_at_s": 589,
+    "lag_s": 109
+   },
+   "currencyservice": {
+    "before": 2,
+    "max": 4,
+    "reached_at_s": 529,
+    "lag_s": 49
+   },
+   "productcatalogservice": {
+    "before": 1,
+    "max": 4,
+    "reached_at_s": 589,
+    "lag_s": 109
+   },
+   "cartservice": {
+    "before": 1,
+    "max": 3,
+    "reached_at_s": 739,
+    "lag_s": 259
+   }
+  },
+  "peak_users": 412,
+  "none_p95_at_peak_interp_ms": 364,
+  "cpu_p95_steady_peak_ms": 150.0,
+  "replica_seconds": 23302.0,
+  "max_pods": 25.0,
+  "rec_restarts": 4.0
+ }
+}

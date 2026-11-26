@@ -1,0 +1,16 @@
+mode,first_up,flash_p90,steady_p90
+cpu,49.0,220.0,200.0
+alloc,,200.0,180.0
+keda-latency,40.0,1100.0,220.0
+deepscaler2,105.0,600.0,250.0
+fixed2,,260.0,270.0
+deepscaler,101.0,1500.0,240.0
+keda-slo,46.0,1100.0,280.0
+microscaler,109.0,1200.0,910.0
+pbscaler,52.0,1900.0,320.0
+microscaler-fixscore,18.0,1300.0,920.0
+pbscaler-fixcap,42.0,1600.0,330.0
+random,484.0,1900.0,1300.0
+showar,150.0,1000.0,1300.0
+microscaler-fixed,118.0,950.0,730.0
+none,,660.0,580.0

@@ -1,0 +1,5 @@
+mode,runs,rec_zero_mean,rec_zero_max,fe_zero_mean,runs_any_outage
+cpu,45,0.047,0.691,0.002,10
+fixed10,3,0.0,0.0,0.0,0
+memory,41,0.285,0.82,0.0,25
+none,44,0.251,0.778,0.004,25

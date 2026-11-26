@@ -1,0 +1,24 @@
+# PBScaler + its bundled baselines (SHOWAR, MicroScaler, random) with the Linkerd wrapper.
+# Build context = a staging dir made by scripts/build-images.sh:
+#   upstream/  <- WHU-AISE/PBScaler @ 83820c5 (unchanged)
+#   scalers/   <- ../scalers (wrapper, linkerd_promql, replica_guard)
+#   model/     <- RandomForestClassify.model trained on this cluster (plan P3)
+# geatpy 2.7.0 needs Python <= 3.10. Upstream requirements.txt is not used verbatim:
+# it has a corrupted line ("~andas==1.4.3") and torch/torch_geometric that only the
+# RL experiments import. Versions below are upstream's pins, except joblib 1.1.0 -> 1.1.1
+# (upstream pins are unsatisfiable: scikit-learn 1.2.1 requires joblib>=1.1.1).
+FROM python:3.9-slim
+RUN pip install --no-cache-dir \
+      geatpy==2.7.0 joblib==1.1.1 kubernetes==23.3.0 networkx==2.8.4 numpy==1.22.2 \
+      pandas==1.5.3 requests==2.28.1 schedule==1.1.0 scikit_learn==1.2.1 scipy==1.8.1 \
+      matplotlib==3.5.1 bayesian_optimization==1.2.0 simple_pid==1.0.1 more_itertools==8.12.0 \
+      scikit_opt==0.6.6
+# geatpy's compiled core links OpenMP; python:3.9-slim lacks it
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY upstream/ /upstream/
+COPY scalers/ /app/
+COPY model/ /model/
+ENV PBSCALER_SRC=/upstream PBS_MODEL=/model/RandomForestClassify.model MPLBACKEND=Agg
+# GA.evolve() calls ea.trcplot(); with Agg it writes a file instead of opening a window
+CMD ["python", "run_pbscaler.py"]

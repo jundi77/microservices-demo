@@ -1,0 +1,310 @@
+<title>Boutique Pilot Analysis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~70ch) with full-width figures; findings list up front, evidence sections after. */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --fg: #1b2230; --muted: #5b6475; --line: #dde1e8;
+  --accent: #2a5fc4; --ok: #237a4b; --warn: #a86400; --bad: #b3361b;
+  --display: "IBM Plex Serif", Georgia, serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa3b3; --line: #2c3441;
+  --accent: #7fa6ef; --ok: #5cc28a; --warn: #e2a64a; --bad: #ef7a5c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --fg: #e4e8ef; --muted: #9aa3b3; --line: #2c3441;
+  --accent: #7fa6ef; --ok: #5cc28a; --warn: #e2a64a; --bad: #ef7a5c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+header { display: grid; gap: 8px; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 600 2rem/1.2 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 1.35rem/1.3 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.4 var(--body); margin: 0; }
+p, li { max-width: 70ch; margin: 0; }
+section { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); }
+ul, ol { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+code, .mono { font-family: var(--mono); font-size: .86em; }
+.lede { color: var(--muted); }
+.findings { list-style: none; padding: 0; gap: 10px; }
+.findings li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; max-width: none; }
+.findings li > div { min-width: 0; display: grid; gap: 4px; }
+.tag { font: 500 11px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px;
+  border-radius: 3px; border: 1px solid currentColor; align-self: start; white-space: nowrap; }
+.t-measured { color: var(--ok); } .t-inferred { color: var(--warn); } .t-corrects { color: var(--bad); }
+.tw { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+td.hi { color: var(--bad); font-weight: 600; }
+figure { margin: 0; display: grid; gap: 6px; }
+figure img { background: #fff; border: 1px solid var(--line); border-radius: 6px; width: 100%; height: auto; }
+figcaption { font-size: 13px; color: var(--muted); max-width: 75ch; }
+.note { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
+.files { font: 13px/1.7 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 14px; overflow-x: auto; white-space: pre; }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Online Boutique · kind on 8 vCPU · Linkerd · updated 2026-11-23</div>
+  <h1>Boutique Pilot Analysis</h1>
+  <p class="lede">Results of the scaler comparison under a 20-pod budget (13 modes × 3 runs on the Black Friday scenario, 6 modes on three knee scenarios), followed by the pilot analysis of 17 November (sections A–H), which is kept as written apart from marked corrections.</p>
+</header>
+
+<section>
+  <h2>Comparison under a 20-pod budget (2026-11-21 to 11-23)</h2>
+  <p>Every mode gets the same 20 pods over the 10 scalable services (1–4 replicas each; quota = 20 + redis-cart + controller pod), the same tolerant probes (timeout 5 s, liveness 6 failures, readiness 3), and the same score: <b>share of requests that fall in 1-minute windows where client (Locust) p90 exceeds 200 ms</b>. Runs are shuffled per batch with a fixed seed. Training runs for PBScaler and DeepScaler use a separate scenario and are never scored.</p>
+  <figure><img src="figs/campaign_black_sale.png" alt="Horizontal bars of median violation share per mode on the Black Friday scenario with the three runs as dots. CPU HPA 0.16 and alloc 0.17 lowest; keda-latency 0.36; fixed2 0.39; deepscaler 0.47; keda-slo 0.57; microscaler 0.59; pbscaler 0.60; microscaler-fixscore 0.65; random 0.70; showar and microscaler-fixed 0.71; none 0.73.">
+  <figcaption>Black Friday scenario, 3 runs per mode. Bar = median, dots = runs.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>mode</th><th>median</th><th>range</th><th>max replicas: frontend / rec / currency / prodcat</th><th>mean pods</th></tr>
+    <tr><td>CPU HPA</td><td>0.16</td><td>0.07–0.16</td><td>4 / 3 / 4 / 3</td><td>16.4</td></tr>
+    <tr><td>alloc (static, operational laws)</td><td>0.17</td><td>0.14–0.31</td><td>4 / 3 / 4 / 2</td><td>20</td></tr>
+    <tr><td>KEDA latency (per-service targets)</td><td>0.36</td><td>0.35–0.59</td><td>4 / 4 / 4 / 1</td><td>14.4</td></tr>
+    <tr><td>fixed2 (2 everywhere)</td><td>0.39</td><td>0.32–0.40</td><td>2 / 2 / 2 / 2</td><td>20</td></tr>
+    <tr><td>DeepScaler</td><td>0.47</td><td>0.29–0.49</td><td>4 / 3 / 1 / 2</td><td>17.1</td></tr>
+    <tr><td>KEDA SLO (200 ms for all)</td><td>0.57</td><td>0.44–0.66</td><td>4 / 4 / 1 / 1</td><td>13.9</td></tr>
+    <tr><td>MicroScaler as released</td><td>0.59</td><td>0.59–0.66</td><td>–</td><td>12.4</td></tr>
+    <tr><td>PBScaler</td><td>0.60</td><td>0.53–0.61</td><td>3 / 3 / 1 / 1</td><td>13.9</td></tr>
+    <tr><td>MicroScaler, crash + score fixed</td><td>0.65</td><td>0.65–0.68</td><td>–</td><td>12.2</td></tr>
+    <tr><td>random</td><td>0.70</td><td>0.57–0.71</td><td>–</td><td>18.2</td></tr>
+    <tr><td>SHOWAR</td><td>0.71</td><td>0.59–0.72</td><td>–</td><td>12.6</td></tr>
+    <tr><td>MicroScaler, crash fixed</td><td>0.71</td><td>0.70–0.72</td><td>–</td><td>12.4</td></tr>
+    <tr><td>none</td><td class="hi">0.73</td><td>0.70–0.73</td><td>1 / 1 / 1 / 1</td><td>10</td></tr>
+  </table></div>
+  <p class="note">Replica columns are from the run with the median score. Per-run values: <code>analysis/out/campaign_runs.csv</code>.</p>
+  <ul class="findings">
+    <li><span class="tag t-measured">measured</span><div><h3>Placement decides the score, not pod count</h3>
+      <p>The two leaders end up with the same placement: currency 4, frontend 4, recommendation 3, productcatalog 2–3. The same 20 pods spread evenly scores 0.39.</p></div></li>
+    <li><span class="tag t-measured">measured</span><div><h3>Latency-triggered scalers miss throttled leaf services</h3>
+      <p>currencyservice and productcatalogservice answer in 1–2 ms even while throttled. KEDA SLO, SHOWAR, all three MicroScaler variants and PBScaler (all 6 of its runs) never scale them. KEDA reaches currency only with a 10 ms per-service target (2 of 3 runs).</p></div></li>
+    <li><span class="tag t-inferred">inferred</span><div><h3>Why PBScaler misses them</h3>
+      <p>Its root-cause graph is built only from calls already slower than SLO × 1.1, so a 2 ms throttled leaf never enters the PageRank step. As released it also never gives a service its 4th replica (root filter <code>count + 1 &lt; max</code>); a fixed variant is running now.</p></div></li>
+    <li><span class="tag t-corrects">corrects</span><div><h3>Single-run numbers were each mode's best case</h3>
+      <p>CPU HPA r1 0.07 (median 0.16), DeepScaler r1 0.29 (median 0.47). "Every latency scaler leaves currency at 1" and "KEDA SLO is no better than KEDA latency" are withdrawn.</p></div></li>
+  </ul>
+  <h3>Knee scenarios (1 run each)</h3>
+  <div class="tw"><table>
+    <tr><th>mode</th><th>step 100/250/400</th><th>burst 100→450 in 30 s</th><th>periodic 100↔400</th></tr>
+    <tr><td>none</td><td>0.36</td><td>0.72</td><td>0.70</td></tr>
+    <tr><td>CPU HPA</td><td>0.00</td><td>0.43</td><td>0.17</td></tr>
+    <tr><td>KEDA latency</td><td>0.33</td><td>0.42</td><td>0.43</td></tr>
+    <tr><td>alloc</td><td>0.00</td><td>0.16</td><td>0.09</td></tr>
+    <tr><td>PBScaler</td><td>0.24</td><td>0.73</td><td>0.34</td></tr>
+    <tr><td>DeepScaler</td><td>0.09</td><td>0.00</td><td>0.15</td></tr>
+  </table></div>
+  <ul>
+    <li>On the burst, CPU HPA pays its reaction lag (0.43) against the pre-placed allocation (0.16).</li>
+    <li>DeepScaler scaled currency to 4 in all three knee scenarios but never on Black Friday. Its model is worse than "keep current replicas" on held-out data (test error 0.124 vs 0.078 pods, 3 teacher runs), so these are results from an undertrained model.</li>
+    <li>PBScaler's SLO predictor (random forest, 1,734 rows): accuracy 0.86, violation recall 0.75, AUC 0.83.</li>
+  </ul>
+  <p class="note">Running now (from 2026-11-23, ~26 h): PBScaler with the cap fixed; 5 more DeepScaler teacher runs and a v2 model; DeepScaler v2 on all four scenarios × 3; knee replicates r2–r3. This section will be updated with them.</p>
+</section>
+
+<section>
+  <h2>Pilot analysis, 17 November</h2>
+  <p class="note">Sections below are from the two pilot runs and the earlier campaign. Since then: probes were made tolerant for every mode (we are the tenant), so restarts are no longer an SLO term; the primary metric is client p90 per 1-minute window; the budget is 20 pods.</p>
+</section>
+
+<section>
+  <h2>Findings</h2>
+  <p class="note">Tags: <b>measured</b> = read directly off the data; <b>inferred</b> = a mechanism consistent with the data but not observed directly; <b>corrects</b> = overturns something stated earlier in this project.</p>
+  <ul class="findings">
+    <li><span class="tag t-measured">measured</span><div><h3>The throughput plateau is a property of the load generator, not the servers</h3>
+      <p>Locust is a closed loop: each user waits for a response before thinking again. The interactive response-time law X = Nk/(Z+kR) reproduces measured throughput within 1.2 % at every load level (k = 1.39 requests per action, Z = 5.5 s). Throughput flattens because R grows, so overload stays bounded. An open-loop arrival process at the same rate would keep queues growing.</p></div></li>
+    <li><span class="tag t-measured">measured</span><div><h3>Simple operational laws predict the bottleneck order and the knee</h3>
+      <p>Visit ratios are constant across load (currency 3.4, productcatalog 4.6, recommendation 0.61 calls per frontend request). Demand × visits against each CPU limit predicts frontend saturates first at about 352 users. The latency knee measured from p95 is about 330 users.</p></div></li>
+    <li><span class="tag t-measured">measured</span><div><h3>CFS throttling begins at 40–50 % of the CPU limit, not at 100 %</h3>
+      <p>Over 45,000 one-second samples: the median throttled-period share passes 0.1 once mean per-pod CPU reaches 40–50 % of the limit. CPU HPA's target (50 % of request = 25 % of limit) sits below that, so the HPA signal fires before throttling, not after.</p></div></li>
+    <li><span class="tag t-corrects">corrects</span><div><h3>recommendationservice was down, not hidden from the HPA</h3>
+      <p>Earlier claim: "throttled but CPU HPA cannot see it". In the old campaign it had zero ready pods for 25 % (none), 29 % (memory), 5 % (cpu) and 0 % (fixed10) of loaded seconds. A dead pod reports low CPU, which is what made it look under-used.</p></div></li>
+    <li><span class="tag t-inferred">inferred</span><div><h3>Mechanism: liveness probes starved by a 10-thread Python pool</h3>
+      <p>recommendationservice serves gRPC from <code>ThreadPoolExecutor(max_workers=10)</code> and its gRPC liveness probe (1 s default timeout, 3 failures) shares that pool. Under throttling the probe queues past 1 s, the kubelet kills the pod, CrashLoopBackOff keeps it down after load falls. Go services (frontend) are not killed under the same throttling.</p></div></li>
+    <li><span class="tag t-measured">measured</span><div><h3>CPU HPA lag in the sale is dominated by pod start-up for the Python service</h3>
+      <p>After doors open, HPA decided within 29–44 s. Frontend replicas were ready about 20 s after each decision; recommendationservice took 50–65 s, with 4 restarts in the same window. One-minute windows over the SLO: 2 of 4 in doors+peak, 0 elsewhere.</p></div></li>
+    <li><span class="tag t-corrects">corrects</span><div><h3>The black_sale run did have restarts</h3>
+      <p>Reported earlier as restart-free. The restart counter rose by 4 at 559–589 s; the affected pods were deleted at scale-down, so a later pod listing hid them.</p></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>A · Closed-loop throughput</h2>
+  <figure><img src="figs/A_closed_loop.png" alt="Left: measured client throughput against users, matching the closed-loop model and falling below the no-queueing line from 300 users. Right: p50, p95 and mean latency on a log scale, crossing 200 ms between 300 and 450 users.">
+  <figcaption>Calibration run, mode none, 10 services, one replica each. The 1000-user stage is excluded (recommendationservice kill loop). Mean response time per stage is derived from Locust's cumulative counters.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>users</th><th>measured req/s</th><th>model req/s</th><th>error</th><th>mean R (ms)</th><th>p95 (ms)</th><th>frontend server / client</th></tr>
+    <tr><td>100</td><td>25.5</td><td>25.2</td><td>+1.2 %</td><td>13</td><td>18</td><td>1.25</td></tr>
+    <tr><td>200</td><td>50.2</td><td>50.0</td><td>+0.3 %</td><td>48</td><td>68</td><td>1.27</td></tr>
+    <tr><td>300</td><td>73.9</td><td>74.7</td><td>−1.0 %</td><td>64</td><td>120</td><td>1.26</td></tr>
+    <tr><td>450</td><td>106.6</td><td>107.2</td><td>−0.6 %</td><td>246</td><td class="hi">530</td><td>1.25</td></tr>
+    <tr><td>600</td><td>134.2</td><td>134.2</td><td>0.0 %</td><td>519</td><td class="hi">970</td><td>1.25</td></tr>
+    <tr><td>800</td><td>160.9</td><td>161.4</td><td>−0.3 %</td><td>1003</td><td class="hi">1400</td><td>1.26</td></tr>
+  </table></div>
+  <ul>
+    <li>k was fitted on the two lowest stages only; the other four are out-of-sample.</li>
+    <li>The frontend receives 25 % more requests than Locust records, at every load. Locust follows the 302 redirects of <code>/setCurrency</code>, <code>/cart</code> (add) and <code>/logout</code> and logs each pair as one request. Server-side rates are the ones to use for capacity.</li>
+    <li>For the paper: "users" is a closed-loop population, so p95 at N users is not comparable to an open-loop rate experiment at the same throughput. State Z and the closed-loop design explicitly.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>B · Visit ratios, CPU demand and the bottleneck order</h2>
+  <figure><img src="figs/B_demand_utilisation.png" alt="Left: CPU milliseconds per request by service against users; frontend falls from 1.8 to 1.0 after 300 users, recommendation stays near 1.4 to 1.9. Right: mean CPU as a share of the limit; frontend reaches 0.84 at 300 users, recommendation reaches 0.97 at 800.">
+  <figcaption>D = mean CPU / server-side request rate (cAdvisor and Linkerd inbound). Utilisation is relative to each container's CPU limit with one replica.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>service</th><th>visits per frontend req</th><th>CPU ms / req</th><th>limit</th><th>predicted saturation (users)</th><th>observed throttle ≥ 0.5 at</th></tr>
+    <tr><td>frontend</td><td>1.00</td><td>1.78</td><td>200m</td><td>352</td><td>300 users (0.62)</td></tr>
+    <tr><td>currencyservice</td><td>3.35</td><td>0.45</td><td>200m</td><td>412</td><td>never (max 0.19)</td></tr>
+    <tr><td>recommendationservice</td><td>0.62</td><td>1.49</td><td>200m</td><td>682</td><td>450 users (0.53)</td></tr>
+    <tr><td>productcatalogservice</td><td>4.56</td><td>0.16</td><td>200m</td><td>851</td><td>never (0.00)</td></tr>
+    <tr><td>adservice</td><td>0.58</td><td>1.25</td><td>300m</td><td>1285</td><td>never</td></tr>
+  </table></div>
+  <ul>
+    <li>Frontend is predicted and observed first. This is a mean-value prediction from loads ≤ 200 users.</li>
+    <li>Demand is load-dependent. Once frontend saturates, its CPU per request falls from 1.8 to 1.0 ms, and the Go/Node downstream services fall with it (currency 0.50 → 0.22 ms). recommendationservice (Python) does not get cheaper. A constant-demand capacity model therefore overrates the Go services' needs at high load and moves the predicted bottleneck towards recommendation. Cause not yet established; batching on shared HTTP/2 connections and GC amortisation are candidates.</li>
+    <li>currencyservice is predicted second but never throttles hard: the saturated frontend caps the arrival rate downstream. Scaling the frontend alone would expose currency and recommendation next. That is the shifting-bottleneck behaviour the bottleneck-aware scalers are supposed to handle.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>C · Throttling against mean utilisation</h2>
+  <figure><img src="figs/C_throttle_vs_util.png" alt="Median throttled-period share against mean per-pod CPU over limit. All three services stay under 0.1 below 40 percent, rise to about 0.2 to 0.3 at 50 percent and reach 0.95 near the limit.">
+  <figcaption>16 campaign runs with throttle columns plus both pilots; 1-second samples with at least one ready pod; bins with ≥ 30 samples. Dotted line: CPU HPA target expressed against the limit.</figcaption></figure>
+  <ul>
+    <li>CFS enforces the quota per 100 ms period. A 1-minute mean of 50 % hides 100 ms bursts above the limit, so throttling (and its latency) appears well before the mean reaches the limit.</li>
+    <li>recommendationservice throttles earliest (0.64 at 60–70 % of the limit): single-process Python bursts are long relative to the 100 ms period.</li>
+    <li>For the scaler comparison, a utilisation target set against the request (100m) but enforced against the limit (200m) is effectively a 25 % target. With these manifests CPU HPA is not a weak baseline; it scales early.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>D · Availability of recommendationservice</h2>
+  <figure><img src="figs/D_rec_unavailable.png" alt="Share of loaded seconds with zero ready recommendationservice pods by user bin. None and memory modes are at 17 to 20 percent even below 200 users and 60 to 90 percent above 800. CPU mode stays below 10 percent until 1500 users. fixed10 is zero everywhere.">
+  <figcaption>133 runs. The low-load bins include ramp-down periods after an outage: CrashLoopBackOff keeps the pod down for minutes after load drops.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>mode</th><th>runs</th><th>runs with an outage</th><th>mean share of seconds at 0 ready</th><th>worst run</th></tr>
+    <tr><td>none</td><td>44</td><td>25</td><td class="hi">25 %</td><td>78 %</td></tr>
+    <tr><td>memory</td><td>41</td><td>25</td><td class="hi">29 %</td><td>82 %</td></tr>
+    <tr><td>cpu</td><td>45</td><td>10</td><td>5 %</td><td>69 %</td></tr>
+    <tr><td>fixed10</td><td>3</td><td>0</td><td>0 %</td><td>0 %</td></tr>
+  </table></div>
+  <ul>
+    <li>The latency comparisons in the earlier campaign mix two regimes: a slow service and an absent one (frontend returns a page without recommendations, or fails). Per-mode p95 numbers from that campaign need this outage share next to them.</li>
+    <li>Memory-HPA did nothing for availability (29 % vs 25 % for none). CPU-HPA prevents most outages by adding pods before the kill loop starts, but not above ~1500 users, where the host itself is saturated.</li>
+    <li>For the new study: the probe settings are part of the system under test. Either keep the upstream probes and report outages as SLO violations, or add a startup probe and a longer liveness timeout for every mode alike. Changing them for one mode only would bias the comparison.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>E · Where latency accumulates</h2>
+  <figure><img src="figs/E_p95_by_service.png" alt="Server-side p95 per service on a log scale against users. Frontend grows steadily from 19 to 1800 ms. Recommendation stays under 10 ms to 300 users, then jumps to 284 ms at 450 and 927 ms at 800. Checkout and cart spike at 450 to 600 users.">
+  <figcaption>Linkerd inbound p95 per service, calibration run.</figcaption></figure>
+  <ul>
+    <li>Up to 300 users, nearly all latency is inside the frontend (143 ms of 143); downstream p95s are 1–20 ms. That is frontend CPU queueing (throttle 0.62).</li>
+    <li>From 450 users recommendationservice adds 284 ms of p95, about half the frontend's 556 ms. Product, cart and checkout pages all wait for it.</li>
+    <li>Checkout and cart p95 spike at 450–600 users and fall again at 800, without CPU throttling. One sample per stage, so treat it as a lead (redis, or checkout's fan-out queueing in the frontend), not a result.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>F · Black Friday sale under CPU HPA</h2>
+  <figure><img src="figs/F_black_sale_cpu.png" alt="Three stacked panels over 1260 seconds. Users step from 99 to 412 at 480 s. p95 jumps past 1 s between 500 and 590 s, then settles near 100 to 200 ms. Replicas: frontend and currency reach 4 by 529 s, recommendation and productcatalog by 589 s.">
+  <figcaption>Run <code>boutique-black_sale-cpu-20261116T210602Z-r1</code>; HPA min 1 / max 4, target 50 % of request; no pod budget. Replica counts are sampled every 30 s.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>phase</th><th>1-min windows</th><th>windows with p95 &gt; 200 ms</th><th>seconds with p95 &gt; 200 ms</th><th>median p95</th><th>mean pods</th></tr>
+    <tr><td>normal + pre-sale (0–480 s)</td><td>8</td><td>0</td><td>10 %</td><td>18 ms</td><td>12.3</td></tr>
+    <tr><td>doors + peak (480–690 s)</td><td>4</td><td class="hi">2</td><td class="hi">57 %</td><td>240 ms</td><td>21.2</td></tr>
+    <tr><td>decay + 2nd wave (690–1020 s)</td><td>5</td><td>0</td><td>19 %</td><td>115 ms</td><td>24.5</td></tr>
+    <tr><td>aftermath (1020–1260 s)</td><td>4</td><td>0</td><td>4 %</td><td>29 ms</td><td>21.5</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>scale-up</th><th>HPA decision</th><th>replica ready</th><th>decision → ready</th></tr>
+    <tr><td>frontend → 4</td><td>509 s</td><td>529 s</td><td>20 s</td></tr>
+    <tr><td>currencyservice → 4</td><td>509 s</td><td>529 s</td><td>20 s</td></tr>
+    <tr><td>recommendationservice → 3</td><td>509 s</td><td>559 s</td><td>50 s</td></tr>
+    <tr><td>recommendationservice → 4</td><td>524 s</td><td>589 s</td><td class="hi">65 s</td></tr>
+    <tr><td>productcatalogservice → 4</td><td>554 s</td><td>589 s</td><td>35 s</td></tr>
+  </table></div>
+  <figure><img src="figs/F_hpa_signal.png" alt="HPA input signal (CPU over request) and throttled-period share over time for frontend and recommendation. Both signals cross 0.5 before throttling rises; recommendation throttling peaks near 0.6 at 560 to 590 s.">
+  <figcaption>The HPA's input crosses its target before throttling starts. The dips at 440–500 s are new pods joining (CPU divided over more replicas).</figcaption></figure>
+  <ul>
+    <li>At the steady peak (600–690 s) CPU HPA held p95 at a median of 150 ms. Mode none at 412 users would be about 364 ms (interpolated from the calibration run).</li>
+    <li>Readiness is observed at a 30-s scrape, so each start-up figure is an upper bound with 30 s resolution. The gap between frontend (≤ 20 s) and recommendationservice (50–65 s) is larger than that resolution.</li>
+    <li>Per-second p95 is noisy at low rate: 10 % of pre-sale seconds exceed 200 ms with a median of 18 ms. The SLO metric should use 1-minute windows (ScalerEval's definition).</li>
+    <li>Unconstrained, CPU HPA used 25 pods at the peak and 23,302 pod-seconds. A budget below that is where the scalers must choose which service to grow.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>G · Autoscaler decisions against actual replicas</h2>
+  <figure><img src="figs/black_sale-cpu_scaling.png" alt="Five stacked panels, one per scaled service. Each shows ready replicas as a solid step line, HPA desired replicas as a dashed line, shaded areas where desired exceeds ready, triangle markers for scale-up and scale-down decisions, and the CPU over request signal on a right axis with its 0.5 target.">
+  <figcaption>black_sale under CPU HPA. Triangles: HPA events (decision time). Dashed: <code>desired</code> from kube-state-metrics. Solid: ready replicas. Orange area: actuation gap, pods decided but not yet ready. Green, right axis: the HPA input (CPU / request per ready pod, 30-s mean) and its target.</figcaption></figure>
+  <div class="tw"><table>
+    <tr><th>service</th><th>actuation gap (pod·s)</th><th>pod·s used</th><th>max ready</th></tr>
+    <tr><td>recommendationservice</td><td class="hi">120</td><td>3285</td><td>4</td></tr>
+    <tr><td>productcatalogservice</td><td>60</td><td>3165</td><td>4</td></tr>
+    <tr><td>cartservice</td><td>60</td><td>1982</td><td>3</td></tr>
+    <tr><td>frontend</td><td>30</td><td>3958</td><td>4</td></tr>
+    <tr><td>currencyservice</td><td>30</td><td>3555</td><td>4</td></tr>
+  </table></div>
+  <ul>
+    <li>recommendationservice has the largest gap: desired reached 4 at about 524 s, the fourth pod was ready at 589 s, and the HPA input stayed near 1.4× request in between. That gap matches its throttling peak and the 1-s p95 excursion.</li>
+    <li>Two decisions at 509 s and 524 s (3, then 4) show up as one jump in <code>desired</code>: kube-state-metrics is scraped every 30 s. The events are the precise timing; the dashed line is the 30-s view. The gap areas are therefore accurate to about ±30 pod·s each.</li>
+    <li>Scale-down waits for the 60-s stabilisation window and then steps one replica at a time; no flapping in this run.</li>
+    <li>The plot reads PBScaler/DeepScaler action logs (<code>scale_actions.csv</code>) the same way, so all modes in P5 get the same figure.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>H · p95 heatmaps</h2>
+  <figure><img src="figs/black_sale-cpu_heatmap.png" alt="Heatmap of server-side p95 for ten services over 1260 seconds in 10-second bins, with users and client p95 strips above. Frontend and recommendation exceed 200 ms around 410 to 470 s and 490 to 600 s; cart exceeds it around 430 to 470 s; checkout rises to around 100 ms during the sale.">
+  <figcaption>black_sale under CPU HPA. Rows in call-graph order (entry, frontend's callees, the checkout chain). Colour: log p95, 1 ms to 5 s. Blue outline: bin above 200 ms.</figcaption></figure>
+  <figure><img src="figs/knee_calib-none_heatmap.png" alt="Same heatmap for the calibration ramp. Frontend and recommendation turn dark from the 450-user stage onward. Cart and checkout show repeated bins above 200 ms from 600 users, and cart has one burst already at 270 to 300 s with 200 users.">
+  <figcaption>Calibration ramp, mode none. The 1000-user stage (from 1080 s) includes the recommendationservice kill loop.</figcaption></figure>
+  <ul>
+    <li>The bottleneck order from section B shows directly: frontend turns first, recommendation second, and the downstream Go services stay under 20 ms until the frontend is past its limit.</li>
+    <li><b>A new lead: cartservice spikes are not CPU.</b> cart p95 crosses 200 ms in bursts (calibration 270–300 s at only 200 users; black_sale 430–470 s), while cart CPU is 0.04–0.05 cores and unthrottled. Its store, redis-cart (CPU limit 125m), is not in the collected metrics. Add redis-cart CPU and throttling to the query set before P2. A stateful bottleneck that no replica scaler can fix is also a natural negative control for P4.</li>
+    <li>Client p95 in the pre-sale (410–470 s) tracks frontend and cart, and coincides with two scale-ups (recommendation 1→2, frontend 2→3, both ready at 439 s). One run cannot separate load from scale-up transients; the replicates will.</li>
+  </ul>
+  <p class="note">Recommended for P5 comparisons: the same two figures per mode, stacked on one time axis (heatmap above, decision/replica tracks below) for one replicate of each mode; and, across all replicates, the actuation-gap pod·s per service next to the SLO-violation share. Together they show whether a scaler was late (gap), wrong (pods on a cold service) or limited (at budget).</p>
+</section>
+
+<section>
+  <h2>What the pilot changed in the study</h2>
+  <ol>
+    <li><b>Hypothesis restated.</b> "CPU HPA cannot see the recommendation bottleneck" is withdrawn. The testable gaps for a bottleneck-aware scaler are (a) reaction lag in a flash crowd, mostly actuation for slow-starting services, so look-ahead (DeepScaler) has room to help; (b) allocation under a budget, where frontend, currency and recommendation compete for the same pods.</li>
+    <li><b>Primary SLO metric.</b> <i>Decided 2026-11-21: share of requests in 1-minute windows with client p90 &gt; 200 ms; p95 secondary.</i></li>
+    <li><b>Probes.</b> Decide once for all modes. <i>Decided 2026-11-21: tolerant probes for every mode (timeout 5 s); restarts reported, not scored.</i></li>
+    <li><b>Budget.</b> Peak demand without a budget was 25 pods. <i>Decided: 20.</i></li>
+    <li><b>Paper framing.</b> Closed-loop workload stated with Z and k; the knee defined by the SLO, not by throughput; server-side rates for capacity, client-side for SLO.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Limits of this evidence</h2>
+  <ul>
+    <li>One calibration run and one black_sale run. Within-run patterns are solid; between-condition differences need replicates.</li>
+    <li>The cpu-vs-none counterfactual at 412 users is interpolated across two load levels, not measured.</li>
+    <li>The liveness mechanism is inferred from code, probe settings and timing. Pod events were not stored with the old runs, so it cannot be confirmed for them.</li>
+    <li>The old campaign used 6 scaled services and higher loads; only throttle/availability patterns are pooled with it, not latency.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Reproduce</h2>
+  <div class="files">experiments/bottleneck-scaling/analysis/eda.py      all numbers and figures on this page
+experiments/bottleneck-scaling/analysis/out/*.csv   tables (A–F), summary.json
+experiments/bottleneck-scaling/analysis/viz_autoscale.py &lt;result_dir&gt;...   heatmap + scaling figures for any run/mode
+experiments/bottleneck-scaling/analysis/figs/*.png  figures, 130 dpi
+python: experiments/.venv (pandas 3.1, matplotlib 3.11); reads autoscale-stability/results only</div>
+</section>
+</div>

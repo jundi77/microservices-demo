@@ -1,0 +1,12 @@
+svc,new_size,decided_s,ready_s,startup_s
+currencyservice,2,314,349,35
+recommendationservice,2,404,439,35
+frontend,3,419,439,20
+currencyservice,4,509,529,20
+frontend,4,509,529,20
+productcatalogservice,2,509,529,20
+recommendationservice,3,509,559,50
+productcatalogservice,3,524,559,35
+recommendationservice,4,524,589,65
+cartservice,2,539,589,50
+productcatalogservice,4,554,589,35

@@ -1,0 +1,16 @@
+mode,1,2,3
+cpu,0.069,0.164,0.162
+alloc,0.165,0.309,0.144
+keda-latency,0.594,0.358,0.35
+deepscaler2,0.387,0.219,0.375
+fixed2,0.397,0.32,0.394
+deepscaler,0.295,0.471,0.495
+keda-slo,0.659,0.575,0.443
+microscaler,0.593,0.587,0.66
+pbscaler,0.604,0.533,0.607
+microscaler-fixscore,0.684,0.65,0.652
+pbscaler-fixcap,0.668,0.668,0.604
+random,0.574,0.702,0.706
+showar,0.585,0.719,0.714
+microscaler-fixed,0.715,0.701,0.716
+none,0.727,0.726,0.704

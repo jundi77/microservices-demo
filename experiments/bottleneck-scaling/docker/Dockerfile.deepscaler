@@ -1,0 +1,18 @@
+# DeepScaler online loop. Build context = staging dir from scripts/build-images.sh:
+#   upstream/ <- SYSU-Workflow-Lab/DeepScaler @ 1dd4e33 (unchanged; models/ is what we use)
+#   scalers/  <- ../scalers
+#   model/    <- AdapGLA state_dict, best_adj_mx.npy, scaler_stats.npz, deepscaler_model.yaml
+# CPU-only torch (host has no GPU). Pins follow upstream README (torch 1.13.1, numpy 1.21.5).
+FROM python:3.9-slim
+# typing-extensions from PyPI first: the PyTorch index's copy has inconsistent wheel metadata
+# (pip rejects it); torch 1.13.1's only dependency, so torch itself installs with --no-deps.
+RUN pip install --no-cache-dir "typing-extensions>=4.4,<5" \
+ && pip install --no-cache-dir --no-deps --index-url https://download.pytorch.org/whl/cpu torch==1.13.1 \
+ && pip install --no-cache-dir numpy==1.21.5 pyyaml==6.0.1 kubernetes==23.3.0
+WORKDIR /app
+COPY upstream/ /upstream/
+COPY scalers/ /app/
+COPY model/ /model/
+ENV DEEPSCALER_SRC=/upstream MODEL_PATH=/model/AdapGLA.pkl ADJ_PATH=/model/best_adj_mx.npy \
+    STATS_PATH=/model/scaler_stats.npz MODEL_CONFIG=/model/deepscaler_model.yaml
+CMD ["python", "run_deepscaler.py"]

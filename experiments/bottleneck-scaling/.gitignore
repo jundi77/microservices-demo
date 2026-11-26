@@ -1,0 +1,5 @@
+# run outputs (~0.9 GB) and the report venv stay local, as in autoscale-stability
+results/
+.venv-report/
+__pycache__/
+.ipynb_checkpoints/

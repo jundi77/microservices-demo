@@ -1,0 +1,5 @@
+phase,windows,viol_1min,p95_med,pods,viol_per_second
+normal+presale,8,0.0,18.0,12.279,0.096
+doors+peak,4,0.5,240.0,21.166,0.567
+decay+2nd wave,5,0.0,115.0,24.5,0.193
+aftermath,4,0.0,28.5,21.522,0.042

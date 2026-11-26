@@ -1,0 +1,16 @@
+mode,black_sale,knee_step,knee_burst,knee_periodic
+none,3,3,3,3
+fixed2,3,0,0,0
+alloc,3,3,3,3
+cpu,3,3,3,3
+keda-latency,3,3,3,3
+keda-slo,3,0,0,0
+showar,3,0,0,0
+microscaler,3,0,0,0
+microscaler-fixed,3,0,0,0
+microscaler-fixscore,3,0,0,0
+random,3,0,0,0
+pbscaler,3,3,3,3
+pbscaler-fixcap,3,3,3,3
+deepscaler,3,3,3,3
+deepscaler2,3,3,3,3

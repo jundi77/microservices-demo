@@ -1,0 +1,11 @@
+service,load per replica before step,replicas after
+frontend,8.88,2
+currencyservice,7.59,2
+recommendationservice,4.58,2
+frontend,4.44,3
+currencyservice,3.8,3
+productcatalogservice,3.68,2
+frontend,2.96,4
+currencyservice,2.53,4
+adservice,2.44,2
+recommendationservice,2.29,3

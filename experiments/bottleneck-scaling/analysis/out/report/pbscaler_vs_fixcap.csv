@@ -1,0 +1,7 @@
+mode,rep,score,pods_mean,budget_full_share,max_fronte,max_recomm,max_curren,max_produc,max_cartse,max_checko
+pbscaler,1,0.604,13.8,0.0,3,3,1,1,3,3
+pbscaler,2,0.533,13.9,0.0,3,3,1,1,3,3
+pbscaler,3,0.607,14.4,0.0,3,3,1,1,3,3
+pbscaler-fixcap,1,0.668,15.5,0.26059152677857716,4,3,1,1,3,4
+pbscaler-fixcap,2,0.668,16.4,0.28457234212629895,4,3,1,1,3,4
+pbscaler-fixcap,3,0.604,15.5,0.4748201438848921,4,4,1,1,3,3

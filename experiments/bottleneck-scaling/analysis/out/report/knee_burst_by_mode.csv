@@ -1,0 +1,9 @@
+mode,n,median,min,max
+alloc,3,0.155,0.0,0.155
+deepscaler2,3,0.269,0.0,0.585
+deepscaler,3,0.277,0.0,0.727
+keda-latency,3,0.423,0.414,0.433
+cpu,3,0.431,0.43,0.432
+pbscaler,3,0.725,0.583,0.729
+pbscaler-fixcap,3,0.725,0.725,0.726
+none,3,0.727,0.724,0.728

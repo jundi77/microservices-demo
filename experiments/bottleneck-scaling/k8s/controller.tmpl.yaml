@@ -1,0 +1,44 @@
+# One scaler controller pod. CPU is capped (SCALER_CPU_LIMIT) so its overhead is
+# bounded and measurable (cAdvisor, container="controller"). Not Linkerd-injected:
+# its Prometheus/API traffic must not show up as Boutique traffic.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scaler-${SCALER_NAME}
+  namespace: ${NS}
+  labels:
+    experiment: bottleneck-scaling
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scaler-${SCALER_NAME}
+  template:
+    metadata:
+      labels:
+        app: scaler-${SCALER_NAME}
+        experiment: bottleneck-scaling
+      annotations:
+        linkerd.io/inject: disabled
+    spec:
+      serviceAccountName: bottleneck-scaler
+      containers:
+      - name: controller
+        image: ${SCALER_IMAGE}
+        imagePullPolicy: Never          # loaded with `kind load docker-image`
+        command: ["sh", "-c", "exec ${SCALER_CMD}"]
+        env:
+        - {name: CONTROLLER, value: "${CONTROLLER}"}
+        - {name: NAMESPACE, value: "${NS}"}
+        - {name: PROM_URL, value: "${PROMETHEUS_URL}"}
+        - {name: KUBECONFIG, value: ""}
+        - {name: SLO_MS, value: "${SLO_MS}"}
+        - {name: MIN_REPLICAS, value: "${MIN_REPLICAS}"}
+        - {name: MAX_REPLICAS, value: "${MAX_REPLICAS}"}
+        - {name: GLOBAL_MAX_PODS, value: "${GLOBAL_MAX_PODS}"}
+        - {name: DURATION_S, value: "86400"}   # stopped by `set-autoscale-ext.sh stop`
+        - {name: STEP_S, value: "${DEEPSCALER_STEP_S}"}
+        - {name: PYTHONUNBUFFERED, value: "1"}
+        resources:
+          requests: {cpu: "${SCALER_CPU_LIMIT}", memory: 512Mi}
+          limits:   {cpu: "${SCALER_CPU_LIMIT}", memory: 1Gi}
