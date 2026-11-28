@@ -1,0 +1,77 @@
+2026-10-26T16:05:42Z experiment_id=boutique-flashsale-cpu-tuned-20261026T160542Z-r1 profile=flashsale mode=cpu variant=tuned cpu=default/1000m stages="180:50 360:1200 180:300 180:50" target=http://boutique.192.168.18.60.sslip.io
+2026-10-26T16:05:42Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-10-26T16:05:42Z Pasang mode autoscale: cpu
+Hapus HPA lama di namespace boutique
+horizontalpodautoscaler.autoscaling "cartservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "checkoutservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "currencyservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "frontend" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "productcatalogservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "recommendationservice" deleted from boutique namespace
+frontend: cpu request=100m limit=1000m
+deployment.apps/frontend resource requirements updated
+productcatalogservice: cpu request=100m limit=1000m
+deployment.apps/productcatalogservice resource requirements updated
+currencyservice: cpu request=100m limit=1000m
+deployment.apps/currencyservice resource requirements updated
+recommendationservice: cpu request=100m limit=1000m
+deployment.apps/recommendationservice resource requirements updated
+cartservice: cpu request=200m limit=1000m
+deployment.apps/cartservice resource requirements updated
+checkoutservice: cpu request=100m limit=1000m
+deployment.apps/checkoutservice resource requirements updated
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+horizontalpodautoscaler.autoscaling/frontend created
+horizontalpodautoscaler.autoscaling/productcatalogservice created
+horizontalpodautoscaler.autoscaling/currencyservice created
+horizontalpodautoscaler.autoscaling/recommendationservice created
+horizontalpodautoscaler.autoscaling/cartservice created
+horizontalpodautoscaler.autoscaling/checkoutservice created
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+Waiting for deployment "cartservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "cartservice" rollout to finish: 1 old replicas are pending termination...
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           23h
+productcatalogservice   1/1     1            1           23h
+currencyservice         1/1     1            1           23h
+recommendationservice   1/1     1            1           23h
+cartservice             1/1     1            1           23h
+checkoutservice         1/1     1            1           23h
+NAME                    REFERENCE                          TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+cartservice             Deployment/cartservice             cpu: 0%/50%          1         10        1          25s
+checkoutservice         Deployment/checkoutservice         cpu: <unknown>/50%   1         10        1          25s
+currencyservice         Deployment/currencyservice         cpu: <unknown>/50%   1         10        1          25s
+frontend                Deployment/frontend                cpu: 1%/50%          1         10        1          25s
+productcatalogservice   Deployment/productcatalogservice   cpu: <unknown>/50%   1         10        1          25s
+recommendationservice   Deployment/recommendationservice   cpu: <unknown>/50%   1         10        1          25s
+Mode autoscale aktif: cpu
+2026-10-26T16:06:08Z Settle 90s
+2026-10-26T16:07:38Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-10-26T16:08:38Z Pengukuran mulai: 1793030918
+2026-10-26T16:23:39Z Pengukuran selesai: 1793031819 (locust rc=1)
+2026-10-26T16:23:39Z Cool-down 60s
+2026-10-26T16:24:39Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-tuned-20261026T160542Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-tuned-20261026T160542Z-r1/metrics
+timeline.csv: 896 baris, 68 kolom per deployment
+boutique-flashsale-cpu-tuned-20261026T160542Z-r1: 108458 request, error rate 0.0002674
+  stage 1 (50 user): client 10.74 rps cv10s=0.07321  server cv10s=0.05511  p95=15 ms
+  stage 2 (1200 user): client 255.8 rps cv10s=0.02878  server cv10s=0.04281  p95=265 ms
+  stage 3 (300 user): client 64.55 rps cv10s=0.05015  server cv10s=0.2267  p95=21 ms
+  stage 4 (50 user): client 10.85 rps cv10s=0.05919  server cv10s=0.06029  p95=15 ms
+  scaling: cartservice 1->3, currencyservice 1->10, frontend 1->10, productcatalogservice 1->8, recommendationservice 1->10
+2026-10-26T16:24:40Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-tuned-20261026T160542Z-r1

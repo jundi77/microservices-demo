@@ -1,0 +1,54 @@
+2026-11-17T01:28:13Z experiment_id=boutique-periodic_2000-deepscaler-20261117T012813Z-r1 profile=periodic_2000 mode=deepscaler variant= cpu=default/default stages="180:20 180:2000 180:20 180:2000 180:20 180:2000" target=http://boutique.192.168.18.60.sslip.io
+2026-11-17T01:28:13Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-11-17T01:28:13Z Pasang mode autoscale: deepscaler
+Hapus HPA lama di namespace boutique
+No resources found
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           22d
+productcatalogservice   1/1     1            1           22d
+currencyservice         1/1     1            1           22d
+recommendationservice   1/1     1            1           22d
+cartservice             1/1     1            1           22d
+checkoutservice         1/1     1            1           22d
+Mode autoscale aktif: deepscaler
+2026-11-17T01:28:13Z Jalankan controller DeepScaler (/home/helmi/microservices-demo/experiments/autoscale-stability/tools/deepscaler/model.pt)
+2026-11-17T01:28:13Z Settle 90s
+2026-11-17T01:29:43Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-11-17T01:30:43Z Pengukuran mulai: 1794879043
+2026-11-17T01:48:44Z Pengukuran selesai: 1794880124 (locust rc=1)
+2026-11-17T01:48:45Z Cool-down 60s
+2026-11-17T01:49:45Z Hentikan controller DeepScaler
+2026-11-17T01:49:45Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T012813Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T012813Z-r1/metrics
+WARN : query HPA_DESIRED_BY_HPA tidak mengembalikan data
+timeline.csv: 1076 baris, 64 kolom per deployment
+boutique-periodic_2000-deepscaler-20261117T012813Z-r1: 180030 request, error rate 0.0002333
+  stage 1 (20 user): client 4.507 rps cv10s=0.1268  server cv10s=0.05637  p95=14 ms
+  stage 2 (2000 user): client 230.7 rps cv10s=0.3452  server cv10s=0.4427  p95=550 ms
+  stage 3 (20 user): client 170.4 rps cv10s=0.556  server cv10s=0.445  p95=97 ms
+  stage 4 (2000 user): client 230.5 rps cv10s=0.3505  server cv10s=0.4305  p95=700 ms
+  stage 5 (20 user): client 166.7 rps cv10s=0.5534  server cv10s=0.4541  p95=51 ms
+  stage 6 (2000 user): client 230.5 rps cv10s=0.3403  server cv10s=0.4235  p95=480 ms
+  scaling: cartservice 1->3, currencyservice 1->10, frontend 1->10, productcatalogservice 1->9, recommendationservice 1->10
+2026-11-17T01:49:46Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T012813Z-r1

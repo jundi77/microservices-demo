@@ -1,0 +1,55 @@
+2026-11-02T19:16:13Z experiment_id=boutique-flashsale-none-20261102T191613Z-r3 profile=flashsale mode=none variant= cpu=default/default stages="180:50 360:1200 180:300 180:50" target=http://boutique.192.168.18.60.sslip.io
+2026-11-02T19:16:13Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-11-02T19:16:13Z Pasang mode autoscale: none
+Hapus HPA lama di namespace boutique
+horizontalpodautoscaler.autoscaling "cartservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "checkoutservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "currencyservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "frontend" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "productcatalogservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "recommendationservice" deleted from boutique namespace
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           8d
+productcatalogservice   1/1     1            1           8d
+currencyservice         1/1     1            1           8d
+recommendationservice   1/1     1            1           8d
+cartservice             1/1     1            1           8d
+checkoutservice         1/1     1            1           8d
+Mode autoscale aktif: none
+2026-11-02T19:16:15Z Settle 90s
+2026-11-02T19:17:45Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-11-02T19:18:45Z Pengukuran mulai: 1793647125
+2026-11-02T19:33:46Z Pengukuran selesai: 1793648026 (locust rc=1)
+2026-11-02T19:33:46Z Cool-down 60s
+2026-11-02T19:34:46Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-none-20261102T191613Z-r3/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-none-20261102T191613Z-r3/metrics
+WARN : query HPA_DESIRED_BY_HPA tidak mengembalikan data
+timeline.csv: 896 baris, 62 kolom per deployment
+boutique-flashsale-none-20261102T191613Z-r3: 96018 request, error rate 0.0001979
+  stage 1 (50 user): client 10.93 rps cv10s=0.0497  server cv10s=0.02764  p95=14 ms
+  stage 2 (1200 user): client 219.6 rps cv10s=0.03646  server cv10s=0.01863  p95=1200 ms
+  stage 3 (300 user): client 65.78 rps cv10s=0.0359  server cv10s=0.1716  p95=96 ms
+  stage 4 (50 user): client 11.12 rps cv10s=0.09205  server cv10s=0.0521  p95=15 ms
+  scaling: recommendationservice 0->1
+2026-11-02T19:34:47Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-none-20261102T191613Z-r3

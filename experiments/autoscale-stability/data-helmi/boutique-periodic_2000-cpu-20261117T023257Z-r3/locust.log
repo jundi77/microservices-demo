@@ -1,0 +1,78 @@
+[2026-11-17 02:35:31,485] k8s-lab/INFO/locust.main: Starting Locust 2.43.0
+[2026-11-17 02:35:31,485] k8s-lab/INFO/locust.runners: Shape test starting.
+[2026-11-17 02:35:31,485] k8s-lab/INFO/locust.runners: Shape worker starting
+[2026-11-17 02:35:31,486] k8s-lab/INFO/locust.runners: Shape test updating to 20 users at 10.00 spawn rate
+[2026-11-17 02:35:31,486] k8s-lab/INFO/locust.runners: Ramping to 20 users at a rate of 10.00 per second
+[2026-11-17 02:35:32,487] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 20} (20 total users)
+[2026-11-17 02:38:31,738] k8s-lab/INFO/locust.runners: Shape test updating to 2000 users at 10.00 spawn rate
+[2026-11-17 02:38:31,738] k8s-lab/INFO/locust.runners: Ramping to 2000 users at a rate of 10.00 per second
+[2026-11-17 02:41:32,467] k8s-lab/INFO/locust.runners: Shape test updating to 20 users at 10.00 spawn rate
+[2026-11-17 02:41:32,468] k8s-lab/INFO/locust.runners: Ramping to 20 users at a rate of 10.00 per second
+[2026-11-17 02:44:32,468] k8s-lab/INFO/locust.runners: Shape test updating to 2000 users at 10.00 spawn rate
+[2026-11-17 02:44:32,468] k8s-lab/INFO/locust.runners: Ramping to 2000 users at a rate of 10.00 per second
+[2026-11-17 02:47:31,526] k8s-lab/INFO/locust.runners: Shape test updating to 20 users at 10.00 spawn rate
+[2026-11-17 02:47:31,529] k8s-lab/INFO/locust.runners: Ramping to 20 users at a rate of 10.00 per second
+[2026-11-17 02:50:30,584] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 20} (20 total users)
+[2026-11-17 02:50:31,588] k8s-lab/INFO/locust.runners: Shape test updating to 2000 users at 10.00 spawn rate
+[2026-11-17 02:50:31,588] k8s-lab/INFO/locust.runners: Ramping to 2000 users at a rate of 10.00 per second
+[2026-11-17 02:53:31,751] k8s-lab/INFO/locust.runners: Shape test stopping
+[2026-11-17 02:53:31,861] k8s-lab/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-17 02:53:31,884] k8s-lab/INFO/locust.main: writing html report to file: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-cpu-20261117T023257Z-r3/locust-report.html
+[2026-11-17 02:53:31,885] k8s-lab/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                              12954     4(0.03%) |    251       8    5053    100 |   11.99        0.00
+GET      /cart                                                                          22940     3(0.01%) |    274       0    5808    130 |   21.23        0.00
+POST     /cart                                                                          22526     2(0.01%) |    363       1    5847    180 |   20.85        0.00
+POST     /cart/checkout                                                                  7566    51(0.67%) |    330       2    5115    170 |    7.00        0.05
+GET      /product/0PUK6V6EV0                                                            11040     2(0.02%) |    257       1    5828    120 |   10.22        0.00
+GET      /product/1YMWWN1N4O                                                            10857     0(0.00%) |    266       7    5070    140 |   10.05        0.00
+GET      /product/2ZYFJ3GM2N                                                            10956     2(0.02%) |    261       7    5831    130 |   10.14        0.00
+GET      /product/66VCHSJNUP                                                            10916     1(0.01%) |    262       1    5749    140 |   10.10        0.00
+GET      /product/6E92ZMYYFZ                                                            10978     0(0.00%) |    261       7    5077    130 |   10.16        0.00
+GET      /product/9SIQT8TOJO                                                            11061     0(0.00%) |    269       7    5082    140 |   10.24        0.00
+GET      /product/L9ECAV7KIM                                                            11044     2(0.02%) |    260       7    5103    120 |   10.22        0.00
+GET      /product/LS4PSXUNUM                                                            11073     1(0.01%) |    259       1    5035    130 |   10.25        0.00
+GET      /product/OLJCESPC7Z                                                            10935     1(0.01%) |    263       7    5795    130 |   10.12        0.00
+POST     /setCurrency                                                                   15380     6(0.04%) |    291       1    5873    150 |   14.24        0.01
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    180226    75(0.04%) |    281       0    5873    140 |  166.82        0.07
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /                                                                                     100    250    370    450    650    850   1100   1400   5000   5000   5100  12954
+GET      /cart                                                                                 130    300    420    490    700    910   1200   1500   5000   5100   5800  22940
+POST     /cart                                                                                 180    410    570    660    920   1200   1600   1900   5000   5800   5800  22526
+POST     /cart/checkout                                                                        170    380    520    600    830   1100   1400   1600   5000   5100   5100   7566
+GET      /product/0PUK6V6EV0                                                                   120    290    400    470    660    860   1200   1400   5000   5500   5800  11040
+GET      /product/1YMWWN1N4O                                                                   140    300    410    480    670    870   1200   1400   5000   5000   5100  10857
+GET      /product/2ZYFJ3GM2N                                                                   130    290    400    470    670    860   1100   1400   5000   5700   5800  10956
+GET      /product/66VCHSJNUP                                                                   140    300    400    470    670    880   1200   1400   5000   5600   5700  10916
+GET      /product/6E92ZMYYFZ                                                                   130    290    400    480    660    870   1200   1400   5000   5000   5100  10978
+GET      /product/9SIQT8TOJO                                                                   140    300    410    480    680    890   1200   1400   5000   5100   5100  11061
+GET      /product/L9ECAV7KIM                                                                   120    290    400    470    660    870   1200   1400   5000   5100   5100  11044
+GET      /product/LS4PSXUNUM                                                                   130    290    400    470    670    880   1200   1400   2400   5000   5000  11073
+GET      /product/OLJCESPC7Z                                                                   130    290    390    470    650    860   1100   1400   5000   5700   5800  10935
+POST     /setCurrency                                                                          150    330    440    510    720    920   1200   1500   5000   5800   5900  15380
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            140    310    430    500    720    940   1200   1500   5000   5500   5900 180226
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+50                 POST /cart/checkout: LocustBadStatusCode(code=500)                                                  
+3                  GET /cart: LocustBadStatusCode(code=502)                                                            
+2                  GET /product/2ZYFJ3GM2N: LocustBadStatusCode(code=500)                                              
+1                  POST /cart/checkout: LocustBadStatusCode(code=502)                                                  
+5                  POST /setCurrency: LocustBadStatusCode(code=502)                                                    
+1                  GET /product/66VCHSJNUP: LocustBadStatusCode(code=502)                                              
+2                  GET /product/0PUK6V6EV0: LocustBadStatusCode(code=502)                                              
+2                  POST /cart: LocustBadStatusCode(code=502)                                                           
+4                  GET /: LocustBadStatusCode(code=500)                                                                
+2                  GET /product/L9ECAV7KIM: LocustBadStatusCode(code=500)                                              
+1                  GET /product/OLJCESPC7Z: LocustBadStatusCode(code=500)                                              
+1                  GET /product/LS4PSXUNUM: LocustBadStatusCode(code=502)                                              
+1                  POST /setCurrency: LocustBadStatusCode(code=500)                                                    
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

@@ -1,0 +1,64 @@
+2026-11-17T00:20:37Z experiment_id=boutique-periodic_2000-memory-20261117T002037Z-r1 profile=periodic_2000 mode=memory variant= cpu=default/default stages="180:20 180:2000 180:20 180:2000 180:20 180:2000" target=http://boutique.192.168.18.60.sslip.io
+2026-11-17T00:20:37Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-11-17T00:20:37Z Pasang mode autoscale: memory
+Hapus HPA lama di namespace boutique
+No resources found
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+horizontalpodautoscaler.autoscaling/frontend created
+horizontalpodautoscaler.autoscaling/productcatalogservice created
+horizontalpodautoscaler.autoscaling/currencyservice created
+horizontalpodautoscaler.autoscaling/recommendationservice created
+horizontalpodautoscaler.autoscaling/cartservice created
+horizontalpodautoscaler.autoscaling/checkoutservice created
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           22d
+productcatalogservice   1/1     1            1           22d
+currencyservice         1/1     1            1           22d
+recommendationservice   1/1     1            1           22d
+cartservice             10/5    10           10          22d
+checkoutservice         10/3    10           10          22d
+NAME                    REFERENCE                          TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+cartservice             Deployment/cartservice             memory: 93%/70%   1         10        1          2s
+checkoutservice         Deployment/checkoutservice         memory: 20%/70%   1         10        1          2s
+currencyservice         Deployment/currencyservice         memory: 52%/70%   1         10        1          2s
+frontend                Deployment/frontend                memory: 20%/70%   1         10        1          2s
+productcatalogservice   Deployment/productcatalogservice   memory: 13%/70%   1         10        1          2s
+recommendationservice   Deployment/recommendationservice   memory: 21%/70%   1         10        1          2s
+Mode autoscale aktif: memory
+2026-11-17T00:20:41Z Settle 90s
+2026-11-17T00:22:11Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-11-17T00:23:11Z Pengukuran mulai: 1794874991
+2026-11-17T00:41:13Z Pengukuran selesai: 1794876073 (locust rc=1)
+2026-11-17T00:41:13Z Cool-down 60s
+2026-11-17T00:42:13Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-memory-20261117T002037Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-memory-20261117T002037Z-r1/metrics
+timeline.csv: 1076 baris, 70 kolom per deployment
+boutique-periodic_2000-memory-20261117T002037Z-r1: 165206 request, error rate 0.0002966
+  stage 1 (20 user): client 4.187 rps cv10s=0.1392  server cv10s=0.09492  p95=15 ms
+  stage 2 (2000 user): client 205.4 rps cv10s=0.3134  server cv10s=0.366  p95=680 ms
+  stage 3 (20 user): client 161.7 rps cv10s=0.4922  server cv10s=0.3712  p95=180 ms
+  stage 4 (2000 user): client 205.9 rps cv10s=0.3038  server cv10s=0.3588  p95=460 ms
+  stage 5 (20 user): client 173.4 rps cv10s=0.5619  server cv10s=0.4413  p95=93.5 ms
+  stage 6 (2000 user): client 208 rps cv10s=0.3113  server cv10s=0.3688  p95=565 ms
+  scaling: cartservice 4->10, frontend 1->2, recommendationservice 0->1
+2026-11-17T00:42:14Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-memory-20261117T002037Z-r1

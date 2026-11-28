@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences
+GET,/product/9SIQT8TOJO,LocustBadStatusCode(code=502),1
+POST,/cart,LocustBadStatusCode(code=500),1
+POST,/cart,LocustBadStatusCode(code=502),2
+GET,/,LocustBadStatusCode(code=500),1
+GET,/product/2ZYFJ3GM2N,LocustBadStatusCode(code=502),1
+POST,/cart/checkout,LocustBadStatusCode(code=500),31

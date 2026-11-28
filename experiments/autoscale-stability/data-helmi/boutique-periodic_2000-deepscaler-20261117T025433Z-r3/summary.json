@@ -1,0 +1,216 @@
+{
+  "experiment_id": "boutique-periodic_2000-deepscaler-20261117T025433Z-r3",
+  "profile": "periodic_2000",
+  "autoscale_mode": "deepscaler",
+  "replicate": 3,
+  "stages": "180:20 180:2000 180:20 180:2000 180:20 180:2000",
+  "stage_trim_seconds": 30,
+  "requests": 182409.0,
+  "failed": 37.0,
+  "error_rate": 0.00020284086859749244,
+  "mean_client_cv_10s": 0.3648607026941228,
+  "mean_server_cv_10s": 0.3642068138296028,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 180,
+      "users": 20,
+      "client_rps": {
+        "n": 150,
+        "mean": 4.42,
+        "std": 2.554821734282009,
+        "cv": 0.5780139670321287
+      },
+      "client_cv_10s": 0.11793262542516335,
+      "server_rps": {
+        "n": 150,
+        "mean": 5.7008,
+        "std": 0.4825596183218187,
+        "cv": 0.08464770178252504
+      },
+      "server_cv_10s": 0.07857123038959263,
+      "rps_per_user": 0.221,
+      "p95_latency_ms_median": 14.0,
+      "error_rate": 0.0
+    },
+    {
+      "stage": 2,
+      "start_s": 180,
+      "end_s": 360,
+      "users": 2000,
+      "client_rps": {
+        "n": 149,
+        "mean": 232.30536912751677,
+        "std": 80.25657149589051,
+        "cv": 0.3454787627049471
+      },
+      "client_cv_10s": 0.3401049206653636,
+      "server_rps": {
+        "n": 149,
+        "mean": 248.42021421626933,
+        "std": 102.69841421269751,
+        "cv": 0.41340602871910603
+      },
+      "server_cv_10s": 0.4264364096290822,
+      "rps_per_user": 0.11615268456375838,
+      "p95_latency_ms_median": 200.0,
+      "error_rate": 0.00023050769319426037
+    },
+    {
+      "stage": 3,
+      "start_s": 360,
+      "end_s": 540,
+      "users": 20,
+      "client_rps": {
+        "n": 149,
+        "mean": 173.4731543624161,
+        "std": 92.59581934908678,
+        "cv": 0.5337760743984498
+      },
+      "client_cv_10s": 0.5335181055311948,
+      "server_rps": {
+        "n": 149,
+        "mean": 247.63484587158976,
+        "std": 103.62658582783077,
+        "cv": 0.41846528287689366
+      },
+      "server_cv_10s": 0.429473541644835,
+      "rps_per_user": 8.673657718120804,
+      "p95_latency_ms_median": 71.0,
+      "error_rate": 0.0001155001155001155
+    },
+    {
+      "stage": 4,
+      "start_s": 540,
+      "end_s": 720,
+      "users": 2000,
+      "client_rps": {
+        "n": 149,
+        "mean": 234.03020134228188,
+        "std": 88.67120080379094,
+        "cv": 0.3788878541966662
+      },
+      "client_cv_10s": 0.3302996155754862,
+      "server_rps": {
+        "n": 149,
+        "mean": 253.0985680795716,
+        "std": 100.70505132003667,
+        "cv": 0.3978886648160571
+      },
+      "server_cv_10s": 0.40950457607421553,
+      "rps_per_user": 0.11701510067114095,
+      "p95_latency_ms_median": 640.0,
+      "error_rate": 0.00017153149032276508
+    },
+    {
+      "stage": 5,
+      "start_s": 720,
+      "end_s": 900,
+      "users": 20,
+      "client_rps": {
+        "n": 149,
+        "mean": 170.63758389261744,
+        "std": 92.22916631113667,
+        "cv": 0.5404973758253437
+      },
+      "client_cv_10s": 0.5335079770697002,
+      "server_rps": {
+        "n": 149,
+        "mean": 243.49608480986734,
+        "std": 101.64502761881032,
+        "cv": 0.4174400902510581
+      },
+      "server_cv_10s": 0.4287231182672054,
+      "rps_per_user": 8.531879194630871,
+      "p95_latency_ms_median": 100.0,
+      "error_rate": 0.0002738975623116954
+    },
+    {
+      "stage": 6,
+      "start_s": 900,
+      "end_s": 1080,
+      "users": 2000,
+      "client_rps": {
+        "n": 149,
+        "mean": 235.24496644295303,
+        "std": 81.28791459344721,
+        "cv": 0.3455458189927288
+      },
+      "client_cv_10s": 0.3338009718978285,
+      "server_rps": {
+        "n": 149,
+        "mean": 253.72321018186543,
+        "std": 101.24487470491599,
+        "cv": 0.39903670867298663
+      },
+      "server_cv_10s": 0.412532006972686,
+      "rps_per_user": 0.11762248322147652,
+      "p95_latency_ms_median": 570.0,
+      "error_rate": 0.00011391143386017371
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 3.0,
+      "changes": 9
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 1.0,
+      "max": 10.0,
+      "changes": 19
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 10.0,
+      "changes": 10
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 9.0,
+      "changes": 24
+    },
+    "recommendationservice": {
+      "min": 1.0,
+      "max": 10.0,
+      "changes": 23
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {}
+}

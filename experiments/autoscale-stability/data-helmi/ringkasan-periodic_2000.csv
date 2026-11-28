@@ -1,0 +1,10 @@
+run,mode,rep,rps_peak,p95_peak_median_ms,p95_peak_p90_ms,cv_peak,sec_p95_over_slo,error_rate_pct,rec_restarts,rec_unavailable_sec,rec_unavailable_peak_sec,replica_seconds,requests
+boutique-periodic_2000-cpu-20261117T004214Z-r1,cpu,1,231.2,610,2400,0.344,405,0.031,0,0,0,25304,179533
+boutique-periodic_2000-cpu-20261117T014946Z-r2,cpu,2,229.8,725,1900,0.339,424,0.033,0,0,0,25841,180867
+boutique-periodic_2000-cpu-20261117T023257Z-r3,cpu,3,231.7,610,1500,0.344,342,0.042,0,0,0,25541,180196
+boutique-periodic_2000-deepscaler-20261117T012813Z-r1,deepscaler,1,230.6,560,1300,0.334,355,0.023,0,0,0,28672,180030
+boutique-periodic_2000-deepscaler-20261117T021122Z-r2,deepscaler,2,230.3,440,1400,0.335,301,0.018,0,0,0,28600,179509
+boutique-periodic_2000-deepscaler-20261117T025433Z-r3,deepscaler,3,233.9,540,1400,0.323,369,0.02,0,0,0,29052,182409
+boutique-periodic_2000-fixed10-20261116T235833Z-r1,fixed10,1,235.5,100,1100,0.337,201,0.019,0,0,0,64560,183619
+boutique-periodic_2000-memory-20261117T002037Z-r1,memory,1,206.4,525,3400,0.299,350,0.03,6,214,45,12164,165206
+boutique-periodic_2000-none-20261117T010527Z-r1,none,1,203.9,1000,3100,0.28,490,0.018,6,358,82,6098,166949

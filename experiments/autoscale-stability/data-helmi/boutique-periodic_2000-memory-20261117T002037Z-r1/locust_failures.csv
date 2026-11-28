@@ -1,0 +1,16 @@
+Method,Name,Error,Occurrences
+GET,/product/1YMWWN1N4O,LocustBadStatusCode(code=500),1
+POST,/setCurrency,LocustBadStatusCode(code=502),1
+POST,/cart/checkout,LocustBadStatusCode(code=502),1
+POST,/cart,LocustBadStatusCode(code=500),2
+POST,/cart,LocustBadStatusCode(code=502),2
+GET,/cart,LocustBadStatusCode(code=500),1
+GET,/product/L9ECAV7KIM,LocustBadStatusCode(code=500),1
+GET,/,LocustBadStatusCode(code=502),1
+GET,/product/66VCHSJNUP,LocustBadStatusCode(code=500),1
+GET,/product/2ZYFJ3GM2N,LocustBadStatusCode(code=500),1
+GET,/product/OLJCESPC7Z,LocustBadStatusCode(code=500),1
+GET,/product/1YMWWN1N4O,LocustBadStatusCode(code=502),1
+POST,/cart/checkout,LocustBadStatusCode(code=500),33
+GET,/product/LS4PSXUNUM,LocustBadStatusCode(code=500),1
+GET,/product/9SIQT8TOJO,LocustBadStatusCode(code=500),1

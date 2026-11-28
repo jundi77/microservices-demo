@@ -1,0 +1,62 @@
+2026-10-26T15:45:53Z experiment_id=boutique-flashsale-cpu-20261026T154553Z-r1 profile=flashsale mode=cpu variant= cpu=default/default stages="180:50 360:1200 180:300 180:50" target=http://boutique.192.168.18.60.sslip.io
+2026-10-26T15:45:53Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-10-26T15:45:53Z Pasang mode autoscale: cpu
+Hapus HPA lama di namespace boutique
+No resources found
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+horizontalpodautoscaler.autoscaling/frontend created
+horizontalpodautoscaler.autoscaling/productcatalogservice created
+horizontalpodautoscaler.autoscaling/currencyservice created
+horizontalpodautoscaler.autoscaling/recommendationservice created
+horizontalpodautoscaler.autoscaling/cartservice created
+horizontalpodautoscaler.autoscaling/checkoutservice created
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           22h
+productcatalogservice   1/1     1            1           22h
+currencyservice         1/1     1            1           22h
+recommendationservice   1/1     1            1           22h
+cartservice             1/1     1            1           22h
+checkoutservice         1/1     1            1           22h
+NAME                    REFERENCE                          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+cartservice             Deployment/cartservice             cpu: 0%/50%   1         5         1          0s
+checkoutservice         Deployment/checkoutservice         cpu: 1%/50%   1         5         1          0s
+currencyservice         Deployment/currencyservice         cpu: 1%/50%   1         5         1          0s
+frontend                Deployment/frontend                cpu: 1%/50%   1         5         1          0s
+productcatalogservice   Deployment/productcatalogservice   cpu: 1%/50%   1         5         1          0s
+recommendationservice   Deployment/recommendationservice   cpu: 1%/50%   1         5         1          0s
+Mode autoscale aktif: cpu
+2026-10-26T15:45:53Z Settle 90s
+2026-10-26T15:47:24Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-10-26T15:48:24Z Pengukuran mulai: 1793029704
+2026-10-26T16:03:25Z Pengukuran selesai: 1793030605 (locust rc=1)
+2026-10-26T16:03:25Z Cool-down 60s
+2026-10-26T16:04:25Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-20261026T154553Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-20261026T154553Z-r1/metrics
+timeline.csv: 896 baris, 68 kolom per deployment
+boutique-flashsale-cpu-20261026T154553Z-r1: 108066 request, error rate 0.0003331
+  stage 1 (50 user): client 10.99 rps cv10s=0.07637  server cv10s=0.05754  p95=15 ms
+  stage 2 (1200 user): client 255.5 rps cv10s=0.1137  server cv10s=0.08824  p95=130 ms
+  stage 3 (300 user): client 65.77 rps cv10s=0.0363  server cv10s=0.1721  p95=19 ms
+  stage 4 (50 user): client 11.05 rps cv10s=0.06248  server cv10s=0.06425  p95=16 ms
+  scaling: cartservice 1->2, currencyservice 1->5, frontend 1->5, productcatalogservice 1->5, recommendationservice 1->5
+2026-10-26T16:04:26Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-cpu-20261026T154553Z-r1

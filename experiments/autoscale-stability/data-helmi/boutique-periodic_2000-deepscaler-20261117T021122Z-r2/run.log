@@ -1,0 +1,59 @@
+2026-11-17T02:11:22Z experiment_id=boutique-periodic_2000-deepscaler-20261117T021122Z-r2 profile=periodic_2000 mode=deepscaler variant= cpu=default/default stages="180:20 180:2000 180:20 180:2000 180:20 180:2000" target=http://boutique.192.168.18.60.sslip.io
+2026-11-17T02:11:22Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-11-17T02:11:22Z Pasang mode autoscale: deepscaler
+Hapus HPA lama di namespace boutique
+horizontalpodautoscaler.autoscaling "cartservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "checkoutservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "currencyservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "frontend" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "productcatalogservice" deleted from boutique namespace
+horizontalpodautoscaler.autoscaling "recommendationservice" deleted from boutique namespace
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           22d
+productcatalogservice   1/1     1            1           22d
+currencyservice         1/1     1            1           22d
+recommendationservice   1/1     1            1           22d
+cartservice             1/1     1            1           22d
+checkoutservice         1/1     1            1           22d
+Mode autoscale aktif: deepscaler
+2026-11-17T02:11:24Z Jalankan controller DeepScaler (/home/helmi/microservices-demo/experiments/autoscale-stability/tools/deepscaler/model.pt)
+2026-11-17T02:11:24Z Settle 90s
+2026-11-17T02:12:54Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-11-17T02:13:54Z Pengukuran mulai: 1794881634
+2026-11-17T02:31:55Z Pengukuran selesai: 1794882715 (locust rc=1)
+2026-11-17T02:31:56Z Cool-down 60s
+2026-11-17T02:32:56Z Hentikan controller DeepScaler
+2026-11-17T02:32:56Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T021122Z-r2/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T021122Z-r2/metrics
+WARN : query HPA_DESIRED_BY_HPA tidak mengembalikan data
+timeline.csv: 1076 baris, 64 kolom per deployment
+boutique-periodic_2000-deepscaler-20261117T021122Z-r2: 179509 request, error rate 0.0001838
+  stage 1 (20 user): client 4.493 rps cv10s=0.1236  server cv10s=0.0607  p95=14 ms
+  stage 2 (2000 user): client 231.5 rps cv10s=0.3539  server cv10s=0.438  p95=340 ms
+  stage 3 (20 user): client 166.9 rps cv10s=0.5642  server cv10s=0.4478  p95=72 ms
+  stage 4 (2000 user): client 230.1 rps cv10s=0.3441  server cv10s=0.4282  p95=550 ms
+  stage 5 (20 user): client 170.7 rps cv10s=0.5557  server cv10s=0.4486  p95=98 ms
+  stage 6 (2000 user): client 229.3 rps cv10s=0.3434  server cv10s=0.4197  p95=370 ms
+  scaling: cartservice 1->3, currencyservice 1->10, frontend 1->10, productcatalogservice 1->8, recommendationservice 1->10
+2026-11-17T02:32:57Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-periodic_2000-deepscaler-20261117T021122Z-r2

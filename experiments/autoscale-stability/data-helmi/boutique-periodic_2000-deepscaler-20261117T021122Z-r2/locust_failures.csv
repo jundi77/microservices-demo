@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences
+POST,/setCurrency,LocustBadStatusCode(code=502),1
+POST,/cart,LocustBadStatusCode(code=500),1
+GET,/cart,LocustBadStatusCode(code=500),1
+GET,/product/6E92ZMYYFZ,LocustBadStatusCode(code=500),1
+POST,/cart/checkout,LocustBadStatusCode(code=500),28
+GET,/cart,LocustBadStatusCode(code=502),1

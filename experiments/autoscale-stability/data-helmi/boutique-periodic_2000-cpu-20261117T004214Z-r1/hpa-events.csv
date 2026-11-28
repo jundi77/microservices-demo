@@ -1,0 +1,46 @@
+time_utc,epoch,hpa,new_size,message
+2026-11-17T00:50:10Z,1794876610,frontend,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:50:10Z,1794876610,recommendationservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:50:25Z,1794876625,currencyservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:50:25Z,1794876625,frontend,4,New size: 4; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:50:25Z,1794876625,productcatalogservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:50:55Z,1794876655,currencyservice,3,New size: 3; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:51:55Z,1794876715,currencyservice,8,New size: 8; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:51:55Z,1794876715,recommendationservice,6,New size: 6; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:52:10Z,1794876730,recommendationservice,9,New size: 9; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:54:55Z,1794876895,recommendationservice,7,New size: 7; reason: All metrics below target
+2026-11-17T00:55:10Z,1794876910,currencyservice,8,New size: 8; reason: All metrics below target
+2026-11-17T00:55:10Z,1794876910,recommendationservice,6,New size: 6; reason: All metrics below target
+2026-11-17T00:55:25Z,1794876925,currencyservice,6,New size: 6; reason: All metrics below target
+2026-11-17T00:56:41Z,1794877001,frontend,6,New size: 6; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:56:56Z,1794877016,frontend,8,New size: 8; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:58:41Z,1794877121,cartservice,3,New size: 3; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T00:59:56Z,1794877196,cartservice,2,New size: 2; reason: All metrics below target
+2026-11-17T01:00:41Z,1794877241,recommendationservice,9,New size: 9; reason: All metrics below target
+2026-11-17T01:00:56Z,1794877256,currencyservice,9,New size: 9; reason: All metrics below target
+2026-11-17T01:00:56Z,1794877256,productcatalogservice,6,New size: 6; reason: All metrics below target
+2026-11-17T01:01:26Z,1794877286,cartservice,1,New size: 1; reason: All metrics below target
+2026-11-17T01:01:26Z,1794877286,productcatalogservice,5,New size: 5; reason: All metrics below target
+2026-11-17T01:01:26Z,1794877286,recommendationservice,5,New size: 5; reason: All metrics below target
+2026-11-17T01:01:41Z,1794877301,currencyservice,5,New size: 5; reason: All metrics below target
+2026-11-17T01:01:41Z,1794877301,frontend,8,New size: 8; reason: All metrics below target
+2026-11-17T01:01:41Z,1794877301,productcatalogservice,4,New size: 4; reason: All metrics below target
+2026-11-17T01:01:41Z,1794877301,recommendationservice,4,New size: 4; reason: All metrics below target
+2026-11-17T01:01:56Z,1794877316,frontend,6,New size: 6; reason: All metrics below target
+2026-11-17T01:01:56Z,1794877316,productcatalogservice,3,New size: 3; reason: All metrics below target
+2026-11-17T01:01:56Z,1794877316,recommendationservice,2,New size: 2; reason: All metrics below target
+2026-11-17T01:02:11Z,1794877331,frontend,4,New size: 4; reason: All metrics below target
+2026-11-17T01:02:11Z,1794877331,productcatalogservice,2,New size: 2; reason: All metrics below target
+2026-11-17T01:02:26Z,1794877346,frontend,3,New size: 3; reason: All metrics below target
+2026-11-17T01:02:56Z,1794877376,productcatalogservice,3,New size: 3; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:11Z,1794877391,frontend,9,(combined from similar events): New size: 9; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:11Z,1794877391,productcatalogservice,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:11Z,1794877391,recommendationservice,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:41Z,1794877421,currencyservice,6,New size: 6; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:41Z,1794877421,frontend,10,New size: 10; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:56Z,1794877436,cartservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:56Z,1794877436,currencyservice,8,(combined from similar events): New size: 8; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:56Z,1794877436,productcatalogservice,7,New size: 7; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:03:57Z,1794877437,recommendationservice,8,(combined from similar events): New size: 8; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:04:11Z,1794877451,currencyservice,10,New size: 10; reason: cpu container resource utilization (percentage of request) above target
+2026-11-17T01:04:12Z,1794877452,recommendationservice,10,New size: 10; reason: cpu container resource utilization (percentage of request) above target

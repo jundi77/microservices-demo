@@ -1,0 +1,64 @@
+[2026-10-26 15:29:51,114] k8s-lab/INFO/locust.main: Starting Locust 2.43.0
+[2026-10-26 15:29:51,114] k8s-lab/INFO/locust.runners: Shape test starting.
+[2026-10-26 15:29:51,114] k8s-lab/INFO/locust.runners: Shape worker starting
+[2026-10-26 15:29:51,115] k8s-lab/INFO/locust.runners: Shape test updating to 50 users at 40.00 spawn rate
+[2026-10-26 15:29:51,115] k8s-lab/INFO/locust.runners: Ramping to 50 users at a rate of 40.00 per second
+[2026-10-26 15:29:52,116] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 50} (50 total users)
+[2026-10-26 15:32:51,377] k8s-lab/INFO/locust.runners: Shape test updating to 1200 users at 40.00 spawn rate
+[2026-10-26 15:32:51,377] k8s-lab/INFO/locust.runners: Ramping to 1200 users at a rate of 40.00 per second
+[2026-10-26 15:33:19,451] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 1200} (1200 total users)
+[2026-10-26 15:38:52,061] k8s-lab/INFO/locust.runners: Shape test updating to 300 users at 40.00 spawn rate
+[2026-10-26 15:38:52,062] k8s-lab/INFO/locust.runners: Ramping to 300 users at a rate of 40.00 per second
+[2026-10-26 15:39:14,176] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 300} (300 total users)
+[2026-10-26 15:41:51,916] k8s-lab/INFO/locust.runners: Shape test updating to 50 users at 40.00 spawn rate
+[2026-10-26 15:41:51,916] k8s-lab/INFO/locust.runners: Ramping to 50 users at a rate of 40.00 per second
+[2026-10-26 15:41:57,945] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 50} (50 total users)
+[2026-10-26 15:44:51,750] k8s-lab/INFO/locust.runners: Shape test stopping
+[2026-10-26 15:44:51,764] k8s-lab/INFO/locust.main: --run-time limit reached, shutting down
+[2026-10-26 15:44:51,784] k8s-lab/INFO/locust.main: writing html report to file: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-none-20261026T152720Z-r1/locust-report.html
+[2026-10-26 15:44:51,785] k8s-lab/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                               5326     0(0.00%) |    179       8    1694    120 |    5.91        0.00
+GET      /cart                                                                          12760     0(0.00%) |    766       3    4116    830 |   14.17        0.00
+POST     /cart                                                                          12273     0(0.00%) |    840       6    3893    930 |   13.63        0.00
+POST     /cart/checkout                                                                  4081    32(0.78%) |    707       6    3197    680 |    4.53        0.04
+GET      /product/0PUK6V6EV0                                                             5970     0(0.00%) |    768       3    3283    890 |    6.63        0.00
+GET      /product/1YMWWN1N4O                                                             6054     0(0.00%) |    770       3    3256    920 |    6.72        0.00
+GET      /product/2ZYFJ3GM2N                                                             5998     0(0.00%) |    771       3    3266    920 |    6.66        0.00
+GET      /product/66VCHSJNUP                                                             6035     0(0.00%) |    770       3    3267    880 |    6.70        0.00
+GET      /product/6E92ZMYYFZ                                                             6078     0(0.00%) |    768       3    3235    900 |    6.75        0.00
+GET      /product/9SIQT8TOJO                                                             6130     0(0.00%) |    771       3    3297    920 |    6.81        0.00
+GET      /product/L9ECAV7KIM                                                             5917     0(0.00%) |    780       3    3242    930 |    6.57        0.00
+GET      /product/LS4PSXUNUM                                                             5927     0(0.00%) |    786       3    3290    950 |    6.58        0.00
+GET      /product/OLJCESPC7Z                                                             6032     0(0.00%) |    761       3    3255    880 |    6.70        0.00
+POST     /setCurrency                                                                    8284     0(0.00%) |    170       8    1773    110 |    9.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     96865    32(0.03%) |    693       3    4116    610 |  107.55        0.04
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /                                                                                     120    180    210    270    370    620    930   1000   1500   1700   1700   5326
+GET      /cart                                                                                 830   1100   1200   1300   1500   1600   2400   3000   3600   3800   4100  12760
+POST     /cart                                                                                 930   1200   1300   1400   1500   1800   2600   3300   3700   3900   3900  12273
+POST     /cart/checkout                                                                        680   1100   1200   1300   1500   1600   2400   2800   3100   3200   3200   4081
+GET      /product/0PUK6V6EV0                                                                   890   1200   1300   1300   1500   1600   2300   2700   3200   3300   3300   5970
+GET      /product/1YMWWN1N4O                                                                   920   1200   1300   1300   1500   1600   2200   2700   3200   3300   3300   6054
+GET      /product/2ZYFJ3GM2N                                                                   920   1200   1300   1300   1500   1600   2200   2700   3100   3300   3300   5998
+GET      /product/66VCHSJNUP                                                                   880   1200   1300   1300   1500   1600   2300   2700   3200   3300   3300   6035
+GET      /product/6E92ZMYYFZ                                                                   900   1200   1300   1300   1500   1600   2200   2600   3100   3200   3200   6078
+GET      /product/9SIQT8TOJO                                                                   920   1200   1300   1300   1500   1600   2000   2600   3100   3300   3300   6130
+GET      /product/L9ECAV7KIM                                                                   930   1200   1300   1300   1500   1600   2300   2700   3200   3200   3200   5917
+GET      /product/LS4PSXUNUM                                                                   950   1200   1300   1300   1500   1600   2100   2600   3200   3300   3300   5927
+GET      /product/OLJCESPC7Z                                                                   880   1200   1300   1300   1500   1600   2200   2500   3100   3300   3300   6032
+POST     /setCurrency                                                                          110    150    180    200    420    740   1000   1100   1400   1800   1800   8284
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            610   1100   1200   1300   1400   1600   2100   2700   3500   3800   4100  96865
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+32                 POST /cart/checkout: LocustBadStatusCode(code=500)                                                  
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

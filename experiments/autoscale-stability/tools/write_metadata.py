@@ -30,6 +30,7 @@ def main():
         "stages": env["STAGES"],
         "spawn_rate": float(env["SPAWN_RATE"]),
         "autoscale_mode": env["MODE"],
+        "variant": env.get("VARIANT") or None,
         "target_url": env["TARGET_URL"],
         "host_ip": env["HOST_IP"],
         "namespace": env["NAMESPACE"],
@@ -49,6 +50,10 @@ def main():
             "hpa_cpu_utilization": num("HPA_CPU_UTILIZATION"),
             "hpa_memory_utilization": num("HPA_MEMORY_UTILIZATION"),
             "hpa_scale_down_window": num("HPA_SCALE_DOWN_WINDOW"),
+        },
+        "server_cpu": {
+            "request": env.get("SERVER_CPU_REQUEST") or "manifest default",
+            "limit": env.get("SERVER_CPU_LIMIT") or "manifest default",
         },
         "application": {"name": "frontend", "architecture": "microservices (Online Boutique)"},
         "runtime": {"python": platform.python_version(), "locust": locust_version},

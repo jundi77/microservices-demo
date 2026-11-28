@@ -1,0 +1,2 @@
+time_utc,epoch,hpa,new_size,message
+2026-11-02T16:34:54Z,1793637294,frontend,2,New size: 2; reason: memory container resource utilization (percentage of request) above target

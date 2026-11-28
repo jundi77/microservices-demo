@@ -1,0 +1,21 @@
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                                           SELECTOR
+deployment.apps/adservice               1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7               app=adservice
+deployment.apps/cartservice             1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7             app=cartservice
+deployment.apps/checkoutservice         1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7         app=checkoutservice
+deployment.apps/currencyservice         1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7         app=currencyservice
+deployment.apps/emailservice            1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7            app=emailservice
+deployment.apps/frontend                1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7                app=frontend
+deployment.apps/loadgenerator           0/0     0            0           7d23h   main         us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7           app=loadgenerator
+deployment.apps/paymentservice          1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7          app=paymentservice
+deployment.apps/productcatalogservice   1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7   app=productcatalogservice
+deployment.apps/recommendationservice   1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7   app=recommendationservice
+deployment.apps/redis-cart              1/1     1            1           7d23h   redis        redis:alpine                                                                                     app=redis-cart
+deployment.apps/shippingservice         1/1     1            1           7d23h   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7         app=shippingservice
+
+NAME                                                        REFERENCE                          TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/cartservice             Deployment/cartservice             cpu: 0%/50%   1         5         1          91s
+horizontalpodautoscaler.autoscaling/checkoutservice         Deployment/checkoutservice         cpu: 1%/50%   1         5         1          91s
+horizontalpodautoscaler.autoscaling/currencyservice         Deployment/currencyservice         cpu: 1%/50%   1         5         1          91s
+horizontalpodautoscaler.autoscaling/frontend                Deployment/frontend                cpu: 1%/50%   1         5         1          91s
+horizontalpodautoscaler.autoscaling/productcatalogservice   Deployment/productcatalogservice   cpu: 1%/50%   1         5         1          91s
+horizontalpodautoscaler.autoscaling/recommendationservice   Deployment/recommendationservice   cpu: 1%/50%   1         5         1          91s

@@ -1,0 +1,47 @@
+{
+  "experiment_id": "boutique-flashsale-memory-20261102T201154Z-r3",
+  "profile": "flashsale",
+  "stages": "180:50 360:1200 180:300 180:50",
+  "spawn_rate": 40.0,
+  "autoscale_mode": "memory",
+  "variant": null,
+  "target_url": "http://boutique.192.168.18.60.sslip.io",
+  "host_ip": "192.168.18.60",
+  "namespace": "boutique",
+  "measurement_start_epoch": 1793650490,
+  "measurement_end_epoch": 1793651391,
+  "sample_interval_seconds": 1.0,
+  "warmup_seconds": 60,
+  "warmup_users": 10,
+  "cooldown_seconds": 60,
+  "replicate": 3,
+  "locust_exit_code": 1,
+  "autoscale": {
+    "scale_targets": [
+      "frontend",
+      "productcatalogservice",
+      "currencyservice",
+      "recommendationservice",
+      "cartservice",
+      "checkoutservice"
+    ],
+    "fixed_replicas": 1,
+    "hpa_min": 1,
+    "hpa_max": 5,
+    "hpa_cpu_utilization": 50,
+    "hpa_memory_utilization": 70,
+    "hpa_scale_down_window": 60
+  },
+  "server_cpu": {
+    "request": "manifest default",
+    "limit": "manifest default"
+  },
+  "application": {
+    "name": "frontend",
+    "architecture": "microservices (Online Boutique)"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "locust": "locust 2.43.0 from /home/helmi/microservices-demo/experiments/autoscale-stability/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  }
+}

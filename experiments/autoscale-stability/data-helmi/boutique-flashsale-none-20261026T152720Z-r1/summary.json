@@ -1,0 +1,170 @@
+{
+  "experiment_id": "boutique-flashsale-none-20261026T152720Z-r1",
+  "profile": "flashsale",
+  "autoscale_mode": "none",
+  "replicate": 1,
+  "stages": "180:50 360:1200 180:300 180:50",
+  "stage_trim_seconds": 30,
+  "requests": 96848.0,
+  "failed": 32.0,
+  "error_rate": 0.00033041467041136624,
+  "mean_client_cv_10s": 0.06994595263710403,
+  "mean_server_cv_10s": 0.0789634081111259,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 180,
+      "users": 50,
+      "client_rps": {
+        "n": 150,
+        "mean": 10.946666666666667,
+        "std": 4.024733375914929,
+        "cv": 0.36766748257444537
+      },
+      "client_cv_10s": 0.09140854349521263,
+      "server_rps": {
+        "n": 150,
+        "mean": 13.661606116600757,
+        "std": 0.6958867920388029,
+        "cv": 0.0509374070734775
+      },
+      "server_cv_10s": 0.04653120342324387,
+      "rps_per_user": 0.21893333333333334,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.0
+    },
+    {
+      "stage": 2,
+      "start_s": 180,
+      "end_s": 540,
+      "users": 1200,
+      "client_rps": {
+        "n": 328,
+        "mean": 221.46646341463415,
+        "std": 74.89073858007406,
+        "cv": 0.3381583713641647
+      },
+      "client_cv_10s": 0.0902366231691011,
+      "server_rps": {
+        "n": 328,
+        "mean": 266.1453105313926,
+        "std": 11.710131074583884,
+        "cv": 0.043999013363050184
+      },
+      "server_cv_10s": 0.0428739822499756,
+      "rps_per_user": 0.1845553861788618,
+      "p95_latency_ms_median": 1500.0,
+      "error_rate": 0.00031556128749005293
+    },
+    {
+      "stage": 3,
+      "start_s": 540,
+      "end_s": 720,
+      "users": 300,
+      "client_rps": {
+        "n": 150,
+        "mean": 65.05333333333333,
+        "std": 10.973908449894534,
+        "cv": 0.16869094768233042
+      },
+      "client_cv_10s": 0.02852778294103816,
+      "server_rps": {
+        "n": 150,
+        "mean": 83.84564921943378,
+        "std": 17.02942780788241,
+        "cv": 0.2031044898145451
+      },
+      "server_cv_10s": 0.1921251930572692,
+      "rps_per_user": 0.21684444444444442,
+      "p95_latency_ms_median": 36.0,
+      "error_rate": 0.00030744004919040785
+    },
+    {
+      "stage": 4,
+      "start_s": 720,
+      "end_s": 900,
+      "users": 50,
+      "client_rps": {
+        "n": 150,
+        "mean": 10.9,
+        "std": 3.7069678631268217,
+        "cv": 0.3400887947822772
+      },
+      "client_cv_10s": 0.06961086094306423,
+      "server_rps": {
+        "n": 150,
+        "mean": 13.425832689645171,
+        "std": 0.8883674828780189,
+        "cv": 0.0661685203006576
+      },
+      "server_cv_10s": 0.03432325371401491,
+      "rps_per_user": 0.218,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.0
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "recommendationservice": {
+      "min": 0.0,
+      "max": 1.0,
+      "changes": 6
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {}
+}

@@ -1,0 +1,28 @@
+config                n        rps          p95      cv_client      cv_server   worst_p95_awal    detik>SLO  biaya
+none                  3      220±1     1333±153    0.064±0.027    0.028±0.013         2233±833       375±24   1.0x
+memory                3      222±4     1300±200    0.048±0.032    0.034±0.022         1933±924       337±34   1.5x
+cpu-t80               2      257±1      340±240    0.046±0.005    0.054±0.017         2250±919       161±49   1.7x
+cpu                   3      258±2        133±6    0.068±0.039    0.066±0.020        4567±5572       100±27   1.8x
+cpu-t30               2      260±0        158±4    0.024±0.005    0.044±0.009          1035±92        73±13   2.0x
+cpu-prescale          3      261±1        123±6    0.020±0.003    0.024±0.001          580±165        32±14   2.5x
+cpu-tuned             1      256±0        265±0    0.029±0.000    0.043±0.000           1000±0        133±0   2.4x
+cpu-tuned-prescale    1      256±0        260±0    0.029±0.000    0.031±0.000           1800±0         81±0   3.1x
+
+none                 cvc=0.090 p95=1500 worst=2500 over=347
+none                 cvc=0.067 p95=1300 worst=1300 over=384
+none                 cvc=0.036 p95=1200 worst=2900 over=393
+memory               cvc=0.029 p95=1100 worst=1400 over=357
+memory               cvc=0.031 p95=1300 worst=1400 over=356
+memory               cvc=0.086 p95=1500 worst=3000 over=298
+cpu-t80              cvc=0.049 p95=170 worst=2900 over=126
+cpu-t80              cvc=0.043 p95=510 worst=1600 over=196
+cpu                  cvc=0.114 p95=130 worst=11000 over=70
+cpu                  cvc=0.044 p95=130 worst=1400 over=108
+cpu                  cvc=0.048 p95=140 worst=1300 over=122
+cpu-t30              cvc=0.028 p95=160 worst=1100 over=82
+cpu-t30              cvc=0.021 p95=155 worst=970 over=64
+cpu-prescale         cvc=0.023 p95=120 worst=390 over=18
+cpu-prescale         cvc=0.018 p95=130 worst=670 over=31
+cpu-prescale         cvc=0.020 p95=120 worst=680 over=46
+cpu-tuned            cvc=0.029 p95=265 worst=1000 over=133
+cpu-tuned-prescale   cvc=0.029 p95=260 worst=1800 over=81

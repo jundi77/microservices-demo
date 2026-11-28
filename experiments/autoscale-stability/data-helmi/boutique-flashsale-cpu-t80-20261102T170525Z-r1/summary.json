@@ -1,0 +1,176 @@
+{
+  "experiment_id": "boutique-flashsale-cpu-t80-20261102T170525Z-r1",
+  "profile": "flashsale",
+  "autoscale_mode": "cpu",
+  "replicate": 1,
+  "stages": "180:50 360:1200 180:300 180:50",
+  "stage_trim_seconds": 30,
+  "requests": 107812.0,
+  "failed": 19.0,
+  "error_rate": 0.00017623270136904982,
+  "mean_client_cv_10s": 0.06450304995424529,
+  "mean_server_cv_10s": 0.08785618741893526,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 180,
+      "users": 50,
+      "client_rps": {
+        "n": 150,
+        "mean": 10.593333333333334,
+        "std": 3.561721676035222,
+        "cv": 0.3362229398397
+      },
+      "client_cv_10s": 0.07376824801557005,
+      "server_rps": {
+        "n": 150,
+        "mean": 13.016266666666667,
+        "std": 0.5800087324807404,
+        "cv": 0.04456029884253091
+      },
+      "server_cv_10s": 0.032879155933292464,
+      "rps_per_user": 0.21186666666666668,
+      "p95_latency_ms_median": 14.0,
+      "error_rate": 0.0006293266205160479
+    },
+    {
+      "stage": 2,
+      "start_s": 180,
+      "end_s": 540,
+      "users": 1200,
+      "client_rps": {
+        "n": 328,
+        "mean": 256.2301829268293,
+        "std": 48.48218788238068,
+        "cv": 0.18921341478425888
+      },
+      "client_cv_10s": 0.049459127614770004,
+      "server_rps": {
+        "n": 328,
+        "mean": 306.194582675426,
+        "std": 20.55752774376688,
+        "cv": 0.06713877026870321
+      },
+      "server_cv_10s": 0.06603592780898097,
+      "rps_per_user": 0.2135251524390244,
+      "p95_latency_ms_median": 170.0,
+      "error_rate": 0.00014233862358550993
+    },
+    {
+      "stage": 3,
+      "start_s": 540,
+      "end_s": 720,
+      "users": 300,
+      "client_rps": {
+        "n": 149,
+        "mean": 64.7248322147651,
+        "std": 10.018806006167875,
+        "cv": 0.15479076056812663
+      },
+      "client_cv_10s": 0.03285460841201835,
+      "server_rps": {
+        "n": 149,
+        "mean": 84.20421843773303,
+        "std": 16.550842437272234,
+        "cv": 0.19655597717483927
+      },
+      "server_cv_10s": 0.18827534816504318,
+      "rps_per_user": 0.21574944071588367,
+      "p95_latency_ms_median": 18.0,
+      "error_rate": 0.0003097573567372225
+    },
+    {
+      "stage": 4,
+      "start_s": 720,
+      "end_s": 900,
+      "users": 50,
+      "client_rps": {
+        "n": 149,
+        "mean": 11.167785234899329,
+        "std": 4.188792454136941,
+        "cv": 0.37507817047259867
+      },
+      "client_cv_10s": 0.10193021577462276,
+      "server_rps": {
+        "n": 149,
+        "mean": 13.823121252796422,
+        "std": 1.0781855834714298,
+        "cv": 0.07799870693120864
+      },
+      "server_cv_10s": 0.06423431776842442,
+      "rps_per_user": 0.22335570469798657,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.0005984440454817474
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 2.0,
+      "changes": 2
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 1.0,
+      "max": 5.0,
+      "changes": 5
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 5.0,
+      "changes": 5
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 5.0,
+      "changes": 4
+    },
+    "recommendationservice": {
+      "min": 1.0,
+      "max": 5.0,
+      "changes": 5
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {
+    "currencyservice": 5,
+    "frontend": 6,
+    "recommendationservice": 6,
+    "productcatalogservice": 5,
+    "cartservice": 2
+  }
+}

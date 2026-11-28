@@ -8,7 +8,7 @@
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then
-    echo "Usage: $0 scenarios/<skenario>.env none|cpu|memory" >&2
+    echo "Usage: $0 scenarios/<skenario>.env none|cpu|memory|vpa|fixedN|deepscaler" >&2
     exit 2
 fi
 
@@ -25,7 +25,7 @@ export MODE
 "$ROOT/scripts/check-environment.sh"
 
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
-export EXPERIMENT_ID="boutique-${PROFILE}-${MODE}-${STAMP}-r${REPLICATE}"
+export EXPERIMENT_ID="boutique-${PROFILE}-${MODE}${VARIANT:+-$VARIANT}-${STAMP}-r${REPLICATE}"
 OUT="$ROOT/results/$EXPERIMENT_ID"
 mkdir -p "$OUT"
 cp "$ROOT/config/experiment.env" "$OUT/experiment.env"
@@ -34,13 +34,26 @@ LOG="$OUT/run.log"
 
 log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*" | tee -a "$LOG"; }
 
-log "experiment_id=$EXPERIMENT_ID profile=$PROFILE mode=$MODE stages=\"$STAGES\" target=$TARGET_URL"
+log "experiment_id=$EXPERIMENT_ID profile=$PROFILE mode=$MODE variant=${VARIANT:-} cpu=${SERVER_CPU_REQUEST:-default}/${SERVER_CPU_LIMIT:-default} stages=\"$STAGES\" target=$TARGET_URL"
 
 log "Matikan loadgenerator bawaan agar tidak ada trafik lain"
 kubectl -n "$NAMESPACE" scale deployment loadgenerator --replicas=0 >>"$LOG" 2>&1 || true
 
 log "Pasang mode autoscale: $MODE"
 "$ROOT/scripts/set-autoscale.sh" "$MODE" >>"$LOG" 2>&1
+if [ "$MODE" = deepscaler ]; then
+    DEEPSCALER_PYTHON=${DEEPSCALER_PYTHON:-$HOME/deepscaler-venv/bin/python}
+    DEEPSCALER_MODEL=${DEEPSCALER_MODEL:-$ROOT/tools/deepscaler/model.pt}
+    log "Jalankan controller DeepScaler ($DEEPSCALER_MODEL)"
+    cp "$DEEPSCALER_MODEL" "$OUT/deepscaler-model.pt"
+    "$DEEPSCALER_PYTHON" "$ROOT/tools/deepscaler/controller.py" --model "$DEEPSCALER_MODEL" \
+        --prometheus "$PROMETHEUS_URL" --namespace "$NAMESPACE" --queries "$ROOT/queries/boutique-metrics.env" \
+        --log "$OUT/deepscaler-decisions.csv" --min "$HPA_MIN" --max "$HPA_MAX" \
+        --util "$(awk "BEGIN{print $HPA_CPU_UTILIZATION/100}")" --scale-down-window "$HPA_SCALE_DOWN_WINDOW" \
+        > "$OUT/deepscaler.log" 2>&1 &
+    DEEPSCALER_PID=$!
+    trap 'kill $DEEPSCALER_PID 2>/dev/null || true' EXIT
+fi
 log "Settle ${SETTLE_SECONDS}s"
 sleep "$SETTLE_SECONDS"
 
@@ -83,6 +96,11 @@ python3 "$ROOT/tools/write_metadata.py" "$OUT"
 
 log "Cool-down ${COOLDOWN_SECONDS}s"
 sleep "$COOLDOWN_SECONDS"
+
+if [ -n "${DEEPSCALER_PID:-}" ]; then
+    log "Hentikan controller DeepScaler"
+    kill "$DEEPSCALER_PID" 2>/dev/null || true
+fi
 
 if [ "$AUTO_COLLECT" = 1 ]; then
     log "Collect metrik Prometheus"

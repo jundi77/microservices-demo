@@ -1,0 +1,174 @@
+{
+  "experiment_id": "boutique-flashsale-memory-20261102T183838Z-r2",
+  "profile": "flashsale",
+  "autoscale_mode": "memory",
+  "replicate": 2,
+  "stages": "180:50 360:1200 180:300 180:50",
+  "stage_trim_seconds": 30,
+  "requests": 95282.0,
+  "failed": 169.0,
+  "error_rate": 0.001773682332444743,
+  "mean_client_cv_10s": 0.05767461205533859,
+  "mean_server_cv_10s": 0.06791777250474816,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 180,
+      "users": 50,
+      "client_rps": {
+        "n": 150,
+        "mean": 11.153333333333334,
+        "std": 3.414805244019947,
+        "cv": 0.3061690296491285
+      },
+      "client_cv_10s": 0.08658816694542264,
+      "server_rps": {
+        "n": 150,
+        "mean": 13.7264,
+        "std": 0.5913212143357366,
+        "cv": 0.04307911865716696
+      },
+      "server_cv_10s": 0.039448615450683774,
+      "rps_per_user": 0.2230666666666667,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.0005977286312014345
+    },
+    {
+      "stage": 2,
+      "start_s": 180,
+      "end_s": 540,
+      "users": 1200,
+      "client_rps": {
+        "n": 328,
+        "mean": 217.08993902439025,
+        "std": 29.30868074425643,
+        "cv": 0.13500708911693773
+      },
+      "client_cv_10s": 0.03060022483135717,
+      "server_rps": {
+        "n": 328,
+        "mean": 262.4108991333888,
+        "std": 6.632046236966022,
+        "cv": 0.025273516682684807
+      },
+      "server_cv_10s": 0.01787451943652246,
+      "rps_per_user": 0.1809082825203252,
+      "p95_latency_ms_median": 1300.0,
+      "error_rate": 0.0022824017026996752
+    },
+    {
+      "stage": 3,
+      "start_s": 540,
+      "end_s": 720,
+      "users": 300,
+      "client_rps": {
+        "n": 149,
+        "mean": 65.1006711409396,
+        "std": 8.778617269715545,
+        "cv": 0.13484680135954805
+      },
+      "client_cv_10s": 0.034347128205420026,
+      "server_rps": {
+        "n": 149,
+        "mean": 83.75382550335571,
+        "std": 14.153724922632959,
+        "cv": 0.16899198141183258
+      },
+      "server_cv_10s": 0.1623375934958551,
+      "rps_per_user": 0.21700223713646533,
+      "p95_latency_ms_median": 39.0,
+      "error_rate": 0.0005140859551717047
+    },
+    {
+      "stage": 4,
+      "start_s": 720,
+      "end_s": 900,
+      "users": 50,
+      "client_rps": {
+        "n": 149,
+        "mean": 10.651006711409396,
+        "std": 3.3347599583304914,
+        "cv": 0.31309340503544
+      },
+      "client_cv_10s": 0.07916292823915452,
+      "server_rps": {
+        "n": 149,
+        "mean": 13.060671140939597,
+        "std": 0.7347086795619672,
+        "cv": 0.05625351650260689
+      },
+      "server_cv_10s": 0.05201036163593132,
+      "rps_per_user": 0.2130201342281879,
+      "p95_latency_ms_median": 16.0,
+      "error_rate": 0.0
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 2.0,
+      "changes": 1
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 3.0,
+      "max": 5.0,
+      "changes": 2
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 2.0,
+      "changes": 2
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "recommendationservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {
+    "currencyservice": 2,
+    "cartservice": 1,
+    "frontend": 2
+  }
+}

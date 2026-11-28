@@ -1,0 +1,45 @@
+[2026-11-02 17:06:57,014] k8s-lab/INFO/locust.main: Starting Locust 2.43.0
+[2026-11-02 17:06:57,014] k8s-lab/INFO/locust.main: Run time limit set to 60 seconds
+[2026-11-02 17:06:57,015] k8s-lab/INFO/locust.runners: Ramping to 10 users at a rate of 40.00 per second
+[2026-11-02 17:06:57,015] k8s-lab/INFO/locust.runners: All users spawned: {"WebsiteUser": 10} (10 total users)
+[2026-11-02 17:07:56,906] k8s-lab/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-02 17:07:56,918] k8s-lab/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                                 21     0(0.00%) |     69      10     132     25 |    0.35        0.00
+GET      /cart                                                                             12     0(0.00%) |     11       7      18     11 |    0.20        0.00
+POST     /cart                                                                             17     0(0.00%) |     12      11      15     12 |    0.29        0.00
+POST     /cart/checkout                                                                     3     0(0.00%) |     16      13      20     16 |    0.05        0.00
+GET      /product/0PUK6V6EV0                                                                9     0(0.00%) |     11       9      18     11 |    0.15        0.00
+GET      /product/1YMWWN1N4O                                                                5     0(0.00%) |     10       8      14     11 |    0.08        0.00
+GET      /product/2ZYFJ3GM2N                                                                5     0(0.00%) |     11       8      13     12 |    0.08        0.00
+GET      /product/66VCHSJNUP                                                               10     0(0.00%) |     10       8      12     11 |    0.17        0.00
+GET      /product/6E92ZMYYFZ                                                                5     0(0.00%) |     11       9      12     12 |    0.08        0.00
+GET      /product/9SIQT8TOJO                                                                7     0(0.00%) |     11      10      14     12 |    0.12        0.00
+GET      /product/L9ECAV7KIM                                                               11     0(0.00%) |     11       9      12     12 |    0.18        0.00
+GET      /product/LS4PSXUNUM                                                               10     0(0.00%) |     11       9      16     11 |    0.17        0.00
+GET      /product/OLJCESPC7Z                                                               12     0(0.00%) |     12       8      19     12 |    0.20        0.00
+POST     /setCurrency                                                                      12     0(0.00%) |     15      11      23     13 |    0.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       139     0(0.00%) |     20       7     132     12 |    2.33        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /                                                                                      25    130    130    130    130    130    130    130    130    130    130     21
+GET      /cart                                                                                  11     11     13     13     15     19     19     19     19     19     19     12
+POST     /cart                                                                                  12     13     13     13     15     16     16     16     16     16     16     17
+POST     /cart/checkout                                                                         16     16     21     21     21     21     21     21     21     21     21      3
+GET      /product/0PUK6V6EV0                                                                    11     12     12     12     18     18     18     18     18     18     18      9
+GET      /product/1YMWWN1N4O                                                                    11     12     12     14     14     14     14     14     14     14     14      5
+GET      /product/2ZYFJ3GM2N                                                                    12     13     13     13     13     13     13     13     13     13     13      5
+GET      /product/66VCHSJNUP                                                                    12     12     12     12     12     12     12     12     12     12     12     10
+GET      /product/6E92ZMYYFZ                                                                    12     12     12     12     12     12     12     12     12     12     12      5
+GET      /product/9SIQT8TOJO                                                                    12     12     12     12     14     14     14     14     14     14     14      7
+GET      /product/L9ECAV7KIM                                                                    12     12     12     12     12     12     12     12     12     12     12     11
+GET      /product/LS4PSXUNUM                                                                    11     12     12     12     17     17     17     17     17     17     17     10
+GET      /product/OLJCESPC7Z                                                                    12     12     12     12     16     20     20     20     20     20     20     12
+POST     /setCurrency                                                                           14     14     23     23     23     24     24     24     24     24     24     12
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             12     13     14     15     23    130    130    130    130    130    130    139
+

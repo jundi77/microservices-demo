@@ -1,0 +1,26 @@
+time_utc,epoch,hpa,new_size,message
+2026-11-02T19:41:03Z,1793648463,currencyservice,3,New size: 3; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:03Z,1793648463,frontend,4,New size: 4; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:03Z,1793648463,productcatalogservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:03Z,1793648463,recommendationservice,4,New size: 4; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:48Z,1793648508,cartservice,2,New size: 2; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:48Z,1793648508,currencyservice,4,New size: 4; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:48Z,1793648508,frontend,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:48Z,1793648508,productcatalogservice,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:41:48Z,1793648508,recommendationservice,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:42:03Z,1793648523,currencyservice,5,New size: 5; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:42:33Z,1793648553,cartservice,3,New size: 3; reason: cpu container resource utilization (percentage of request) above target
+2026-11-02T19:45:18Z,1793648718,cartservice,2,New size: 2; reason: All metrics below target
+2026-11-02T19:47:33Z,1793648853,productcatalogservice,4,New size: 4; reason: All metrics below target
+2026-11-02T19:47:34Z,1793648854,cartservice,1,New size: 1; reason: All metrics below target
+2026-11-02T19:47:48Z,1793648868,currencyservice,3,New size: 3; reason: All metrics below target
+2026-11-02T19:47:48Z,1793648868,frontend,4,New size: 4; reason: All metrics below target
+2026-11-02T19:47:49Z,1793648869,productcatalogservice,2,New size: 2; reason: All metrics below target
+2026-11-02T19:47:49Z,1793648869,recommendationservice,3,New size: 3; reason: All metrics below target
+2026-11-02T19:48:04Z,1793648884,currencyservice,2,New size: 2; reason: All metrics below target
+2026-11-02T19:48:04Z,1793648884,recommendationservice,2,New size: 2; reason: All metrics below target
+2026-11-02T19:50:19Z,1793649019,frontend,3,New size: 3; reason: All metrics below target
+2026-11-02T19:50:19Z,1793649019,productcatalogservice,1,New size: 1; reason: All metrics below target
+2026-11-02T19:50:34Z,1793649034,currencyservice,1,New size: 1; reason: All metrics below target
+2026-11-02T19:50:34Z,1793649034,frontend,1,New size: 1; reason: All metrics below target
+2026-11-02T19:50:34Z,1793649034,recommendationservice,1,New size: 1; reason: All metrics below target

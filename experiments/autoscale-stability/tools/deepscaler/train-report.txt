@@ -1,0 +1,87 @@
+epoch 0 train_l1 0.2395 val_l1(log rps) 0.2713
+epoch 50 train_l1 0.0836 val_l1(log rps) 0.1563
+epoch 100 train_l1 0.0868 val_l1(log rps) 0.1733
+epoch 150 train_l1 0.0780 val_l1(log rps) 0.1676
+epoch 200 train_l1 0.0566 val_l1(log rps) 0.1960
+epoch 250 train_l1 0.0503 val_l1(log rps) 0.1661
+epoch 299 train_l1 0.0769 val_l1(log rps) 0.1723
+{
+ "target": "residual log1p(max RPS horizon) - log1p(RPS now)",
+ "samples_train": 2156,
+ "samples_val": 521,
+ "val_l1_log": 0.1358204185962677,
+ "mae_rps": {
+  "frontend": 8.569474220275879,
+  "productcatalogservice": 43.425262451171875,
+  "currencyservice": 24.189245223999023,
+  "recommendationservice": 6.100430011749268,
+  "cartservice": 7.702876567840576,
+  "checkoutservice": 0.38805902004241943
+ },
+ "mae_rps_naive_last_value": {
+  "frontend": 16.12459945678711,
+  "productcatalogservice": 76.8387222290039,
+  "currencyservice": 46.237998962402344,
+  "recommendationservice": 10.971272468566895,
+  "cartservice": 15.160143852233887,
+  "checkoutservice": 0.6294132471084595
+ },
+ "cpu_per_req": {
+  "frontend": 0.0021583528723567724,
+  "productcatalogservice": 0.00017333996947854757,
+  "currencyservice": 0.00036118458956480026,
+  "recommendationservice": 0.001396630541421473,
+  "cartservice": 0.0004983143298886716,
+  "checkoutservice": 0.002423034282401204
+ },
+ "adjacency": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.6169999837875366,
+   0.17900000512599945,
+   0.0,
+   0.10100000351667404,
+   0.0,
+   0.10199999809265137
+  ],
+  [
+   1.8240000009536743,
+   0.0010000000474974513,
+   0.1720000058412552,
+   0.0,
+   0.0020000000949949026,
+   0.0989999994635582
+  ],
+  [
+   0.8759999871253967,
+   0.0,
+   0.0,
+   0.4230000078678131,
+   0.004000000189989805,
+   0.0
+  ],
+  [
+   1.781999945640564,
+   0.0,
+   0.0,
+   0.0,
+   0.17399999499320984,
+   0.11999999731779099
+  ],
+  [
+   1.0440000295639038,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.367000013589859
+  ]
+ ]
+}

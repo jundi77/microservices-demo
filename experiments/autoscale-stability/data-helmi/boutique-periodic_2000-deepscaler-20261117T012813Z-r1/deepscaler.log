@@ -1,0 +1,1 @@
+DeepScaler aktif: interval 15s, util 0.5, replika 1-10, req {'frontend': 0.1, 'productcatalogservice': 0.1, 'currencyservice': 0.1, 'recommendationservice': 0.1, 'cartservice': 0.2, 'checkoutservice': 0.1}

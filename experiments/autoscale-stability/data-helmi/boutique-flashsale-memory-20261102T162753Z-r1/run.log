@@ -1,0 +1,64 @@
+2026-11-02T16:27:53Z experiment_id=boutique-flashsale-memory-20261102T162753Z-r1 profile=flashsale mode=memory variant= cpu=default/default stages="180:50 360:1200 180:300 180:50" target=http://boutique.192.168.18.60.sslip.io
+2026-11-02T16:27:53Z Matikan loadgenerator bawaan agar tidak ada trafik lain
+deployment.apps/loadgenerator scaled
+2026-11-02T16:27:53Z Pasang mode autoscale: memory
+Hapus HPA lama di namespace boutique
+No resources found
+frontend: cpu request=100m limit=200m
+productcatalogservice: cpu request=100m limit=200m
+currencyservice: cpu request=100m limit=200m
+recommendationservice: cpu request=100m limit=200m
+cartservice: cpu request=200m limit=300m
+checkoutservice: cpu request=100m limit=200m
+deployment.apps/frontend scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+horizontalpodautoscaler.autoscaling/frontend created
+horizontalpodautoscaler.autoscaling/productcatalogservice created
+horizontalpodautoscaler.autoscaling/currencyservice created
+horizontalpodautoscaler.autoscaling/recommendationservice created
+horizontalpodautoscaler.autoscaling/cartservice created
+horizontalpodautoscaler.autoscaling/checkoutservice created
+deployment "frontend" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+Waiting for deployment "currencyservice" rollout to finish: 1 of 2 updated replicas are available...
+deployment "currencyservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+Waiting for deployment "cartservice" rollout to finish: 1 of 2 updated replicas are available...
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+frontend                1/1     1            1           7d23h
+productcatalogservice   1/1     1            1           7d23h
+currencyservice         2/2     2            2           7d23h
+recommendationservice   1/1     1            1           7d23h
+cartservice             2/2     2            2           7d23h
+checkoutservice         1/1     1            1           7d23h
+NAME                    REFERENCE                          TARGETS            MINPODS   MAXPODS   REPLICAS   AGE
+cartservice             Deployment/cartservice             memory: 104%/70%   1         5         2          26s
+checkoutservice         Deployment/checkoutservice         memory: 31%/70%    1         5         1          26s
+currencyservice         Deployment/currencyservice         memory: 130%/70%   1         5         2          26s
+frontend                Deployment/frontend                memory: 39%/70%    1         5         1          26s
+productcatalogservice   Deployment/productcatalogservice   memory: 41%/70%    1         5         1          26s
+recommendationservice   Deployment/recommendationservice   memory: 24%/70%    1         5         1          26s
+Mode autoscale aktif: memory
+2026-11-02T16:28:20Z Settle 90s
+2026-11-02T16:29:50Z Warm-up 60s dengan 10 user (tidak direkam)
+2026-11-02T16:30:50Z Pengukuran mulai: 1793637050
+2026-11-02T16:45:50Z Pengukuran selesai: 1793637950 (locust rc=1)
+2026-11-02T16:45:51Z Cool-down 60s
+2026-11-02T16:46:51Z Collect metrik Prometheus
+Created: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-memory-20261102T162753Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-memory-20261102T162753Z-r1/metrics
+timeline.csv: 896 baris, 68 kolom per deployment
+boutique-flashsale-memory-20261102T162753Z-r1: 98028 request, error rate 0.004713
+  stage 1 (50 user): client 10.6 rps cv10s=0.07131  server cv10s=0.03523  p95=17 ms
+  stage 2 (1200 user): client 224.6 rps cv10s=0.02884  server cv10s=0.02539  p95=1100 ms
+  stage 3 (300 user): client 66.33 rps cv10s=0.03223  server cv10s=0.175  p95=17 ms
+  stage 4 (50 user): client 10.71 rps cv10s=0.07681  server cv10s=0.03537  p95=17 ms
+  scaling: frontend 1->2
+2026-11-02T16:46:51Z Selesai: /home/helmi/microservices-demo/experiments/autoscale-stability/results/boutique-flashsale-memory-20261102T162753Z-r1
