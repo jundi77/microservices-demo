@@ -1,0 +1,300 @@
+boutique    48m         Normal    Started                 pod/frontend-6f97854785-rfkmh                   Container started
+boutique    48m         Normal    Created                 pod/frontend-6f97854785-rfkmh                   Container created
+boutique    48m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-5djkl      Container created
+boutique    48m         Normal    Started                 pod/recommendationservice-7cf46f44b9-bsxpk      Container started
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice            issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: 183bf4863edc6f6487928324dd2fd18bbcab4a52281970e3baddc3486af09825
+boutique    48m         Normal    Pulled                  pod/currencyservice-d4bcd9987-lbpsm             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Created                 pod/currencyservice-d4bcd9987-lbpsm             Container created
+boutique    48m         Normal    Pulled                  pod/frontend-6f97854785-rfkmh                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Started                 pod/currencyservice-d4bcd9987-lbpsm             Container started
+boutique    48m         Normal    Started                 pod/frontend-6f97854785-rrk8h                   Container started
+boutique    48m         Warning   Unhealthy               pod/frontend-6f97854785-rrk8h                   Startup probe failed: HTTP probe failed with statuscode: 503
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: 5eb329c85271da5f503674f377e9bfa21af371a655ccaf689d0b24807b4cc57e
+boutique    48m         Warning   FailedCreate            replicaset/adservice-869d8fb67f                 Error creating: pods "adservice-869d8fb67f-bnvsx" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    48m         Normal    Pulled                  pod/frontend-6f97854785-gkmzq                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-5djkl      Container started
+boutique    48m         Normal    Started                 pod/recommendationservice-7cf46f44b9-jqmrj      Container started
+boutique    48m         Normal    Created                 pod/recommendationservice-7cf46f44b9-jqmrj      Container created
+boutique    48m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-5djkl      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: a40f57ce26ab122e08921eac2c2e05064769ac0f97372c210ae3e27c573e5aa9
+boutique    48m         Normal    Created                 pod/currencyservice-d4bcd9987-d5s2m             Container created
+boutique    48m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-jqmrj      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Started                 pod/recommendationservice-7cf46f44b9-jqmrj      Container started
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: 385c4f4de575ecacf2832d48e57aef292754e06eb5e6b69478eebf03bca85a86
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/recommendationservice            issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: fe2fe8d2c6cd9ca700c04d5f9730bb0a8cd671c065f4e2dd054bb305be238d5c
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/recommendationservice            issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: e5bfd1e31ad3db502c23fd05944a66038d876ec64d9b313240d00e8427e0736e
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                  issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:12 +0000 UTC: 837c1818325db745063e3a48c6dab11e2700ae60fe6a4cd76716091c29eb03fb
+boutique    48m         Normal    Pulled                  pod/currencyservice-d4bcd9987-d5s2m             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Created                 pod/frontend-6f97854785-gkmzq                   Container created
+boutique    48m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-lbpsm             Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    48m         Normal    Started                 pod/currencyservice-d4bcd9987-k7bmx             Container started
+boutique    48m         Normal    Started                 pod/frontend-6f97854785-gkmzq                   Container started
+boutique    48m         Normal    Pulled                  pod/frontend-6f97854785-rrk8h                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    48m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-jqmrj      Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    48m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-lbpsm             Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    48m         Normal    Created                 pod/frontend-6f97854785-rrk8h                   Container created
+boutique    48m         Warning   FailedCreate            replicaset/adservice-869d8fb67f                 (combined from similar events): Error creating: pods "adservice-869d8fb67f-vcz8w" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    48m         Normal    Started                 pod/frontend-6f97854785-rrk8h                   Container started
+boutique    48m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-5djkl      Container started
+boutique    48m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-bsxpk      Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    48m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-bsxpk      Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    48m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-k7bmx             Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    48m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-k7bmx             Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    48m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-jqmrj      Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    48m         Normal    Pulled                  pod/adservice-869d8fb67f-tb8mp                  Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    48m         Normal    Pulled                  pod/adservice-869d8fb67f-tb8mp                  Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    48m         Normal    IssuedLeafCertificate   serviceaccount/adservice                        issued certificate for adservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 18:51:16 +0000 UTC: 375eb466074992281145bb9256672262d8fcf46b1c9fa6c7f01f5babd6ec2f53
+boutique    48m         Normal    SuccessfulCreate        replicaset/adservice-869d8fb67f                 Created pod: adservice-869d8fb67f-tb8mp
+boutique    48m         Normal    Started                 pod/adservice-869d8fb67f-tb8mp                  Container started
+boutique    48m         Normal    Created                 pod/adservice-869d8fb67f-tb8mp                  Container created
+boutique    48m         Normal    Created                 pod/adservice-869d8fb67f-tb8mp                  Container created
+boutique    48m         Normal    Started                 pod/adservice-869d8fb67f-tb8mp                  Container started
+boutique    48m         Normal    Scheduled               pod/adservice-869d8fb67f-tb8mp                  Successfully assigned boutique/adservice-869d8fb67f-tb8mp to mylab99-worker
+boutique    48m         Normal    Injected                deployment/adservice                            Linkerd sidecar proxy injected
+boutique    48m         Normal    Started                 pod/adservice-869d8fb67f-tb8mp                  Container started
+boutique    48m         Normal    Created                 pod/adservice-869d8fb67f-tb8mp                  Container created
+boutique    48m         Normal    Pulled                  pod/adservice-869d8fb67f-tb8mp                  Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-d5s2m             Stopping container linkerd-proxy
+boutique    23m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                  Deleted pod: frontend-6f97854785-rfkmh
+boutique    23m         Normal    Killing                 pod/adservice-869d8fb67f-tb8mp                  Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/adservice-869d8fb67f-tb8mp                  Stopping container server
+boutique    23m         Normal    SuccessfulDelete        replicaset/adservice-869d8fb67f                 Deleted pod: adservice-869d8fb67f-tb8mp
+boutique    23m         Normal    ScalingReplicaSet       deployment/adservice                            Scaled down replica set adservice-869d8fb67f from 2 to 1
+boutique    23m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-5djkl      Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-d5s2m             Stopping container server
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-k7bmx             Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-k7bmx             Stopping container server
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-m7kb6             Stopping container linkerd-proxy
+boutique    23m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-d5s2m
+boutique    23m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-k7bmx
+boutique    23m         Normal    Killing                 pod/currencyservice-d4bcd9987-m7kb6             Stopping container server
+boutique    23m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-5djkl      Stopping container server
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-gkmzq                   Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-gkmzq                   Stopping container server
+boutique    23m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-m7kb6
+boutique    23m         Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49     Deleted pod: productcatalogservice-7d9b7b6f49-5djkl
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-rfkmh                   Stopping container server
+boutique    23m         Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled down replica set currencyservice-d4bcd9987 from 4 to 1
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-rrk8h                   Stopping container linkerd-proxy
+boutique    23m         Normal    ScalingReplicaSet       deployment/frontend                             Scaled down replica set frontend-6f97854785 from 4 to 1
+boutique    23m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                  Deleted pod: frontend-6f97854785-gkmzq
+boutique    23m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                  Deleted pod: frontend-6f97854785-rrk8h
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-rfkmh                   Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/frontend-6f97854785-rrk8h                   Stopping container server
+boutique    23m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9     Deleted pod: recommendationservice-7cf46f44b9-jqmrj
+boutique    23m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9     Deleted pod: recommendationservice-7cf46f44b9-bsxpk
+boutique    23m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-jqmrj      Stopping container linkerd-proxy
+boutique    23m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-jqmrj      Stopping container server
+boutique    23m         Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled down replica set recommendationservice-7cf46f44b9 from 3 to 1
+boutique    23m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-bsxpk      Stopping container server
+boutique    23m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-bsxpk      Stopping container linkerd-proxy
+boutique    23m         Warning   Unhealthy               pod/productcatalogservice-7d9b7b6f49-5djkl      Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    20m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:19:31 +0000 UTC: fd1dd5d04adfb166acb45f3e69505cc35ba2941844e092180680e608957ded77
+boutique    20m         Normal    ScalingReplicaSet       deployment/frontend                             Scaled up replica set frontend-6f97854785 from 1 to 2
+boutique    20m         Normal    Created                 pod/frontend-6f97854785-prgkq                   Container created
+boutique    20m         Normal    Started                 pod/frontend-6f97854785-prgkq                   Container started
+boutique    20m         Normal    Started                 pod/frontend-6f97854785-prgkq                   Container started
+boutique    20m         Normal    Pulled                  pod/frontend-6f97854785-prgkq                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    20m         Normal    SuccessfulRescale       horizontalpodautoscaler/frontend                New size: 2; reason: cpu container resource utilization (percentage of request) above target
+boutique    20m         Normal    SuccessfulCreate        replicaset/frontend-6f97854785                  Created pod: frontend-6f97854785-prgkq
+boutique    20m         Normal    Created                 pod/frontend-6f97854785-prgkq                   Container created
+boutique    20m         Normal    Pulled                  pod/frontend-6f97854785-prgkq                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    20m         Normal    Scheduled               pod/frontend-6f97854785-prgkq                   Successfully assigned boutique/frontend-6f97854785-prgkq to mylab99-worker3
+boutique    20m         Normal    Created                 pod/frontend-6f97854785-prgkq                   Container created
+boutique    20m         Normal    Pulled                  pod/frontend-6f97854785-prgkq                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    20m         Normal    Started                 pod/frontend-6f97854785-prgkq                   Container started
+boutique    14m         Normal    ScalingReplicaSet       deployment/frontend                             Scaled up replica set frontend-6f97854785 from 2 to 3
+boutique    14m         Normal    SuccessfulCreate        replicaset/frontend-6f97854785                  Created pod: frontend-6f97854785-bmnrr
+boutique    14m         Normal    SuccessfulRescale       horizontalpodautoscaler/frontend                New size: 3; reason: cpu container resource utilization (percentage of request) above target
+boutique    14m         Normal    Scheduled               pod/frontend-6f97854785-bmnrr                   Successfully assigned boutique/frontend-6f97854785-bmnrr to mylab99-worker2
+boutique    14m         Normal    Pulled                  pod/frontend-6f97854785-bmnrr                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    14m         Normal    Created                 pod/frontend-6f97854785-bmnrr                   Container created
+boutique    14m         Normal    Started                 pod/frontend-6f97854785-bmnrr                   Container started
+boutique    14m         Normal    Pulled                  pod/frontend-6f97854785-bmnrr                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    14m         Normal    Started                 pod/frontend-6f97854785-bmnrr                   Container started
+boutique    14m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:25:17 +0000 UTC: 3d180b77cd554310d4c5a39de525e6170658f76a563d2759cea9aad4bbaeb7ed
+boutique    14m         Normal    Created                 pod/frontend-6f97854785-bmnrr                   Container created
+boutique    14m         Normal    Created                 pod/frontend-6f97854785-bmnrr                   Container created
+boutique    14m         Normal    Started                 pod/frontend-6f97854785-bmnrr                   Container started
+boutique    14m         Normal    Pulled                  pod/frontend-6f97854785-bmnrr                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    14m         Normal    SuccessfulRescale       horizontalpodautoscaler/currencyservice         New size: 2; reason: cpu container resource utilization (percentage of request) above target
+boutique    14m         Normal    Scheduled               pod/currencyservice-d4bcd9987-w2pqb             Successfully assigned boutique/currencyservice-d4bcd9987-w2pqb to mylab99-worker3
+boutique    14m         Normal    Pulled                  pod/currencyservice-d4bcd9987-w2pqb             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    14m         Normal    Created                 pod/currencyservice-d4bcd9987-w2pqb             Container created
+boutique    14m         Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled up replica set currencyservice-d4bcd9987 from 1 to 2
+boutique    14m         Normal    Started                 pod/currencyservice-d4bcd9987-w2pqb             Container started
+boutique    14m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987            Created pod: currencyservice-d4bcd9987-w2pqb
+boutique    14m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                  issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:26:02 +0000 UTC: d8371b6ca2f36348893f4234570b42662dbd71a391910ebbbf0f512463d7a393
+boutique    14m         Normal    Created                 pod/currencyservice-d4bcd9987-w2pqb             Container created
+boutique    14m         Normal    Started                 pod/currencyservice-d4bcd9987-w2pqb             Container started
+boutique    14m         Normal    Pulled                  pod/currencyservice-d4bcd9987-w2pqb             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    13m         Normal    Pulled                  pod/currencyservice-d4bcd9987-w2pqb             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    13m         Normal    Created                 pod/currencyservice-d4bcd9987-w2pqb             Container created
+boutique    13m         Normal    Started                 pod/currencyservice-d4bcd9987-w2pqb             Container started
+boutique    13m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-w2pqb             Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    13m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-w2pqb             Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    12m         Normal    Started                 pod/recommendationservice-7cf46f44b9-tlckp      Container started
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container started
+boutique    12m         Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled up replica set recommendationservice-7cf46f44b9 from 1 to 2
+boutique    12m         Normal    ScalingReplicaSet       deployment/productcatalogservice                Scaled up replica set productcatalogservice-7d9b7b6f49 from 1 to 2
+boutique    12m         Normal    SuccessfulCreate        replicaset/recommendationservice-7cf46f44b9     Created pod: recommendationservice-7cf46f44b9-tlckp
+boutique    12m         Normal    Scheduled               pod/recommendationservice-7cf46f44b9-tlckp      Successfully assigned boutique/recommendationservice-7cf46f44b9-tlckp to mylab99-worker
+boutique    12m         Normal    SuccessfulCreate        replicaset/productcatalogservice-7d9b7b6f49     Created pod: productcatalogservice-7d9b7b6f49-dpbtc
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/productcatalogservice   New size: 2; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 2; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-tlckp      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/recommendationservice-7cf46f44b9-tlckp      Container created
+boutique    12m         Normal    Scheduled               pod/productcatalogservice-7d9b7b6f49-dpbtc      Successfully assigned boutique/productcatalogservice-7d9b7b6f49-dpbtc to mylab99-worker
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-dpbtc      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container created
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/recommendationservice            issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:17 +0000 UTC: 8ea6795321f739e0067362c7fac8ae7784d32ae4795d3dfd9e49c915a32f90c1
+boutique    12m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-tlckp      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container created
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container started
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-dpbtc      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice            issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:17 +0000 UTC: d597d980cd0db9e66f5e2348f40b5a046e671872bc01ddb55b43f9a5d9fcf981
+boutique    12m         Normal    Created                 pod/recommendationservice-7cf46f44b9-tlckp      Container created
+boutique    12m         Normal    Started                 pod/recommendationservice-7cf46f44b9-tlckp      Container started
+boutique    12m         Normal    Started                 pod/recommendationservice-7cf46f44b9-tlckp      Container started
+boutique    12m         Normal    Created                 pod/recommendationservice-7cf46f44b9-tlckp      Container created
+boutique    12m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-tlckp      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-dpbtc      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container created
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Container started
+boutique    12m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-tlckp      Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    12m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-tlckp      Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    12m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-tlckp      Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-mvrcf             Container started
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/currencyservice         New size: 4; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    Scheduled               pod/currencyservice-d4bcd9987-mvrcf             Successfully assigned boutique/currencyservice-d4bcd9987-mvrcf to mylab99-worker
+boutique    12m         Normal    Scheduled               pod/currencyservice-d4bcd9987-rqxsl             Successfully assigned boutique/currencyservice-d4bcd9987-rqxsl to mylab99-worker2
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-rqxsl             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-rqxsl             Container created
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-rqxsl             Container started
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mvrcf             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987            Created pod: currencyservice-d4bcd9987-rqxsl
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-mvrcf             Container created
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/frontend                New size: 4; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled up replica set currencyservice-d4bcd9987 from 2 to 4
+boutique    12m         Normal    Scheduled               pod/frontend-6f97854785-brtzq                   Successfully assigned boutique/frontend-6f97854785-brtzq to mylab99-worker3
+boutique    12m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987            Created pod: currencyservice-d4bcd9987-mvrcf
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-brtzq                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-brtzq                   Container created
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-brtzq                   Container started
+boutique    12m         Normal    ScalingReplicaSet       deployment/frontend                             Scaled up replica set frontend-6f97854785 from 3 to 4
+boutique    12m         Normal    Injected                deployment/frontend                             Linkerd sidecar proxy injected
+boutique    12m         Normal    Injected                deployment/currencyservice                      Linkerd sidecar proxy injected
+boutique    12m         Normal    SuccessfulCreate        replicaset/frontend-6f97854785                  Created pod: frontend-6f97854785-brtzq
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                  issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:32 +0000 UTC: 9444eaf3030c2f241c0e7589ccf90d387008567cdfff8bad2eb302f9dfc84c92
+boutique    12m         Warning   Unhealthy               pod/frontend-6f97854785-brtzq                   Startup probe failed: HTTP probe failed with statuscode: 503
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-mvrcf             Container started
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-brtzq                   Container started
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-brtzq                   Container created
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-brtzq                   Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-rqxsl             Container started
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/frontend                         issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:32 +0000 UTC: e532f11e44031f196f8dd912d68e37777453387786a5d7033794e034ed7a0f04
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                  issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:32 +0000 UTC: ac00bec7c840a1d2a79f49205129c6688801fe6a3505eaa9856d46159e92a26b
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-mvrcf             Container created
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mvrcf             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-rqxsl             Container created
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-rqxsl             Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-mvrcf             Container created
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-mvrcf             Container started
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mvrcf             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-mvrcf             Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-rqxsl             Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-rqxsl             Container created
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-rqxsl             Container started
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-brtzq                   Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-brtzq                   Container created
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-brtzq                   Container started
+boutique    12m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-mvrcf             Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    12m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-rqxsl             Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    12m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-rqxsl             Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-krqgt" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container started
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-54bm7" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-4hb5j" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/productcatalogservice   New size: 4; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    Injected                deployment/productcatalogservice                Linkerd sidecar proxy injected
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-2bvm7" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-ndqk2" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 3; reason: cpu container resource utilization (percentage of request) above target
+boutique    12m         Normal    ScalingReplicaSet       deployment/productcatalogservice                Scaled up replica set productcatalogservice-7d9b7b6f49 from 2 to 4
+boutique    12m         Normal    SuccessfulCreate        replicaset/productcatalogservice-7d9b7b6f49     Created pod: productcatalogservice-7d9b7b6f49-2jg7r
+boutique    12m         Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled up replica set recommendationservice-7cf46f44b9 from 2 to 3
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container created
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-w8q8m      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Scheduled               pod/productcatalogservice-7d9b7b6f49-w8q8m      Successfully assigned boutique/productcatalogservice-7d9b7b6f49-w8q8m to mylab99-worker
+boutique    12m         Normal    SuccessfulCreate        replicaset/productcatalogservice-7d9b7b6f49     Created pod: productcatalogservice-7d9b7b6f49-w8q8m
+boutique    12m         Normal    Scheduled               pod/productcatalogservice-7d9b7b6f49-2jg7r      Successfully assigned boutique/productcatalogservice-7d9b7b6f49-2jg7r to mylab99-worker3
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-f2sfd" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-l7nfq" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-2jg7r      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container created
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container started
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice            issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:47 +0000 UTC: 791b311d915b2bf6c5839e47135bf7f601e2d8131e4b64721a2bb7ad83cc74f3
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-2jg7r      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-7w6wn" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container created
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-w8q8m      Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container started
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice            issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 19:27:47 +0000 UTC: e12b99a40c44f32e15b5c92d17969c4c6deaa38be943c42953bcbce327c04c8f
+boutique    12m         Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     Error creating: pods "recommendationservice-7cf46f44b9-n7tc4" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container started
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container created
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container started
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Container created
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-w8q8m      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-2jg7r      Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container created
+boutique    12m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Container started
+boutique    12m         Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled up replica set recommendationservice-7cf46f44b9 from 3 to 4
+boutique    12m         Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 4; reason: cpu container resource utilization (percentage of request) above target
+boutique    9m31s       Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 3; reason: All metrics below target
+boutique    9m31s       Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled down replica set recommendationservice-7cf46f44b9 from 4 to 3
+boutique    7m50s       Warning   FailedCreate            replicaset/recommendationservice-7cf46f44b9     (combined from similar events): Error creating: pods "recommendationservice-7cf46f44b9-ckbn5" is forbidden: exceeded quota: bottleneck-pod-budget, requested: pods=1, used: pods=21, limited: pods=21
+boutique    7m50s       Normal    Injected                deployment/recommendationservice                Linkerd sidecar proxy injected
+boutique    7m16s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Stopping container linkerd-proxy
+boutique    7m16s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-w8q8m      Stopping container server
+boutique    7m16s       Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49     Deleted pod: productcatalogservice-7d9b7b6f49-w8q8m
+boutique    7m16s       Normal    ScalingReplicaSet       deployment/productcatalogservice                Scaled down replica set productcatalogservice-7d9b7b6f49 from 4 to 3
+boutique    7m16s       Normal    SuccessfulRescale       horizontalpodautoscaler/productcatalogservice   New size: 3; reason: All metrics below target
+boutique    2m46s       Normal    Killing                 pod/currencyservice-d4bcd9987-mvrcf             Stopping container linkerd-proxy
+boutique    2m46s       Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-mvrcf
+boutique    2m46s       Normal    SuccessfulRescale       horizontalpodautoscaler/currencyservice         New size: 3; reason: All metrics below target
+boutique    2m46s       Normal    Killing                 pod/currencyservice-d4bcd9987-mvrcf             Stopping container server
+boutique    2m46s       Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled down replica set currencyservice-d4bcd9987 from 4 to 3
+boutique    2m41s       Warning   Unhealthy               pod/currencyservice-d4bcd9987-mvrcf             Liveness probe failed: Get "http://10.244.3.63:4191/live": dial tcp 10.244.3.63:4191: connect: connection refused
+boutique    2m31s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Stopping container server
+boutique    2m31s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-dpbtc      Stopping container linkerd-proxy
+boutique    2m31s       Normal    ScalingReplicaSet       deployment/productcatalogservice                Scaled down replica set productcatalogservice-7d9b7b6f49 from 3 to 2
+boutique    2m31s       Normal    SuccessfulRescale       horizontalpodautoscaler/productcatalogservice   New size: 2; reason: All metrics below target
+boutique    2m31s       Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49     Deleted pod: productcatalogservice-7d9b7b6f49-dpbtc
+boutique    2m16s       Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled down replica set recommendationservice-7cf46f44b9 from 3 to 2
+boutique    2m16s       Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 2; reason: All metrics below target
+boutique    106s        Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-w2pqb
+boutique    106s        Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled down replica set currencyservice-d4bcd9987 from 3 to 2
+boutique    106s        Normal    SuccessfulRescale       horizontalpodautoscaler/currencyservice         New size: 2; reason: All metrics below target
+boutique    106s        Normal    Killing                 pod/currencyservice-d4bcd9987-w2pqb             Stopping container server
+boutique    106s        Normal    Killing                 pod/currencyservice-d4bcd9987-w2pqb             Stopping container linkerd-proxy
+boutique    76s         Normal    ScalingReplicaSet       deployment/frontend                             Scaled down replica set frontend-6f97854785 from 4 to 3
+boutique    76s         Normal    SuccessfulRescale       horizontalpodautoscaler/frontend                New size: 3; reason: All metrics below target
+boutique    76s         Normal    Killing                 pod/frontend-6f97854785-brtzq                   Stopping container linkerd-proxy
+boutique    76s         Normal    Killing                 pod/frontend-6f97854785-brtzq                   Stopping container server
+boutique    76s         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                  Deleted pod: frontend-6f97854785-brtzq
+boutique    46s         Normal    ScalingReplicaSet       deployment/productcatalogservice                Scaled down replica set productcatalogservice-7d9b7b6f49 from 2 to 1
+boutique    46s         Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49     Deleted pod: productcatalogservice-7d9b7b6f49-2jg7r
+boutique    46s         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Stopping container linkerd-proxy
+boutique    46s         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-2jg7r      Stopping container server
+boutique    46s         Normal    SuccessfulRescale       horizontalpodautoscaler/productcatalogservice   New size: 1; reason: All metrics below target
+boutique    16s         Normal    ScalingReplicaSet       deployment/recommendationservice                Scaled down replica set recommendationservice-7cf46f44b9 from 2 to 1
+boutique    16s         Normal    ScalingReplicaSet       deployment/currencyservice                      Scaled down replica set currencyservice-d4bcd9987 from 2 to 1
+boutique    16s         Normal    Killing                 pod/recommendationservice-7cf46f44b9-tlckp      Stopping container server
+boutique    16s         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987            Deleted pod: currencyservice-d4bcd9987-rqxsl
+boutique    16s         Normal    Killing                 pod/currencyservice-d4bcd9987-rqxsl             Stopping container server
+boutique    16s         Normal    Killing                 pod/currencyservice-d4bcd9987-rqxsl             Stopping container linkerd-proxy
+boutique    16s         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9     Deleted pod: recommendationservice-7cf46f44b9-tlckp
+boutique    16s         Normal    Killing                 pod/recommendationservice-7cf46f44b9-tlckp      Stopping container linkerd-proxy
+boutique    16s         Normal    SuccessfulRescale       horizontalpodautoscaler/recommendationservice   New size: 1; reason: All metrics below target
+boutique    16s         Normal    SuccessfulRescale       horizontalpodautoscaler/currencyservice         New size: 1; reason: All metrics below target

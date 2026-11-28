@@ -1,0 +1,789 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"adservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"adservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: adservice
+    namespace: boutique
+    resourceVersion: "760222"
+    uid: 82bd6ce4-02ee-4f91-9586-b09e2c00ace2
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: adservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:18:10Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 4
+          averageValue: 9m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"cartservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"cartservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: cartservice
+    namespace: boutique
+    resourceVersion: "760221"
+    uid: 4fff295d-aa60-4561-9fc3-c9b7a81f2af3
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: cartservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:17:55Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 9
+          averageValue: 19m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"checkoutservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"checkoutservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: checkoutservice
+    namespace: boutique
+    resourceVersion: "760365"
+    uid: 7791056e-4bed-4f4b-aec8-3289ecdf7248
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: checkoutservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 4
+          averageValue: 4m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"currencyservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"currencyservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: currencyservice
+    namespace: boutique
+    resourceVersion: "760366"
+    uid: 12443d77-7b45-4a38-9008-79d1ddc85982
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: currencyservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:28:56Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-11-28T19:25:41Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 28
+          averageValue: 28m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    lastScaleTime: "2026-11-28T19:39:26Z"
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"emailservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"emailservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: emailservice
+    namespace: boutique
+    resourceVersion: "760364"
+    uid: 29c3e01d-2391-4219-b57f-1431ec467adb
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: emailservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 3
+          averageValue: 3m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"frontend","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"frontend"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: frontend
+    namespace: boutique
+    resourceVersion: "760288"
+    uid: a978611e-2bfd-418e-93a8-ecd144e80b31
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: frontend
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:36:41Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-11-28T19:19:11Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 37
+          averageValue: 37m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 3
+    desiredReplicas: 3
+    lastScaleTime: "2026-11-28T19:38:26Z"
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"paymentservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"paymentservice"}}}
+    creationTimestamp: "2026-11-28T19:16:10Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: paymentservice
+    namespace: boutique
+    resourceVersion: "759854"
+    uid: c28dafc3-8bf3-4a83-924e-0781a633abf7
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: paymentservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:10Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 2
+          averageValue: 2m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"productcatalogservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"productcatalogservice"}}}
+    creationTimestamp: "2026-11-28T19:16:11Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: productcatalogservice
+    namespace: boutique
+    resourceVersion: "760367"
+    uid: a2c06492-3a25-4512-b8c6-29e1d63f2c5c
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: productcatalogservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-11-28T19:26:56Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 39
+          averageValue: 39m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    lastScaleTime: "2026-11-28T19:38:56Z"
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"recommendationservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"recommendationservice"}}}
+    creationTimestamp: "2026-11-28T19:16:11Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: recommendationservice
+    namespace: boutique
+    resourceVersion: "760368"
+    uid: b4d66041-f38f-4006-96ea-2cf673a6598d
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: recommendationservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    - lastTransitionTime: "2026-11-28T19:26:56Z"
+      message: the HPA controller did not scale the workload to zero
+      reason: NotScaledToZero
+      status: "False"
+      type: ScaledToZero
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 23
+          averageValue: 23m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    lastScaleTime: "2026-11-28T19:39:26Z"
+    observedGeneration: 1
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"experiment":"boutique-autoscale"},"name":"shippingservice","namespace":"boutique"},"spec":{"behavior":{"scaleDown":{"stabilizationWindowSeconds":60}},"maxReplicas":4,"metrics":[{"containerResource":{"container":"server","name":"cpu","target":{"averageUtilization":50,"type":"Utilization"}},"type":"ContainerResource"}],"minReplicas":1,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"shippingservice"}}}
+    creationTimestamp: "2026-11-28T19:16:11Z"
+    generation: 1
+    labels:
+      experiment: boutique-autoscale
+    name: shippingservice
+    namespace: boutique
+    resourceVersion: "760152"
+    uid: 45913cef-6202-4a88-8aa1-aaa247e19d62
+  spec:
+    behavior:
+      scaleDown:
+        policies:
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 60
+      scaleUp:
+        policies:
+        - periodSeconds: 15
+          type: Pods
+          value: 4
+        - periodSeconds: 15
+          type: Percent
+          value: 100
+        selectPolicy: Max
+        stabilizationWindowSeconds: 0
+    maxReplicas: 4
+    metrics:
+    - containerResource:
+        container: server
+        name: cpu
+        target:
+          averageUtilization: 50
+          type: Utilization
+      type: ContainerResource
+    minReplicas: 1
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: shippingservice
+  status:
+    conditions:
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: recommended size matches current size
+      reason: ReadyForNewScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the HPA was able to successfully calculate a replica count from cpu
+        container resource utilization (percentage of request)
+      reason: ValidMetricFound
+      status: "True"
+      type: ScalingActive
+    - lastTransitionTime: "2026-11-28T19:16:11Z"
+      message: the desired count is within the acceptable range
+      reason: DesiredWithinRange
+      status: "False"
+      type: ScalingLimited
+    currentMetrics:
+    - containerResource:
+        container: server
+        current:
+          averageUtilization: 5
+          averageValue: 5m
+        name: cpu
+      type: ContainerResource
+    currentReplicas: 1
+    desiredReplicas: 1
+    observedGeneration: 1
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,25 @@
+/usr/local/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/usr/local/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+PBScaler on ns=boutique SLO=200.0ms bounds=[1,4] budget=20
+PBScaler is running...
+func anomaly_detect coast time:0.40162411 s
+func anomaly_detect coast time:0.19402180 s
+func anomaly_detect coast time:0.14717712 s
+func anomaly_detect coast time:0.04206028 s
+func anomaly_detect coast time:0.09965612 s
+func anomaly_detect coast time:0.02288056 s
+func anomaly_detect coast time:0.04012387 s
+func waste_detection coast time:0.02190753 s
+func anomaly_detect coast time:0.04228027 s
+func anomaly_detect coast time:0.12355565 s
+func anomaly_detect coast time:0.02598320 s
+func anomaly_detect coast time:0.04122826 s
+func anomaly_detect coast time:0.02288156 s
+func anomaly_detect coast time:0.14363523 s
+func anomaly_detect coast time:0.04219638 s
+func anomaly_detect coast time:0.04127260 s
+func waste_detection coast time:0.01930953 s
+func anomaly_detect coast time:0.04082213 s
+func anomaly_detect coast time:0.02423294 s

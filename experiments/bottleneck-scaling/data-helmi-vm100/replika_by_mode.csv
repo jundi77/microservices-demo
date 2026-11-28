@@ -1,0 +1,6 @@
+mode,n,p90viol_req_total,p90viol_req_sale,p90_steady_peak_ms,p90_flash_crowd_max_1min,first_scale_up_after_sale_s,pods_mean,pods_max,viol_min,viol_max
+alloc,3,0.0,0.0,31.0,30.0,,20.0,20.0,0.0,0.0
+cpu,3,0.0,0.0,25.0,180.0,23.0,15.6,20.0,0.0,0.069
+deepscaler2,3,0.0,0.0,120.0,50.0,83.0,12.1,13.0,0.0,0.232
+pbscaler,3,0.0,0.0,39.0,180.0,52.0,11.8,16.0,0.0,0.0
+none,3,0.058,0.0,100.0,100.0,,10.0,10.0,0.0,0.063

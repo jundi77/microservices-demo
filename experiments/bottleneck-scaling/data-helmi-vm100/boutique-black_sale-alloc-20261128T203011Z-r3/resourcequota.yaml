@@ -1,0 +1,26 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ResourceQuota
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"ResourceQuota","metadata":{"annotations":{},"labels":{"experiment":"bottleneck-scaling"},"name":"bottleneck-pod-budget","namespace":"boutique"},"spec":{"hard":{"pods":"21"}}}
+    creationTimestamp: "2026-11-28T20:30:12Z"
+    labels:
+      experiment: bottleneck-scaling
+    name: bottleneck-pod-budget
+    namespace: boutique
+    resourceVersion: "771142"
+    uid: 11fd4cf6-c8e8-4e60-9c8e-01bee6546d30
+  spec:
+    hard:
+      pods: "21"
+  status:
+    hard:
+      pods: "21"
+    used:
+      pods: "21"
+kind: List
+metadata:
+  resourceVersion: ""

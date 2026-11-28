@@ -1,0 +1,152 @@
+NAMESPACE   LAST SEEN   TYPE      REASON                  OBJECT                                        MESSAGE
+boutique    48m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-82zw4
+boutique    48m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-b8bfn
+boutique    48m         Normal    SuccessfulDelete        replicaset/adservice-869d8fb67f               Deleted pod: adservice-869d8fb67f-srwf7
+boutique    48m         Normal    ScalingReplicaSet       deployment/adservice                          Scaled down replica set adservice-869d8fb67f from 2 to 1
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-b8bfn           Stopping container server
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-gf5x4           Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-gf5x4           Stopping container server
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-lbpsm           Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-lbpsm           Stopping container server
+boutique    48m         Normal    Killing                 pod/currencyservice-d4bcd9987-b8bfn           Stopping container linkerd-proxy
+boutique    48m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-lbpsm
+boutique    48m         Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled down replica set recommendationservice-7cf46f44b9 from 3 to 1
+boutique    48m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-j6l62
+boutique    48m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-4t7cr
+boutique    48m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-j6l62    Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-j6l62    Stopping container server
+boutique    48m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-4t7cr    Stopping container server
+boutique    48m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-4t7cr    Stopping container linkerd-proxy
+boutique    48m         Normal    ScalingReplicaSet       deployment/productcatalogservice              Scaled down replica set productcatalogservice-7d9b7b6f49 from 2 to 1
+boutique    48m         Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49   Deleted pod: productcatalogservice-7d9b7b6f49-ndk5s
+boutique    48m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-ndk5s    Stopping container server
+boutique    48m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-vq6sk
+boutique    48m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-gf5x4
+boutique    48m         Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled down replica set currencyservice-d4bcd9987 from 4 to 1
+boutique    48m         Normal    ScalingReplicaSet       deployment/frontend                           Scaled down replica set frontend-6f97854785 from 4 to 1
+boutique    48m         Normal    Killing                 pod/adservice-869d8fb67f-srwf7                Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/adservice-869d8fb67f-srwf7                Stopping container server
+boutique    48m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-jqc49
+boutique    48m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-ndk5s    Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-vq6sk                 Stopping container server
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-vq6sk                 Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-82zw4                 Stopping container linkerd-proxy
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-82zw4                 Stopping container server
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-jqc49                 Stopping container server
+boutique    48m         Normal    Killing                 pod/frontend-6f97854785-jqc49                 Stopping container linkerd-proxy
+boutique    23m         Normal    InjectionSkipped        deployment/scaler-pbscaler                    Linkerd sidecar proxy injection skipped: pod has the annotation "linkerd.io/inject:disabled"
+boutique    23m         Normal    ScalingReplicaSet       deployment/scaler-pbscaler                    Scaled up replica set scaler-pbscaler-56d4c75894 from 0 to 1
+boutique    23m         Normal    SuccessfulCreate        replicaset/scaler-pbscaler-56d4c75894         Created pod: scaler-pbscaler-56d4c75894-b629p
+boutique    23m         Normal    Started                 pod/scaler-pbscaler-56d4c75894-b629p          Container started
+boutique    23m         Normal    Created                 pod/scaler-pbscaler-56d4c75894-b629p          Container created
+boutique    23m         Normal    Pulled                  pod/scaler-pbscaler-56d4c75894-b629p          Container image "bottleneck/pbscaler:83820c5" already present on machine and can be accessed by the pod
+boutique    23m         Normal    Scheduled               pod/scaler-pbscaler-56d4c75894-b629p          Successfully assigned boutique/scaler-pbscaler-56d4c75894-b629p to mylab99-worker
+boutique    12m         Normal    Scheduled               pod/frontend-6f97854785-7b4rn                 Successfully assigned boutique/frontend-6f97854785-7b4rn to mylab99-worker3
+boutique    12m         Normal    ScalingReplicaSet       deployment/frontend                           Scaled up replica set frontend-6f97854785 from 1 to 2
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-7b4rn                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-7b4rn                 Container created
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-7b4rn                 Container started
+boutique    12m         Normal    SuccessfulCreate        replicaset/frontend-6f97854785                Created pod: frontend-6f97854785-7b4rn
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/frontend                       issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:31:30 +0000 UTC: 90c048cda39cbe2abf9be288401ca98bd24f450d1dc04b39e8a15ae0610ce469
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-7b4rn                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-7b4rn                 Container created
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-7b4rn                 Container started
+boutique    12m         Warning   Unhealthy               pod/frontend-6f97854785-7b4rn                 Startup probe failed: HTTP probe failed with statuscode: 503
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-7b4rn                 Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-7b4rn                 Container started
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-7b4rn                 Container created
+boutique    10m         Normal    ScalingReplicaSet       deployment/frontend                           Scaled up replica set frontend-6f97854785 from 2 to 3
+boutique    10m         Normal    Scheduled               pod/cartservice-6847768f4b-vh6v8              Successfully assigned boutique/cartservice-6847768f4b-vh6v8 to mylab99-worker3
+boutique    10m         Normal    Scheduled               pod/frontend-6f97854785-pbj2f                 Successfully assigned boutique/frontend-6f97854785-pbj2f to mylab99-worker
+boutique    10m         Normal    Injected                deployment/cartservice                        Linkerd sidecar proxy injected
+boutique    10m         Normal    Scheduled               pod/cartservice-6847768f4b-bqxzl              Successfully assigned boutique/cartservice-6847768f4b-bqxzl to mylab99-worker
+boutique    10m         Normal    ScalingReplicaSet       deployment/cartservice                        Scaled up replica set cartservice-6847768f4b from 1 to 3
+boutique    10m         Normal    SuccessfulCreate        replicaset/cartservice-6847768f4b             Created pod: cartservice-6847768f4b-bqxzl
+boutique    10m         Normal    SuccessfulCreate        replicaset/cartservice-6847768f4b             Created pod: cartservice-6847768f4b-vh6v8
+boutique    10m         Normal    SuccessfulCreate        replicaset/frontend-6f97854785                Created pod: frontend-6f97854785-pbj2f
+boutique    10m         Normal    Injected                deployment/frontend                           Linkerd sidecar proxy injected
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-vh6v8              Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-bqxzl              Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    IssuedLeafCertificate   serviceaccount/frontend                       issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:33:46 +0000 UTC: 23f3a57f2b3295fc72a140a3a98c4f5901f91e5cd55d94fa3eb36bd96a2ce8e3
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-vh6v8              Container created
+boutique    10m         Normal    Started                 pod/frontend-6f97854785-pbj2f                 Container started
+boutique    10m         Normal    Started                 pod/frontend-6f97854785-pbj2f                 Container started
+boutique    10m         Normal    Created                 pod/frontend-6f97854785-pbj2f                 Container created
+boutique    10m         Normal    IssuedLeafCertificate   serviceaccount/cartservice                    issued certificate for cartservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:33:46 +0000 UTC: 0e2b54f37867a2dc2541db1c7247617b453b5b3c351fb6fb2a3141769c80d7fa
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-bqxzl              Container created
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-vh6v8              Container started
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-vh6v8              Container started
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-bqxzl              Container started
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-bqxzl              Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-bqxzl              Container created
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-bqxzl              Container started
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-vh6v8              Container created
+boutique    10m         Normal    Pulled                  pod/frontend-6f97854785-pbj2f                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-vh6v8              Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Pulled                  pod/frontend-6f97854785-pbj2f                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Created                 pod/frontend-6f97854785-pbj2f                 Container created
+boutique    10m         Normal    Pulled                  pod/frontend-6f97854785-pbj2f                 Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-bqxzl              Container started
+boutique    10m         Normal    IssuedLeafCertificate   serviceaccount/cartservice                    issued certificate for cartservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:33:47 +0000 UTC: db66c6d78cb2ebed1d35afd0b0e5fa8fb9db97cf1687d89bf35e621122fe074c
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-vh6v8              Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-vh6v8              Container created
+boutique    10m         Normal    Created                 pod/frontend-6f97854785-pbj2f                 Container created
+boutique    10m         Normal    Started                 pod/frontend-6f97854785-pbj2f                 Container started
+boutique    10m         Normal    Started                 pod/cartservice-6847768f4b-vh6v8              Container started
+boutique    10m         Normal    Pulled                  pod/cartservice-6847768f4b-bqxzl              Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    10m         Normal    Created                 pod/cartservice-6847768f4b-bqxzl              Container created
+boutique    9m39s       Normal    SuccessfulCreate        replicaset/checkoutservice-657ffdfd7f         Created pod: checkoutservice-657ffdfd7f-p8kl9
+boutique    9m39s       Normal    ScalingReplicaSet       deployment/checkoutservice                    Scaled up replica set checkoutservice-657ffdfd7f from 1 to 2
+boutique    9m39s       Normal    SuccessfulCreate        replicaset/recommendationservice-7cf46f44b9   Created pod: recommendationservice-7cf46f44b9-svr92
+boutique    9m39s       Normal    Injected                deployment/recommendationservice              Linkerd sidecar proxy injected
+boutique    9m39s       Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled up replica set recommendationservice-7cf46f44b9 from 1 to 2
+boutique    9m39s       Normal    Started                 pod/checkoutservice-657ffdfd7f-p8kl9          Container started
+boutique    9m39s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-svr92    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    9m39s       Normal    Pulled                  pod/checkoutservice-657ffdfd7f-p8kl9          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    9m39s       Normal    Created                 pod/checkoutservice-657ffdfd7f-p8kl9          Container created
+boutique    9m39s       Normal    Started                 pod/recommendationservice-7cf46f44b9-svr92    Container started
+boutique    9m39s       Normal    Scheduled               pod/checkoutservice-657ffdfd7f-p8kl9          Successfully assigned boutique/checkoutservice-657ffdfd7f-p8kl9 to mylab99-worker3
+boutique    9m39s       Normal    Scheduled               pod/recommendationservice-7cf46f44b9-svr92    Successfully assigned boutique/recommendationservice-7cf46f44b9-svr92 to mylab99-worker2
+boutique    9m39s       Normal    Created                 pod/recommendationservice-7cf46f44b9-svr92    Container created
+boutique    9m39s       Normal    Injected                deployment/checkoutservice                    Linkerd sidecar proxy injected
+boutique    9m38s       Normal    Created                 pod/checkoutservice-657ffdfd7f-p8kl9          Container created
+boutique    9m38s       Normal    IssuedLeafCertificate   serviceaccount/recommendationservice          issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:34:18 +0000 UTC: efae4ff652e7bebe6e3ca2e61a4e046eaa27cdaf89fa78e509ec1e6fe26d5ee4
+boutique    9m38s       Normal    Started                 pod/recommendationservice-7cf46f44b9-svr92    Container started
+boutique    9m38s       Normal    Created                 pod/recommendationservice-7cf46f44b9-svr92    Container created
+boutique    9m38s       Normal    Started                 pod/checkoutservice-657ffdfd7f-p8kl9          Container started
+boutique    9m38s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-svr92    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    9m38s       Normal    Pulled                  pod/checkoutservice-657ffdfd7f-p8kl9          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    9m38s       Normal    IssuedLeafCertificate   serviceaccount/checkoutservice                issued certificate for checkoutservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-11-29 21:34:18 +0000 UTC: 1065f059db1cf4f235ff998162095ffe2ae79849722fefe5886825ad36910a2f
+boutique    9m37s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-svr92    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    9m37s       Normal    Created                 pod/recommendationservice-7cf46f44b9-svr92    Container created
+boutique    9m37s       Normal    Started                 pod/recommendationservice-7cf46f44b9-svr92    Container started
+boutique    9m37s       Normal    Pulled                  pod/checkoutservice-657ffdfd7f-p8kl9          Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    9m37s       Normal    Started                 pod/checkoutservice-657ffdfd7f-p8kl9          Container started
+boutique    9m37s       Normal    Created                 pod/checkoutservice-657ffdfd7f-p8kl9          Container created
+boutique    9m36s       Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-svr92    Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    9m35s       Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-svr92    Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    9m34s       Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-svr92    Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    5m28s       Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-pbj2f
+boutique    5m28s       Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-svr92
+boutique    5m28s       Normal    SuccessfulDelete        replicaset/checkoutservice-657ffdfd7f         Deleted pod: checkoutservice-657ffdfd7f-p8kl9
+boutique    5m28s       Normal    Killing                 pod/checkoutservice-657ffdfd7f-p8kl9          Stopping container server
+boutique    5m28s       Normal    ScalingReplicaSet       deployment/frontend                           Scaled down replica set frontend-6f97854785 from 3 to 2
+boutique    5m28s       Normal    Killing                 pod/checkoutservice-657ffdfd7f-p8kl9          Stopping container linkerd-proxy
+boutique    5m28s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-svr92    Stopping container linkerd-proxy
+boutique    5m28s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-svr92    Stopping container server
+boutique    5m28s       Normal    ScalingReplicaSet       deployment/checkoutservice                    Scaled down replica set checkoutservice-657ffdfd7f from 2 to 1
+boutique    5m28s       Normal    Killing                 pod/cartservice-6847768f4b-vh6v8              Stopping container linkerd-proxy
+boutique    5m28s       Normal    Killing                 pod/cartservice-6847768f4b-vh6v8              Stopping container server
+boutique    5m28s       Normal    ScalingReplicaSet       deployment/cartservice                        Scaled down replica set cartservice-6847768f4b from 3 to 2
+boutique    5m28s       Normal    SuccessfulDelete        replicaset/cartservice-6847768f4b             Deleted pod: cartservice-6847768f4b-vh6v8
+boutique    5m28s       Normal    Killing                 pod/frontend-6f97854785-pbj2f                 Stopping container server
+boutique    5m28s       Normal    Killing                 pod/frontend-6f97854785-pbj2f                 Stopping container linkerd-proxy
+boutique    5m28s       Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled down replica set recommendationservice-7cf46f44b9 from 2 to 1
+boutique    87s         Normal    SuccessfulDelete        replicaset/cartservice-6847768f4b             Deleted pod: cartservice-6847768f4b-bqxzl
+boutique    87s         Normal    Killing                 pod/cartservice-6847768f4b-bqxzl              Stopping container linkerd-proxy
+boutique    87s         Normal    ScalingReplicaSet       deployment/cartservice                        Scaled down replica set cartservice-6847768f4b from 2 to 1
+boutique    87s         Normal    Killing                 pod/frontend-6f97854785-7b4rn                 Stopping container server
+boutique    87s         Normal    Killing                 pod/frontend-6f97854785-7b4rn                 Stopping container linkerd-proxy
+boutique    87s         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-7b4rn
+boutique    87s         Normal    ScalingReplicaSet       deployment/frontend                           Scaled down replica set frontend-6f97854785 from 2 to 1
+boutique    87s         Normal    Killing                 pod/cartservice-6847768f4b-bqxzl              Stopping container server

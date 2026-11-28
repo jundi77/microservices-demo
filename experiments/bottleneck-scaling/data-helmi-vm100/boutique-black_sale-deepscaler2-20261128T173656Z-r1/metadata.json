@@ -1,0 +1,46 @@
+{
+  "experiment_id": "boutique-black_sale-deepscaler2-20261128T173656Z-r1",
+  "profile": "black_sale",
+  "stages": "180:99 240:182:0.35 60:182 30:412:7.67 180:412 180:280:0.73 30:363:2.77 120:363 120:148:1.79 120:148",
+  "spawn_rate": 10.0,
+  "autoscale_mode": "deepscaler2",
+  "target_url": "http://boutique.192.168.18.60.sslip.io",
+  "host_ip": "192.168.18.60",
+  "namespace": "boutique",
+  "measurement_start_epoch": 1795887568,
+  "measurement_end_epoch": 1795888829,
+  "sample_interval_seconds": 1.0,
+  "warmup_seconds": 60,
+  "warmup_users": 10,
+  "cooldown_seconds": 60,
+  "replicate": 1,
+  "locust_exit_code": 1,
+  "autoscale": {
+    "scale_targets": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "fixed_replicas": 1,
+    "hpa_min": 1,
+    "hpa_max": 4,
+    "hpa_cpu_utilization": 50,
+    "hpa_memory_utilization": 70,
+    "hpa_scale_down_window": 60
+  },
+  "application": {
+    "name": "frontend",
+    "architecture": "microservices (Online Boutique)"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "locust": "locust 2.43.0 from /home/helmi/microservices-demo/experiments/autoscale-stability/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  }
+}

@@ -1,0 +1,17 @@
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                           SELECTOR
+deployment.apps/adservice               1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7               app=adservice
+deployment.apps/cartservice             1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/cartservice:v0.10.7             app=cartservice
+deployment.apps/checkoutservice         1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7         app=checkoutservice
+deployment.apps/currencyservice         1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7         app=currencyservice
+deployment.apps/emailservice            1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/emailservice:v0.10.7            app=emailservice
+deployment.apps/frontend                4/4     4            4           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7                app=frontend
+deployment.apps/loadgenerator           0/0     0            0           34d   main         us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/loadgenerator:v0.10.7           app=loadgenerator
+deployment.apps/paymentservice          1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7          app=paymentservice
+deployment.apps/productcatalogservice   1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7   app=productcatalogservice
+deployment.apps/recommendationservice   1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7   app=recommendationservice
+deployment.apps/redis-cart              1/1     1            1           34d   redis        redis:alpine                                                                                     app=redis-cart
+deployment.apps/scaler-deepscaler2      1/1     1            1           23m   controller   bottleneck/deepscaler:1dd4e33-m2                                                                 app=scaler-deepscaler2
+deployment.apps/shippingservice         1/1     1            1           34d   server       us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/shippingservice:v0.10.7         app=shippingservice
+
+NAME                                  REQUEST       LIMIT   AGE
+resourcequota/bottleneck-pod-budget   pods: 15/22           23m

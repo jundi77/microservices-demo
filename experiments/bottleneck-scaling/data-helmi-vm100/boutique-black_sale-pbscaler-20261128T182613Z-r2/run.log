@@ -1,0 +1,111 @@
+2026-11-28T18:26:13Z experiment_id=boutique-black_sale-pbscaler-20261128T182613Z-r2 profile=black_sale mode=pbscaler stages="180:99 240:182:0.35 60:182 30:412:7.67 180:412 180:280:0.73 30:363:2.77 120:363 120:148:1.79 120:148" target=http://boutique.192.168.18.60.sslip.io
+2026-11-28T18:26:13Z targets=10 services, replicas [1,4], budget 20 pods
+deployment.apps/loadgenerator scaled
+2026-11-28T18:26:13Z Probes: tolerant (liveness 5s x6, readiness 5s x3)
+deployment.apps/adservice patched (no change)
+deployment.apps/cartservice patched (no change)
+deployment.apps/checkoutservice patched (no change)
+deployment.apps/currencyservice patched (no change)
+deployment.apps/emailservice patched (no change)
+deployment.apps/frontend patched (no change)
+deployment.apps/paymentservice patched (no change)
+deployment.apps/productcatalogservice patched (no change)
+deployment.apps/recommendationservice patched (no change)
+deployment.apps/shippingservice patched (no change)
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+adservice	live 15s/5s/x6	ready 15s/5s/x3
+cartservice	live 10s/5s/x6	ready 10s/5s/x3
+checkoutservice	live 10s/5s/x6	ready 10s/5s/x3
+currencyservice	live 10s/5s/x6	ready 10s/5s/x3
+emailservice	live 5s/5s/x6	ready 5s/5s/x3
+frontend	live 10s/5s/x6	ready 10s/5s/x3
+paymentservice	live 10s/5s/x6	ready 10s/5s/x3
+productcatalogservice	live 10s/5s/x6	ready 10s/5s/x3
+recommendationservice	live 5s/5s/x6	ready 5s/5s/x3
+shippingservice	live 10s/5s/x6	ready 5s/5s/x3
+(format: period/timeout/xfailures; empty = k8s default 10s/1s/x3)
+2026-11-28T18:26:14Z Autoscaler: pbscaler
+No resources found
+No resources found
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+resourcequota/bottleneck-pod-budget created
+serviceaccount/bottleneck-scaler created
+role.rbac.authorization.k8s.io/bottleneck-scaler created
+rolebinding.rbac.authorization.k8s.io/bottleneck-scaler created
+deployment.apps/scaler-pbscaler created
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+Autoscale mode active: pbscaler (budget 20 pods, per-service [1,4])
+2026-11-28T18:26:15Z Settle 90s
+2026-11-28T18:27:45Z Warm-up 60s, 10 users (not recorded)
+2026-11-28T18:28:45Z Measurement start: 1795890525
+2026-11-28T18:49:46Z Measurement end: 1795891786 (locust rc=1)
+tar: 2026-11-28T18:49:46Z Cool-down 60s (autoscaler still active, as in run-experiment.sh)
+2026-11-28T18:50:46Z Remove autoscaler (stop)
+deployment.apps "scaler-pbscaler" deleted from boutique namespace
+resourcequota "bottleneck-pod-budget" deleted from boutique namespace
+No resources found
+No resources found
+rolebinding.rbac.authorization.k8s.io "bottleneck-scaler" deleted from boutique namespace
+role.rbac.authorization.k8s.io "bottleneck-scaler" deleted from boutique namespace
+serviceaccount "bottleneck-scaler" deleted from boutique namespace
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+2026-11-28T18:50:47Z Collect Prometheus metrics
+Created: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale-pbscaler-20261128T182613Z-r2/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale-pbscaler-20261128T182613Z-r2/metrics
+WARN : query HPA_DESIRED_BY_HPA returned no data
+WARN : query OOMKILLED_BY_DEPLOY returned no data
+WARN : query HPA_CURRENT_BY_HPA returned no data
+WARN : query HPA_LIMITED_BY_HPA returned no data
+WARN : query HOST_CPU_BUSY returned no data
+WARN : query HOST_CPU_PSI returned no data
+WARN : query HOST_MEM_PSI returned no data
+boutique-black_sale-pbscaler-20261128T182613Z-r2: 92390 request, error rate 0.0004329
+  stage 1 (99 user): client 25.21 rps cv10s=0.0654  server cv10s=0.03389  p95=15 ms
+  stage 2 (182 user): client 36.33 rps cv10s=0.1711  server cv10s=0.18  p95=16 ms
+  stage 3 (182 user): client 44.87 rps cv10s=0.05384  server cv10s=0.01769  p95=18 ms
+  stage 4 (412 user): client 109.9 rps cv10s=0  server cv10s=0  p95=99 ms
+  stage 5 (412 user): client 132 rps cv10s=0.03105  server cv10s=0.01471  p95=64 ms
+  stage 6 (280 user): client 110.2 rps cv10s=0.1091  server cv10s=0.09641  p95=39 ms
+  stage 7 (363 user): client 117.7 rps cv10s=0  server cv10s=0  p95=43 ms
+  stage 8 (363 user): client 113.9 rps cv10s=0.0557  server cv10s=0.02537  p95=40 ms
+  stage 9 (148 user): client 66.13 rps cv10s=0.2287  server cv10s=0.2047  p95=20 ms
+  stage 10 (148 user): client 39.83 rps cv10s=0.08079  server cv10s=0.03585  p95=16 ms
+  scaling: cartservice 1->3, checkoutservice 1->2, frontend 1->4, recommendationservice 1->3
+2026-11-28T18:50:48Z Done: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale-pbscaler-20261128T182613Z-r2

@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences
+GET,/product/[id],LocustBadStatusCode(code=502),1
+GET,/,LocustBadStatusCode(code=500),1
+POST,/cart/checkout,LocustBadStatusCode(code=500),24
+GET,/cart,LocustBadStatusCode(code=502),2

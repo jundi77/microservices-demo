@@ -1,0 +1,55 @@
+NAMESPACE            NAME                                                     READY   STATUS      RESTARTS         AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+boutique             adservice-869d8fb67f-7g4xl                               2/2     Running     0                3h55m   10.244.1.28   mylab99-worker2         <none>           <none>
+boutique             cartservice-6847768f4b-vvcd6                             2/2     Running     0                3h55m   10.244.1.29   mylab99-worker2         <none>           <none>
+boutique             checkoutservice-657ffdfd7f-qcrh5                         2/2     Running     0                3h55m   10.244.1.30   mylab99-worker2         <none>           <none>
+boutique             currencyservice-d4bcd9987-lbpsm                          2/2     Running     0                48m     10.244.3.59   mylab99-worker          <none>           <none>
+boutique             emailservice-df588d499-jstsd                             2/2     Running     0                3h55m   10.244.1.32   mylab99-worker2         <none>           <none>
+boutique             frontend-6f97854785-82zw4                                2/2     Running     0                122m    10.244.3.53   mylab99-worker          <none>           <none>
+boutique             frontend-6f97854785-bmnrr                                2/2     Running     0                14m     10.244.1.44   mylab99-worker2         <none>           <none>
+boutique             frontend-6f97854785-prgkq                                2/2     Running     0                20m     10.244.4.50   mylab99-worker3         <none>           <none>
+boutique             paymentservice-74c99c5b6c-knxsj                          2/2     Running     0                3h55m   10.244.4.25   mylab99-worker3         <none>           <none>
+boutique             productcatalogservice-7d9b7b6f49-ws2wq                   2/2     Running     0                3h55m   10.244.1.33   mylab99-worker2         <none>           <none>
+boutique             recommendationservice-7cf46f44b9-n7rzk                   2/2     Running     0                3h55m   10.244.4.26   mylab99-worker3         <none>           <none>
+boutique             redis-cart-66bf447794-254q6                              2/2     Running     0                3h56m   10.244.1.27   mylab99-worker2         <none>           <none>
+boutique             shippingservice-57f5889c8f-788dw                         2/2     Running     0                3h55m   10.244.1.34   mylab99-worker2         <none>           <none>
+cloud-dynamics       stateless-api-84db9998dc-fjdn9                           1/1     Running     5 (4h14m ago)    12d     10.244.3.11   mylab99-worker          <none>           <none>
+cloud-dynamics       stateless-api-84db9998dc-g7qnf                           1/1     Running     5 (4h14m ago)    12d     10.244.1.7    mylab99-worker2         <none>           <none>
+ingress-nginx        ingress-nginx-admission-create-hf564                     0/1     Completed   0                34d     <none>        mylab99-worker2         <none>           <none>
+ingress-nginx        ingress-nginx-admission-patch-5qqls                      0/1     Completed   0                34d     <none>        mylab99-worker          <none>           <none>
+ingress-nginx        ingress-nginx-controller-5c7dbcf78c-d4g8g                1/1     Running     18 (4h14m ago)   34d     10.244.0.5    mylab99-control-plane   <none>           <none>
+keda                 keda-admission-75bcbb448f-r98w4                          1/1     Running     0                3h54m   10.244.3.33   mylab99-worker          <none>           <none>
+keda                 keda-metrics-apiserver-7f58c45ffc-2j8cl                  1/1     Running     0                3h54m   10.244.3.34   mylab99-worker          <none>           <none>
+keda                 keda-operator-5cd4768d6c-qf7wb                           1/1     Running     1 (3h54m ago)    3h54m   10.244.3.32   mylab99-worker          <none>           <none>
+kube-system          coredns-559f6c778d-95vzj                                 1/1     Running     17 (4h14m ago)   34d     10.244.0.4    mylab99-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-trsl2                                 1/1     Running     17 (4h14m ago)   34d     10.244.0.2    mylab99-control-plane   <none>           <none>
+kube-system          etcd-mylab99-control-plane                               1/1     Running     1 (4h14m ago)    5d20h   172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          kindnet-5nwt8                                            1/1     Running     0                4h      172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          kindnet-5p2dn                                            1/1     Running     0                4h      172.18.0.4    mylab99-worker3         <none>           <none>
+kube-system          kindnet-8ks6z                                            1/1     Running     0                4h      172.18.0.3    mylab99-worker          <none>           <none>
+kube-system          kindnet-mdr2f                                            1/1     Running     0                4h      172.18.0.5    mylab99-worker2         <none>           <none>
+kube-system          kube-apiserver-mylab99-control-plane                     1/1     Running     1 (4h14m ago)    5d20h   172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          kube-controller-manager-mylab99-control-plane            1/1     Running     20 (4h14m ago)   12d     172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          kube-proxy-8sjvf                                         1/1     Running     17 (4h14m ago)   34d     172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          kube-proxy-kfq69                                         1/1     Running     17 (4h14m ago)   34d     172.18.0.5    mylab99-worker2         <none>           <none>
+kube-system          kube-proxy-kmwp2                                         1/1     Running     17 (4h14m ago)   34d     172.18.0.3    mylab99-worker3         <none>           <none>
+kube-system          kube-proxy-p2wlr                                         1/1     Running     17 (4h14m ago)   34d     172.18.0.3    mylab99-worker          <none>           <none>
+kube-system          kube-scheduler-mylab99-control-plane                     1/1     Running     18 (4h14m ago)   34d     172.18.0.2    mylab99-control-plane   <none>           <none>
+kube-system          metrics-server-84c99cb944-hftb7                          1/1     Running     30 (4h13m ago)   34d     10.244.1.2    mylab99-worker2         <none>           <none>
+linkerd-viz          metrics-api-64557b486f-jkt6w                             2/2     Running     0                3h59m   10.244.3.24   mylab99-worker          <none>           <none>
+linkerd-viz          prometheus-556f67b9f-rv298                               2/2     Running     10 (4h1m ago)    12d     10.244.4.3    mylab99-worker3         <none>           <none>
+linkerd-viz          tap-959995756-xk75c                                      2/2     Running     0                3h59m   10.244.3.25   mylab99-worker          <none>           <none>
+linkerd-viz          tap-injector-59f898487d-bn29h                            2/2     Running     0                3h59m   10.244.4.21   mylab99-worker3         <none>           <none>
+linkerd-viz          web-d9b458fd5-gwwdd                                      2/2     Running     10 (4h1m ago)    12d     10.244.4.4    mylab99-worker3         <none>           <none>
+linkerd              linkerd-destination-66f5f58d75-v94n7                     4/4     Running     20 (4h1m ago)    12d     10.244.4.7    mylab99-worker3         <none>           <none>
+linkerd              linkerd-identity-79b59d999d-kd2sj                        2/2     Running     38 (4h14m ago)   34d     10.244.3.12   mylab99-worker          <none>           <none>
+linkerd              linkerd-proxy-injector-5df4d9b948-4lf4f                  2/2     Running     10 (4h14m ago)   12d     10.244.1.11   mylab99-worker2         <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-ls9rf                  1/1     Running     33 (4h14m ago)   34d     10.244.0.3    mylab99-control-plane   <none>           <none>
+monitoring           alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running     34 (4h14m ago)   34d     10.244.3.9    mylab99-worker          <none>           <none>
+monitoring           monitoring-grafana-5db5c45f56-2c5sg                      3/3     Running     51 (4h14m ago)   34d     10.244.4.19   mylab99-worker3         <none>           <none>
+monitoring           monitoring-kube-prometheus-operator-646b6484c-5l9s6      1/1     Running     27 (4h13m ago)   34d     10.244.1.6    mylab99-worker2         <none>           <none>
+monitoring           monitoring-kube-state-metrics-78fd56fc4b-d4pgd           1/1     Running     31 (4h13m ago)   34d     10.244.4.20   mylab99-worker3         <none>           <none>
+monitoring           monitoring-prometheus-node-exporter-7g52p                1/1     Running     17 (4h14m ago)   34d     172.18.0.3    mylab99-worker3         <none>           <none>
+monitoring           monitoring-prometheus-node-exporter-gqrkx                1/1     Running     17 (4h14m ago)   34d     172.18.0.2    mylab99-control-plane   <none>           <none>
+monitoring           monitoring-prometheus-node-exporter-pqz67                1/1     Running     17 (4h14m ago)   34d     172.18.0.5    mylab99-worker2         <none>           <none>
+monitoring           monitoring-prometheus-node-exporter-w54vs                1/1     Running     17 (4h14m ago)   34d     172.18.0.3    mylab99-worker          <none>           <none>
+monitoring           prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running     10 (4h14m ago)   12d     10.244.3.14   mylab99-worker          <none>           <none>

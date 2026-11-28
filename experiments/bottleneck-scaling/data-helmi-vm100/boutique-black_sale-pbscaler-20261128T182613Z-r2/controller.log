@@ -1,0 +1,187 @@
+/usr/local/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/usr/local/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+PBScaler on ns=boutique SLO=200.0ms bounds=[1,4] budget=20
+PBScaler is running...
+func anomaly_detect coast time:0.02708385 s
+func anomaly_detect coast time:0.02683146 s
+func anomaly_detect coast time:0.02616034 s
+func anomaly_detect coast time:0.02664124 s
+func anomaly_detect coast time:0.02594219 s
+func anomaly_detect coast time:0.02630243 s
+func anomaly_detect coast time:0.02694838 s
+func waste_detection coast time:0.01995900 s
+func anomaly_detect coast time:0.02362090 s
+func anomaly_detect coast time:0.02583136 s
+func anomaly_detect coast time:0.02749540 s
+func anomaly_detect coast time:0.02447504 s
+func anomaly_detect coast time:0.02658158 s
+func anomaly_detect coast time:0.02663578 s
+func anomaly_detect coast time:0.02743733 s
+func anomaly_detect coast time:0.02340100 s
+func waste_detection coast time:0.02248065 s
+func anomaly_detect coast time:0.02688990 s
+func anomaly_detect coast time:0.02674826 s
+func anomaly_detect coast time:0.02637001 s
+func anomaly_detect coast time:0.02322585 s
+func anomaly_detect coast time:0.07330572 s
+func anomaly_detect coast time:0.02332727 s
+func anomaly_detect coast time:0.02618394 s
+func anomaly_detect coast time:0.02573035 s
+func waste_detection coast time:0.01894467 s
+func anomaly_detect coast time:0.02312191 s
+func anomaly_detect coast time:0.02630907 s
+func anomaly_detect coast time:0.02357013 s
+func anomaly_detect coast time:0.02637108 s
+func anomaly_detect coast time:0.02912705 s
+func anomaly_detect coast time:0.02361303 s
+func anomaly_detect coast time:0.02633999 s
+func anomaly_detect coast time:0.02307798 s
+func waste_detection coast time:0.02292533 s
+func anomaly_detect coast time:0.02404374 s
+func anomaly_detect coast time:0.02324793 s
+func anomaly_detect coast time:0.02715269 s
+func anomaly_detect coast time:0.02688067 s
+func anomaly_detect coast time:0.02659937 s
+func anomaly_detect coast time:0.02284186 s
+func anomaly_detect coast time:0.02624057 s
+func anomaly_detect coast time:0.02586628 s
+func waste_detection coast time:0.01937547 s
+func anomaly_detect coast time:0.02677621 s
+func anomaly_detect coast time:0.02579630 s
+func anomaly_detect coast time:0.02655702 s
+func anomaly_detect coast time:0.02700785 s
+begin scale out
+findfont: Font family ['SimHei'] not found. Falling back to DejaVu Sans.
+scale adservice to 1
+scale cartservice to 2
+scale checkoutservice to 1
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 2
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 1
+scale shippingservice to 1
+func choose_action coast time:1.04122630 s
+func root_analysis coast time:1.16150426 s
+func anomaly_detect coast time:1.18758180 s
+begin scale out
+scale adservice to 1
+scale cartservice to 2
+scale checkoutservice to 1
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 4
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 3
+scale shippingservice to 1
+func choose_action coast time:0.98307648 s
+func root_analysis coast time:1.12285630 s
+func anomaly_detect coast time:1.15001218 s
+func anomaly_detect coast time:0.03481590 s
+func anomaly_detect coast time:0.04330652 s
+func waste_detection coast time:0.03792469 s
+func anomaly_detect coast time:0.02847988 s
+func anomaly_detect coast time:0.02851256 s
+func anomaly_detect coast time:0.02706429 s
+func anomaly_detect coast time:0.02908720 s
+func anomaly_detect coast time:0.02579281 s
+begin scale out
+scale adservice to 1
+scale cartservice to 3
+scale checkoutservice to 1
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 4
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 3
+scale shippingservice to 1
+func choose_action coast time:0.91516652 s
+func root_analysis coast time:1.06751649 s
+func anomaly_detect coast time:1.09694156 s
+func anomaly_detect coast time:0.02502094 s
+func anomaly_detect coast time:0.03540146 s
+func waste_detection coast time:0.03067072 s
+func anomaly_detect coast time:0.02643060 s
+func anomaly_detect coast time:0.03121983 s
+func anomaly_detect coast time:0.03196988 s
+func anomaly_detect coast time:0.02789740 s
+func anomaly_detect coast time:0.03065664 s
+func anomaly_detect coast time:0.02666066 s
+func anomaly_detect coast time:0.02885901 s
+func anomaly_detect coast time:0.08170908 s
+func waste_detection coast time:0.02429851 s
+begin scale out
+scale adservice to 1
+scale cartservice to 3
+scale checkoutservice to 2
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 4
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 3
+scale shippingservice to 1
+func choose_action coast time:0.89422896 s
+func root_analysis coast time:1.04135164 s
+func anomaly_detect coast time:1.06703027 s
+func anomaly_detect coast time:0.02852843 s
+func anomaly_detect coast time:0.03446881 s
+func anomaly_detect coast time:0.02769745 s
+func anomaly_detect coast time:0.03160242 s
+func anomaly_detect coast time:0.03002308 s
+func anomaly_detect coast time:0.03124152 s
+func anomaly_detect coast time:0.02821948 s
+begin scale in
+scale adservice to 1
+scale cartservice to 2
+scale checkoutservice to 1
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 3
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 2
+scale shippingservice to 1
+func choose_action coast time:1.00156685 s
+func waste_detection coast time:1.02551669 s
+func anomaly_detect coast time:0.02923918 s
+func anomaly_detect coast time:0.03033619 s
+func anomaly_detect coast time:0.03782820 s
+func anomaly_detect coast time:0.02662242 s
+func anomaly_detect coast time:0.02960723 s
+func anomaly_detect coast time:0.02769850 s
+func anomaly_detect coast time:0.02797177 s
+func anomaly_detect coast time:0.02930135 s
+func waste_detection coast time:0.02719779 s
+func anomaly_detect coast time:0.02861952 s
+func anomaly_detect coast time:0.02828710 s
+func anomaly_detect coast time:0.02772657 s
+func anomaly_detect coast time:0.02567813 s
+func anomaly_detect coast time:0.08195490 s
+func anomaly_detect coast time:0.03094872 s
+func anomaly_detect coast time:0.02876631 s
+func anomaly_detect coast time:0.22552944 s
+begin scale in
+scale adservice to 1
+scale cartservice to 1
+scale checkoutservice to 1
+scale currencyservice to 1
+scale emailservice to 1
+scale frontend to 2
+scale paymentservice to 1
+scale productcatalogservice to 1
+scale recommendationservice to 1
+scale shippingservice to 1
+func choose_action coast time:0.95429607 s
+func waste_detection coast time:0.97502498 s
+func anomaly_detect coast time:0.02862221 s
+func anomaly_detect coast time:0.02592449 s
+func anomaly_detect coast time:0.02807502 s
+func anomaly_detect coast time:0.02539925 s
+func anomaly_detect coast time:0.02688568 s
+func anomaly_detect coast time:0.02759366 s
