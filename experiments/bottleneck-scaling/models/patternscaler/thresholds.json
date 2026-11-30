@@ -1,0 +1,80 @@
+{
+  "THROTTLE_HOT": 0.331,
+  "THROTTLE_HOT_source": "Youden point of throttle_max vs client p90>200ms per 1-min window, 117 runs / 2168 windows; TPR 0.92, FPR 0.20, AUC 0.930 (analysis/calibrate_patternscaler.py)",
+  "CAPACITY_RPS_PER_POD": {
+    "frontend": 46.98,
+    "recommendationservice": 38.21,
+    "productcatalogservice": 685.01,
+    "currencyservice": 235.0
+  },
+  "CAPACITY_source": "per service: Youden point of (Linkerd inbound RPS / ready replicas) vs throttle ratio > THROTTLE_HOT, 1-min windows of all valid runs; services with < 20 throttled windows get no capacity",
+  "calibration_table": [
+    {
+      "service": "frontend",
+      "windows": 2168,
+      "throttled_windows": 334,
+      "capacity_rps_per_pod": 46.98,
+      "tpr": 0.99,
+      "fpr": 0.08,
+      "auc": 0.989
+    },
+    {
+      "service": "recommendationservice",
+      "windows": 2168,
+      "throttled_windows": 290,
+      "capacity_rps_per_pod": 38.21,
+      "tpr": 0.81,
+      "fpr": 0.1,
+      "auc": 0.942
+    },
+    {
+      "service": "productcatalogservice",
+      "windows": 2168,
+      "throttled_windows": 23,
+      "capacity_rps_per_pod": 685.01,
+      "tpr": 0.96,
+      "fpr": 0.07,
+      "auc": 0.977
+    },
+    {
+      "service": "currencyservice",
+      "windows": 2168,
+      "throttled_windows": 526,
+      "capacity_rps_per_pod": 235.0,
+      "tpr": 0.93,
+      "fpr": 0.15,
+      "auc": 0.932
+    },
+    {
+      "service": "cartservice",
+      "windows": 2168,
+      "throttled_windows": 0
+    },
+    {
+      "service": "checkoutservice",
+      "windows": 2168,
+      "throttled_windows": 0
+    },
+    {
+      "service": "adservice",
+      "windows": 2168,
+      "throttled_windows": 1
+    },
+    {
+      "service": "shippingservice",
+      "windows": 2168,
+      "throttled_windows": 0
+    },
+    {
+      "service": "emailservice",
+      "windows": 2168,
+      "throttled_windows": 0
+    },
+    {
+      "service": "paymentservice",
+      "windows": 2168,
+      "throttled_windows": 0
+    }
+  ],
+  "note": "in-sample: calibrated on the same campaign the new mode is compared with"
+}

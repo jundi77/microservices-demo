@@ -9,7 +9,9 @@
 #   pbscaler | showar | microscaler | microscaler-fixed | microscaler-fixscore | random   PBScaler repo controllers (run_pbscaler.py)
 #   pbscaler-fixcap                   PBScaler with the max-1 root filter fixed (PLAN 2026-11-23)
 #   deepscaler | deepscaler2          run_deepscaler.py (deepscaler2: model v2, models/v2)
-#   stop                              remove controller pods, ScaledObjects, quota
+#   patternscaler                     run_patternscaler.py: seasonal-naive forecast + downstream-first
+#                                     scaling (CONTROLLER_PLAN.md, added 2026-11-30)
+#   stop                             remove controller pods, ScaledObjects, quota
 #
 # Every mode first clears all other modes, resets SCALE_TARGETS to MIN_REPLICAS and
 # applies the same ResourceQuota (GLOBAL_MAX_PODS + QUOTA_EXTRA_PODS), so all
@@ -48,7 +50,7 @@ export NS LABEL
 # QUOTA_EXTRA_PODS=3 gave HPA/KEDA modes 1-2 more service pods than controller modes).
 # Non-target pods: redis-cart (1), loadgenerator (scaled to 0), controller pod (controller modes).
 case "$MODE" in
-    pbscaler|pbscaler-fixcap|showar|microscaler|microscaler-fixed|microscaler-fixscore|random|deepscaler|deepscaler2) CTRL_PODS=1 ;;
+    pbscaler|pbscaler-fixcap|showar|microscaler|microscaler-fixed|microscaler-fixscore|random|deepscaler|deepscaler2|patternscaler) CTRL_PODS=1 ;;
     *) CTRL_PODS=0 ;;
 esac
 export QUOTA_PODS=$((GLOBAL_MAX_PODS + 1 + CTRL_PODS))
@@ -66,7 +68,7 @@ case "$MODE" in
         kc -n "$NS" delete rolebinding,role,serviceaccount -l "$LABEL" --ignore-not-found
         for d in $SCALE_TARGETS; do kc -n "$NS" scale deployment "$d" --replicas="$MIN_REPLICAS"; done
         exit 0 ;;
-    keda-latency|keda-slo|alloc|pbscaler|pbscaler-fixcap|showar|microscaler|microscaler-fixed|microscaler-fixscore|random|deepscaler|deepscaler2) ;;
+    keda-latency|keda-slo|alloc|pbscaler|pbscaler-fixcap|showar|microscaler|microscaler-fixed|microscaler-fixscore|random|deepscaler|deepscaler2|patternscaler) ;;
     *) echo "Unknown mode: $MODE" >&2; exit 1 ;;
 esac
 
@@ -97,6 +99,13 @@ case "$MODE" in
         img=$SCALER_IMAGE_DEEPSCALER; [ "$MODE" = deepscaler2 ] && img=$SCALER_IMAGE_DEEPSCALER2
         export SCALER_NAME=$MODE SCALER_IMAGE=$img \
                SCALER_CMD="python run_deepscaler.py" CONTROLLER=DeepScaler
+        render "$HERE/k8s/rbac.tmpl.yaml" | apply
+        render "$HERE/k8s/controller.tmpl.yaml" | apply ;;
+    patternscaler)
+        # same controller template, RBAC, CPU cap and quota slot as the other controller modes (L-B1);
+        # thresholds.json is baked into the image at /model (scripts/build-images.sh patternscaler)
+        export SCALER_NAME=$MODE SCALER_IMAGE=$SCALER_IMAGE_PATTERNSCALER \
+               SCALER_CMD="python run_patternscaler.py" CONTROLLER=patternscaler
         render "$HERE/k8s/rbac.tmpl.yaml" | apply
         render "$HERE/k8s/controller.tmpl.yaml" | apply ;;
     *)

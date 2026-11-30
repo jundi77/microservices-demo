@@ -2,7 +2,7 @@
 # One bottleneck-scaling run. Separate copy of autoscale-stability/scripts/run-experiment.sh
 # (that harness is left untouched; its tools/ and locust/shape.py are reused read-only).
 #   scripts/run-bottleneck.sh scenarios/<x>.env <mode>
-#   mode: none | fixedN | cpu | memory | keda-latency | keda-slo | alloc | pbscaler | pbscaler-fixcap | showar | microscaler | microscaler-fixed | microscaler-fixscore | random | deepscaler | deepscaler2
+#   mode: none | fixedN | cpu | memory | keda-latency | keda-slo | alloc | pbscaler | pbscaler-fixcap | showar | microscaler | microscaler-fixed | microscaler-fixscore | random | deepscaler | deepscaler2 | patternscaler
 #
 # Differences from run-experiment.sh:
 #   * env precedence: caller > scenario > config/bottleneck.env > autoscale-stability experiment.env

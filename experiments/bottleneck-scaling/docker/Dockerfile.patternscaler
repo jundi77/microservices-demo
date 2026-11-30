@@ -1,0 +1,13 @@
+# patternscaler controller (scalers/run_patternscaler.py). Build context = staging dir from
+# scripts/build-images.sh patternscaler:
+#   scalers/ <- ../scalers   (controller, forecaster, Linkerd queries, replica guard)
+#   model/   <- models/patternscaler/thresholds.json (calibrated by analysis/calibrate_patternscaler.py)
+# No ML framework: the forecaster is pure Python. Only the Kubernetes client is installed,
+# pinned to the same version as the DeepScaler image.
+FROM python:3.9-slim
+RUN pip install --no-cache-dir kubernetes==23.3.0
+WORKDIR /app
+COPY scalers/ /app/
+COPY model/ /model/
+ENV THRESHOLDS_PATH=/model/thresholds.json
+CMD ["python", "run_patternscaler.py"]

@@ -1,0 +1,77 @@
+{
+ "knee_periodic": [
+  {
+   "mode": "alloc",
+   "n": 3,
+   "slow": 0.085,
+   "slow_min": 0.0,
+   "slow_max": 0.088,
+   "avg_pods": 20.0
+  },
+  {
+   "mode": "cpu",
+   "n": 3,
+   "slow": 0.084,
+   "slow_min": 0.0,
+   "slow_max": 0.17,
+   "avg_pods": 16.303
+  },
+  {
+   "mode": "deepscaler",
+   "n": 3,
+   "slow": 0.148,
+   "slow_min": 0.0,
+   "slow_max": 0.546,
+   "avg_pods": 17.022
+  },
+  {
+   "mode": "deepscaler2",
+   "n": 3,
+   "slow": 0.169,
+   "slow_min": 0.0,
+   "slow_max": 0.171,
+   "avg_pods": 16.881
+  },
+  {
+   "mode": "keda-latency",
+   "n": 3,
+   "slow": 0.426,
+   "slow_min": 0.39,
+   "slow_max": 0.533,
+   "avg_pods": 13.95
+  },
+  {
+   "mode": "none",
+   "n": 3,
+   "slow": 0.694,
+   "slow_min": 0.566,
+   "slow_max": 0.697,
+   "avg_pods": 10.0
+  },
+  {
+   "mode": "patternscaler",
+   "n": 1,
+   "slow": 0.087,
+   "slow_min": 0.087,
+   "slow_max": 0.087,
+   "avg_pods": 13.071
+  },
+  {
+   "mode": "pbscaler",
+   "n": 3,
+   "slow": 0.343,
+   "slow_min": 0.223,
+   "slow_max": 0.391,
+   "avg_pods": 14.502
+  },
+  {
+   "mode": "pbscaler-fixcap",
+   "n": 3,
+   "slow": 0.485,
+   "slow_min": 0.259,
+   "slow_max": 0.53,
+   "avg_pods": 15.251
+  }
+ ],
+ "repeat_found_s": 745
+}
