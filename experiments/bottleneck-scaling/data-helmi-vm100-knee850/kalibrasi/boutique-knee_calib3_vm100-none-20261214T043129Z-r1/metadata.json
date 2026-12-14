@@ -1,0 +1,46 @@
+{
+  "experiment_id": "boutique-knee_calib3_vm100-none-20261214T043129Z-r1",
+  "profile": "knee_calib3_vm100",
+  "stages": "120:550 120:600 120:650 120:700 120:750 120:800 120:850 120:900 120:950 120:1000",
+  "spawn_rate": 10.0,
+  "autoscale_mode": "none",
+  "target_url": "http://boutique.192.168.18.60.sslip.io",
+  "host_ip": "192.168.18.60",
+  "namespace": "boutique",
+  "measurement_start_epoch": 1797222841,
+  "measurement_end_epoch": 1797224042,
+  "sample_interval_seconds": 1.0,
+  "warmup_seconds": 60,
+  "warmup_users": 10,
+  "cooldown_seconds": 60,
+  "replicate": 1,
+  "locust_exit_code": 1,
+  "autoscale": {
+    "scale_targets": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "shippingservice"
+    ],
+    "fixed_replicas": 1,
+    "hpa_min": 1,
+    "hpa_max": 4,
+    "hpa_cpu_utilization": 50,
+    "hpa_memory_utilization": 70,
+    "hpa_scale_down_window": 60
+  },
+  "application": {
+    "name": "frontend",
+    "architecture": "microservices (Online Boutique)"
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "locust": "locust 2.43.0 from /home/helmi/microservices-demo/experiments/autoscale-stability/.venv/lib/python3.12/site-packages/locust (Python 3.12.3)"
+  }
+}

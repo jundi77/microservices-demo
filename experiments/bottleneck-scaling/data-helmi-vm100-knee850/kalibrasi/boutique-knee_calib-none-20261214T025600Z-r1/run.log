@@ -1,0 +1,117 @@
+2026-12-14T02:56:00Z experiment_id=boutique-knee_calib-none-20261214T025600Z-r1 profile=knee_calib mode=none stages="180:100 180:200 180:300 180:450 180:600 180:800 180:1000" target=http://boutique.192.168.18.60.sslip.io
+2026-12-14T02:56:00Z targets=10 services, replicas [1,4], budget 20 pods
+deployment.apps/loadgenerator scaled
+2026-12-14T02:56:00Z Probes: tolerant (liveness 5s x6, readiness 5s x3)
+deployment.apps/adservice patched
+deployment.apps/cartservice patched
+deployment.apps/checkoutservice patched
+deployment.apps/currencyservice patched
+deployment.apps/emailservice patched
+deployment.apps/frontend patched
+deployment.apps/paymentservice patched
+deployment.apps/productcatalogservice patched
+deployment.apps/recommendationservice patched
+deployment.apps/shippingservice patched
+Waiting for deployment "adservice" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "adservice" rollout to finish: 1 old replicas are pending termination...
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+adservice	live 15s/5s/x6	ready 15s/5s/x3
+cartservice	live 10s/5s/x6	ready 10s/5s/x3
+checkoutservice	live 10s/5s/x6	ready 10s/5s/x3
+currencyservice	live 10s/5s/x6	ready 10s/5s/x3
+emailservice	live 5s/5s/x6	ready 5s/5s/x3
+frontend	live 10s/5s/x6	ready 10s/5s/x3
+paymentservice	live 10s/5s/x6	ready 10s/5s/x3
+productcatalogservice	live 10s/5s/x6	ready 10s/5s/x3
+recommendationservice	live 5s/5s/x6	ready 5s/5s/x3
+shippingservice	live 10s/5s/x6	ready 5s/5s/x3
+(format: period/timeout/xfailures; empty = k8s default 10s/1s/x3)
+2026-12-14T02:56:36Z Autoscaler: none
+No resources found
+No resources found
+No resources found
+resourcequota/bottleneck-pod-budget created
+Hapus HPA lama di namespace boutique
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+adservice               1/1     1            1           49d
+cartservice             1/1     1            1           49d
+checkoutservice         1/1     1            1           49d
+currencyservice         1/1     1            1           49d
+emailservice            1/1     1            1           49d
+frontend                1/1     1            1           49d
+paymentservice          1/1     1            1           49d
+productcatalogservice   1/1     1            1           49d
+recommendationservice   1/1     1            1           49d
+shippingservice         1/1     1            1           49d
+Mode autoscale aktif: none
+2026-12-14T02:56:37Z Settle 90s
+2026-12-14T02:58:07Z Warm-up 60s, 10 users (not recorded)
+2026-12-14T02:59:08Z Measurement start: 1797217148
+2026-12-14T03:20:08Z Measurement end: 1797218408 (locust rc=1)
+2026-12-14T03:20:08Z Cool-down 60s (autoscaler still active, as in run-experiment.sh)
+2026-12-14T03:21:08Z Remove autoscaler (stop)
+resourcequota "bottleneck-pod-budget" deleted from boutique namespace
+No resources found
+No resources found
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+2026-12-14T03:21:09Z Collect Prometheus metrics
+Created: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_calib-none-20261214T025600Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_calib-none-20261214T025600Z-r1/metrics
+WARN : query HPA_DESIRED_BY_HPA returned no data
+WARN : query OOMKILLED_BY_DEPLOY returned no data
+WARN : query HPA_CURRENT_BY_HPA returned no data
+WARN : query HPA_LIMITED_BY_HPA returned no data
+WARN : query HOST_CPU_BUSY returned no data
+WARN : query HOST_CPU_PSI returned no data
+WARN : query HOST_MEM_PSI returned no data
+boutique-knee_calib-none-20261214T025600Z-r1: 150616 request, error rate 0.0002257
+  stage 1 (100 user): client 25.57 rps cv10s=0.05338  server cv10s=0.0395  p95=14 ms
+  stage 2 (200 user): client 50.22 rps cv10s=0.04261  server cv10s=0.02347  p95=22 ms
+  stage 3 (300 user): client 75.52 rps cv10s=0.03991  server cv10s=0.01974  p95=67 ms
+  stage 4 (450 user): client 111.6 rps cv10s=0.04867  server cv10s=0.02298  p95=510 ms
+  stage 5 (600 user): client 146.8 rps cv10s=0.05477  server cv10s=0.01638  p95=420 ms
+  stage 6 (800 user): client 193.8 rps cv10s=0.03469  server cv10s=0.01077  p95=390 ms
+  stage 7 (1000 user): client 235.6 rps cv10s=0.04027  server cv10s=0.00937  p95=520 ms
+  scaling: tidak ada
+2026-12-14T03:21:12Z Done: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_calib-none-20261214T025600Z-r1

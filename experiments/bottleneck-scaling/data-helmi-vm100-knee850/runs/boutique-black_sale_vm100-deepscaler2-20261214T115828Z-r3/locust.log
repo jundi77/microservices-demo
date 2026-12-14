@@ -1,0 +1,66 @@
+[2026-12-14 12:01:00,305] k8s-lab/INFO/locust.main: Starting Locust 2.43.0
+[2026-12-14 12:01:00,306] k8s-lab/INFO/locust.runners: Shape test starting.
+[2026-12-14 12:01:00,306] k8s-lab/INFO/locust.runners: Shape worker starting
+[2026-12-14 12:01:00,306] k8s-lab/INFO/locust.runners: Shape test updating to 255 users at 10.00 spawn rate
+[2026-12-14 12:01:00,306] k8s-lab/INFO/locust.runners: Ramping to 255 users at a rate of 10.00 per second
+[2026-12-14 12:01:25,340] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 255} (255 total users)
+[2026-12-14 12:04:00,597] k8s-lab/INFO/locust.runners: Shape test updating to 468 users at 0.89 spawn rate
+[2026-12-14 12:04:00,597] k8s-lab/INFO/locust.runners: Ramping to 468 users at a rate of 0.89 per second
+[2026-12-14 12:07:58,919] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 468} (468 total users)
+[2026-12-14 12:08:01,137] k8s-lab/INFO/locust.runners: Shape test updating to 468 users at 10.00 spawn rate
+[2026-12-14 12:08:01,138] k8s-lab/INFO/locust.runners: Ramping to 468 users at a rate of 10.00 per second
+[2026-12-14 12:08:01,138] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 468} (468 total users)
+[2026-12-14 12:09:01,290] k8s-lab/INFO/locust.runners: Shape test updating to 1062 users at 19.80 spawn rate
+[2026-12-14 12:09:01,290] k8s-lab/INFO/locust.runners: Ramping to 1062 users at a rate of 19.80 per second
+[2026-12-14 12:09:30,368] k8s-lab/INFO/locust.runners: Shape test updating to 1062 users at 10.00 spawn rate
+[2026-12-14 12:09:30,368] k8s-lab/INFO/locust.runners: Ramping to 1062 users at a rate of 10.00 per second
+[2026-12-14 12:09:30,369] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 1062} (1062 total users)
+[2026-12-14 12:12:31,001] k8s-lab/INFO/locust.runners: Shape test updating to 722 users at 1.89 spawn rate
+[2026-12-14 12:12:31,002] k8s-lab/INFO/locust.runners: Ramping to 722 users at a rate of 1.89 per second
+[2026-12-14 12:15:30,555] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 722} (722 total users)
+[2026-12-14 12:15:30,690] k8s-lab/INFO/locust.runners: Shape test updating to 935 users at 7.10 spawn rate
+[2026-12-14 12:15:30,690] k8s-lab/INFO/locust.runners: Ramping to 935 users at a rate of 7.10 per second
+[2026-12-14 12:16:00,285] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 935} (935 total users)
+[2026-12-14 12:16:00,809] k8s-lab/INFO/locust.runners: Shape test updating to 935 users at 10.00 spawn rate
+[2026-12-14 12:16:00,809] k8s-lab/INFO/locust.runners: Ramping to 935 users at a rate of 10.00 per second
+[2026-12-14 12:16:00,810] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 935} (935 total users)
+[2026-12-14 12:18:01,259] k8s-lab/INFO/locust.runners: Shape test updating to 382 users at 4.61 spawn rate
+[2026-12-14 12:18:01,259] k8s-lab/INFO/locust.runners: Ramping to 382 users at a rate of 4.61 per second
+[2026-12-14 12:20:00,655] k8s-lab/INFO/locust.runners: Shape test updating to 382 users at 10.00 spawn rate
+[2026-12-14 12:20:00,655] k8s-lab/INFO/locust.runners: Ramping to 382 users at a rate of 10.00 per second
+[2026-12-14 12:20:00,656] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 382} (382 total users)
+[2026-12-14 12:22:01,008] k8s-lab/INFO/locust.runners: Shape test stopping
+[2026-12-14 12:22:01,033] k8s-lab/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-14 12:22:01,053] k8s-lab/INFO/locust.main: writing html report to file: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale_vm100-deepscaler2-20261214T115828Z-r3/locust-report.html
+[2026-12-14 12:22:01,054] k8s-lab/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                              20958     0(0.00%) |    106       7    1401     78 |   16.62        0.00
+GET      /cart                                                                          24860     0(0.00%) |    189       6    2705     69 |   19.72        0.00
+POST     /cart [add]                                                                    47605     0(0.00%) |    240       9    3101    110 |   37.76        0.00
+POST     /cart/checkout                                                                 15720    74(0.47%) |    224       6    2307    100 |   12.47        0.06
+GET      /logout                                                                        11861     0(0.00%) |    104       8    1197     82 |    9.41        0.00
+GET      /product/[id]                                                                  99617     0(0.00%) |    172       7    2321     57 |   79.02        0.00
+POST     /setCurrency                                                                    5331     0(0.00%) |     92       8    1185     46 |    4.23        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    225952    74(0.03%) |    180       6    3101     75 |  179.22        0.06
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /                                                                                      78    100    130    160    220    320    510    770   1100   1200   1400  20958
+GET      /cart                                                                                  69     98    120    150    340   1300   1900   2000   2200   2600   2700  24860
+POST     /cart [add]                                                                           110    150    170    190    360   1700   2000   2100   2500   2800   3100  47605
+POST     /cart/checkout                                                                        100    140    160    180    290   1500   1900   2000   2200   2300   2300  15720
+GET      /logout                                                                                82    110    130    150    210    290    420    790   1100   1200   1200  11861
+GET      /product/[id]                                                                          57     81    100    120    300    990   1900   2000   2200   2300   2300  99617
+POST     /setCurrency                                                                           46     84    110    130    200    320    640    840   1100   1200   1200   5331
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             75    100    130    160    280    910   1900   2000   2200   2600   3100 225952
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+74                 POST /cart/checkout: LocustBadStatusCode(code=500)                                                  
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

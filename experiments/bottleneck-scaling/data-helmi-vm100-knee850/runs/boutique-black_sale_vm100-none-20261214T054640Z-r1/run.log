@@ -1,0 +1,118 @@
+2026-12-14T05:46:40Z experiment_id=boutique-black_sale_vm100-none-20261214T054640Z-r1 profile=black_sale_vm100 mode=none stages="180:255 240:468:0.89 60:468 30:1062:19.80 180:1062 180:722:1.89 30:935:7.10 120:935 120:382:4.61 120:382" target=http://boutique.192.168.18.60.sslip.io
+2026-12-14T05:46:40Z targets=10 services, replicas [1,4], budget 20 pods
+deployment.apps/loadgenerator scaled
+2026-12-14T05:46:40Z Probes: tolerant (liveness 5s x6, readiness 5s x3)
+deployment.apps/adservice patched (no change)
+deployment.apps/cartservice patched (no change)
+deployment.apps/checkoutservice patched (no change)
+deployment.apps/currencyservice patched (no change)
+deployment.apps/emailservice patched (no change)
+deployment.apps/frontend patched (no change)
+deployment.apps/paymentservice patched (no change)
+deployment.apps/productcatalogservice patched (no change)
+deployment.apps/recommendationservice patched (no change)
+deployment.apps/shippingservice patched (no change)
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+adservice	live 15s/5s/x6	ready 15s/5s/x3
+cartservice	live 10s/5s/x6	ready 10s/5s/x3
+checkoutservice	live 10s/5s/x6	ready 10s/5s/x3
+currencyservice	live 10s/5s/x6	ready 10s/5s/x3
+emailservice	live 5s/5s/x6	ready 5s/5s/x3
+frontend	live 10s/5s/x6	ready 10s/5s/x3
+paymentservice	live 10s/5s/x6	ready 10s/5s/x3
+productcatalogservice	live 10s/5s/x6	ready 10s/5s/x3
+recommendationservice	live 5s/5s/x6	ready 5s/5s/x3
+shippingservice	live 10s/5s/x6	ready 5s/5s/x3
+(format: period/timeout/xfailures; empty = k8s default 10s/1s/x3)
+2026-12-14T05:46:40Z Autoscaler: none
+No resources found
+No resources found
+No resources found
+resourcequota/bottleneck-pod-budget created
+Hapus HPA lama di namespace boutique
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+adservice               1/1     1            1           49d
+cartservice             1/1     1            1           49d
+checkoutservice         1/1     1            1           49d
+currencyservice         1/1     1            1           49d
+emailservice            1/1     1            1           49d
+frontend                1/1     1            1           49d
+paymentservice          1/1     1            1           49d
+productcatalogservice   1/1     1            1           49d
+recommendationservice   1/1     1            1           49d
+shippingservice         1/1     1            1           49d
+Mode autoscale aktif: none
+2026-12-14T05:46:41Z Settle 90s
+2026-12-14T05:48:11Z Warm-up 60s, 10 users (not recorded)
+2026-12-14T05:49:12Z Measurement start: 1797227352
+2026-12-14T06:10:12Z Measurement end: 1797228612 (locust rc=1)
+2026-12-14T06:10:13Z Cool-down 60s (autoscaler still active, as in run-experiment.sh)
+2026-12-14T06:11:13Z Remove autoscaler (stop)
+resourcequota "bottleneck-pod-budget" deleted from boutique namespace
+No resources found
+No resources found
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+2026-12-14T06:11:13Z Collect Prometheus metrics
+Created: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale_vm100-none-20261214T054640Z-r1/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale_vm100-none-20261214T054640Z-r1/metrics
+WARN : query HPA_DESIRED_BY_HPA returned no data
+WARN : query OOMKILLED_BY_DEPLOY returned no data
+WARN : query HPA_CURRENT_BY_HPA returned no data
+WARN : query HPA_LIMITED_BY_HPA returned no data
+WARN : query HOST_CPU_BUSY returned no data
+WARN : query HOST_CPU_PSI returned no data
+WARN : query HOST_MEM_PSI returned no data
+boutique-black_sale_vm100-none-20261214T054640Z-r1: 190680 request, error rate 0.0003356
+  stage 1 (255 user): client 64.04 rps cv10s=0.04821  server cv10s=0.09135  p95=43 ms
+  stage 2 (468 user): client 91.26 rps cv10s=0.1556  server cv10s=0.1576  p95=110 ms
+  stage 3 (468 user): client 112.7 rps cv10s=0.02689  server cv10s=0.01462  p95=200 ms
+  stage 4 (1062 user): client 241.1 rps cv10s=0  server cv10s=0  p95=910 ms
+  stage 5 (1062 user): client 220.4 rps cv10s=0.01351  server cv10s=0.01025  p95=2100 ms
+  stage 6 (722 user): client 220.1 rps cv10s=0.01939  server cv10s=0.006247  p95=1200 ms
+  stage 7 (935 user): client 228.8 rps cv10s=0  server cv10s=0  p95=900 ms
+  stage 8 (935 user): client 220.7 rps cv10s=0.02223  server cv10s=0.01454  p95=1500 ms
+  stage 9 (382 user): client 162 rps cv10s=0.2408  server cv10s=0.1961  p95=190 ms
+  stage 10 (382 user): client 99.78 rps cv10s=0.03026  server cv10s=0.02011  p95=280 ms
+  scaling: tidak ada
+2026-12-14T06:11:14Z Done: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-black_sale_vm100-none-20261214T054640Z-r1
