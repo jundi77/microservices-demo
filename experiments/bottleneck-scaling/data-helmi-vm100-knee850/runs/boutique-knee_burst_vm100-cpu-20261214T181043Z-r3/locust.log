@@ -1,0 +1,53 @@
+[2026-12-14 18:13:15,702] k8s-lab/INFO/locust.main: Starting Locust 2.43.0
+[2026-12-14 18:13:15,702] k8s-lab/INFO/locust.runners: Shape test starting.
+[2026-12-14 18:13:15,703] k8s-lab/INFO/locust.runners: Shape worker starting
+[2026-12-14 18:13:15,703] k8s-lab/INFO/locust.runners: Shape test updating to 259 users at 10.00 spawn rate
+[2026-12-14 18:13:15,703] k8s-lab/INFO/locust.runners: Ramping to 259 users at a rate of 10.00 per second
+[2026-12-14 18:13:40,735] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 259} (259 total users)
+[2026-12-14 18:17:16,107] k8s-lab/INFO/locust.runners: Shape test updating to 1158 users at 29.97 spawn rate
+[2026-12-14 18:17:16,108] k8s-lab/INFO/locust.runners: Ramping to 1158 users at a rate of 29.97 per second
+[2026-12-14 18:17:45,157] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 1158} (1158 total users)
+[2026-12-14 18:17:46,186] k8s-lab/INFO/locust.runners: Shape test updating to 1158 users at 10.00 spawn rate
+[2026-12-14 18:17:46,186] k8s-lab/INFO/locust.runners: Ramping to 1158 users at a rate of 10.00 per second
+[2026-12-14 18:17:46,187] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 1158} (1158 total users)
+[2026-12-14 18:21:46,150] k8s-lab/INFO/locust.runners: Shape test updating to 259 users at 29.97 spawn rate
+[2026-12-14 18:21:46,150] k8s-lab/INFO/locust.runners: Ramping to 259 users at a rate of 29.97 per second
+[2026-12-14 18:22:15,200] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 259} (259 total users)
+[2026-12-14 18:22:16,251] k8s-lab/INFO/locust.runners: Shape test updating to 259 users at 10.00 spawn rate
+[2026-12-14 18:22:16,251] k8s-lab/INFO/locust.runners: Ramping to 259 users at a rate of 10.00 per second
+[2026-12-14 18:22:16,251] k8s-lab/INFO/locust.runners: All users spawned: {"SaleShopper": 259} (259 total users)
+[2026-12-14 18:25:45,801] k8s-lab/INFO/locust.runners: Shape test stopping
+[2026-12-14 18:25:45,822] k8s-lab/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-14 18:25:45,842] k8s-lab/INFO/locust.main: writing html report to file: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_burst_vm100-cpu-20261214T181043Z-r3/locust-report.html
+[2026-12-14 18:25:45,843] k8s-lab/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      /                                                                              11948     0(0.00%) |     76       8    1386     46 |   15.93        0.00
+GET      /cart                                                                          12243     0(0.00%) |     81       6    1261     40 |   16.32        0.00
+POST     /cart [add]                                                                    12101     0(0.00%) |     86      10    1509     55 |   16.13        0.00
+POST     /cart/checkout                                                                  4047    19(0.47%) |     81       6    1829     60 |    5.40        0.03
+GET      /logout                                                                         6652     0(0.00%) |     69       9    1317     46 |    8.87        0.00
+GET      /product/[id]                                                                  53243     0(0.00%) |     81       7    1591     39 |   70.98        0.00
+POST     /setCurrency                                                                    8138     0(0.00%) |     86       9    1216     48 |   10.85        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    108372    19(0.02%) |     81       6    1829     43 |  144.47        0.03
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      /                                                                                      46     67     83     95    150    240    450    750   1200   1400   1400  11948
+GET      /cart                                                                                  40     58     74     88    160    370    660    790   1000   1200   1300  12243
+POST     /cart [add]                                                                            55     79     97    110    180    290    420    590   1400   1500   1500  12101
+POST     /cart/checkout                                                                         60     82    100    110    160    210    290    370   1300   1800   1800   4047
+GET      /logout                                                                                46     66     82     93    150    220    330    450   1100   1300   1300   6652
+GET      /product/[id]                                                                          39     57     71     82    150    360    720    870   1200   1500   1600  53243
+POST     /setCurrency                                                                           48     70     86    100    170    330    630    820   1000   1200   1200   8138
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             43     63     79     92    160    300    630    830   1200   1500   1800 108372
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+19                 POST /cart/checkout: LocustBadStatusCode(code=500)                                                  
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
