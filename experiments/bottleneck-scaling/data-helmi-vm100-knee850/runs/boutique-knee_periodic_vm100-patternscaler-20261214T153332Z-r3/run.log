@@ -1,0 +1,114 @@
+2026-12-14T15:33:32Z experiment_id=boutique-knee_periodic_vm100-patternscaler-20261214T153332Z-r3 profile=knee_periodic_vm100 mode=patternscaler stages="120:259 60:1030:12.85 120:1030 60:259:12.85 120:259 60:1030:12.85 120:1030 60:259:12.85 120:259 60:1030:12.85 120:1030 60:259:12.85" target=http://boutique.192.168.18.60.sslip.io
+2026-12-14T15:33:32Z targets=10 services, replicas [1,4], budget 20 pods
+deployment.apps/loadgenerator scaled
+2026-12-14T15:33:32Z Probes: tolerant (liveness 5s x6, readiness 5s x3)
+deployment.apps/adservice patched (no change)
+deployment.apps/cartservice patched (no change)
+deployment.apps/checkoutservice patched (no change)
+deployment.apps/currencyservice patched (no change)
+deployment.apps/emailservice patched (no change)
+deployment.apps/frontend patched (no change)
+deployment.apps/paymentservice patched (no change)
+deployment.apps/productcatalogservice patched (no change)
+deployment.apps/recommendationservice patched (no change)
+deployment.apps/shippingservice patched (no change)
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+adservice	live 15s/5s/x6	ready 15s/5s/x3
+cartservice	live 10s/5s/x6	ready 10s/5s/x3
+checkoutservice	live 10s/5s/x6	ready 10s/5s/x3
+currencyservice	live 10s/5s/x6	ready 10s/5s/x3
+emailservice	live 5s/5s/x6	ready 5s/5s/x3
+frontend	live 10s/5s/x6	ready 10s/5s/x3
+paymentservice	live 10s/5s/x6	ready 10s/5s/x3
+productcatalogservice	live 10s/5s/x6	ready 10s/5s/x3
+recommendationservice	live 5s/5s/x6	ready 5s/5s/x3
+shippingservice	live 10s/5s/x6	ready 5s/5s/x3
+(format: period/timeout/xfailures; empty = k8s default 10s/1s/x3)
+2026-12-14T15:33:32Z Autoscaler: patternscaler
+No resources found
+No resources found
+No resources found
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+resourcequota/bottleneck-pod-budget created
+serviceaccount/bottleneck-scaler created
+role.rbac.authorization.k8s.io/bottleneck-scaler created
+rolebinding.rbac.authorization.k8s.io/bottleneck-scaler created
+deployment.apps/scaler-patternscaler created
+deployment "adservice" successfully rolled out
+deployment "cartservice" successfully rolled out
+deployment "checkoutservice" successfully rolled out
+deployment "currencyservice" successfully rolled out
+deployment "emailservice" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "paymentservice" successfully rolled out
+deployment "productcatalogservice" successfully rolled out
+deployment "recommendationservice" successfully rolled out
+deployment "shippingservice" successfully rolled out
+Autoscale mode active: patternscaler (budget 20 pods, per-service [1,4])
+2026-12-14T15:33:33Z Settle 90s
+2026-12-14T15:35:04Z Warm-up 60s, 10 users (not recorded)
+2026-12-14T15:36:04Z Measurement start: 1797262564
+2026-12-14T15:54:04Z Measurement end: 1797263644 (locust rc=1)
+tar: Removing leading `/' from member names
+2026-12-14T15:54:05Z Cool-down 60s (autoscaler still active, as in run-experiment.sh)
+2026-12-14T15:55:05Z Remove autoscaler (stop)
+deployment.apps "scaler-patternscaler" deleted from boutique namespace
+resourcequota "bottleneck-pod-budget" deleted from boutique namespace
+No resources found
+No resources found
+rolebinding.rbac.authorization.k8s.io "bottleneck-scaler" deleted from boutique namespace
+role.rbac.authorization.k8s.io "bottleneck-scaler" deleted from boutique namespace
+serviceaccount "bottleneck-scaler" deleted from boutique namespace
+deployment.apps/adservice scaled
+deployment.apps/cartservice scaled
+deployment.apps/checkoutservice scaled
+deployment.apps/currencyservice scaled
+deployment.apps/emailservice scaled
+deployment.apps/frontend scaled
+deployment.apps/paymentservice scaled
+deployment.apps/productcatalogservice scaled
+deployment.apps/recommendationservice scaled
+deployment.apps/shippingservice scaled
+2026-12-14T15:55:05Z Collect Prometheus metrics
+Created: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_periodic_vm100-patternscaler-20261214T153332Z-r3/combined.csv
+Metric directory: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_periodic_vm100-patternscaler-20261214T153332Z-r3/metrics
+WARN : query HPA_DESIRED_BY_HPA returned no data
+WARN : query OOMKILLED_BY_DEPLOY returned no data
+WARN : query HPA_CURRENT_BY_HPA returned no data
+WARN : query HPA_LIMITED_BY_HPA returned no data
+WARN : query HOST_CPU_BUSY returned no data
+WARN : query HOST_CPU_PSI returned no data
+WARN : query HOST_MEM_PSI returned no data
+boutique-knee_periodic_vm100-patternscaler-20261214T153332Z-r3: 175655 request, error rate 0.000279
+  stage 1 (259 user): client 64.66 rps cv10s=0.06867  server cv10s=0.1247  p95=16 ms
+  stage 2 (1030 user): client 204.9 rps cv10s=0.2045  server cv10s=0.2443  p95=90 ms
+  stage 3 (1030 user): client 253.3 rps cv10s=0.03785  server cv10s=0.007931  p95=210 ms
+  stage 4 (259 user): client 141 rps cv10s=0.3182  server cv10s=0.21  p95=490 ms
+  stage 5 (259 user): client 64.58 rps cv10s=0.05961  server cv10s=0.02377  p95=16 ms
+  stage 6 (1030 user): client 204.8 rps cv10s=0.2325  server cv10s=0.2667  p95=100 ms
+  stage 7 (1030 user): client 252.5 rps cv10s=0.03504  server cv10s=0.01225  p95=320 ms
+  stage 8 (259 user): client 142.3 rps cv10s=0.3018  server cv10s=0.216  p95=30 ms
+  stage 9 (259 user): client 64.4 rps cv10s=0.06035  server cv10s=0.04092  p95=16 ms
+  stage 10 (1030 user): client 205.2 rps cv10s=0.1718  server cv10s=0.2488  p95=200 ms
+  stage 11 (1030 user): client 252.9 rps cv10s=0.01707  server cv10s=0.01016  p95=290 ms
+  stage 12 (259 user): client 140.3 rps cv10s=0.3102  server cv10s=0.2201  p95=33.5 ms
+  scaling: currencyservice 1->4, frontend 1->4, productcatalogservice 1->2, recommendationservice 1->4
+2026-12-14T15:55:06Z Done: /home/helmi/microservices-demo/experiments/bottleneck-scaling/results/boutique-knee_periodic_vm100-patternscaler-20261214T153332Z-r3
