@@ -1,0 +1,300 @@
+boutique    23m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container started
+boutique    23m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container created
+boutique    23m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-vklw9    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    23m         Normal    Scheduled               pod/productcatalogservice-7d9b7b6f49-vklw9    Successfully assigned boutique/productcatalogservice-7d9b7b6f49-vklw9 to mylab99-worker2
+boutique    23m         Normal    SuccessfulCreate        replicaset/productcatalogservice-7d9b7b6f49   Created pod: productcatalogservice-7d9b7b6f49-vklw9
+boutique    23m         Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-vklw9    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    23m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container created
+boutique    23m         Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice          issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:29:05 +0000 UTC: a0a4f430c9bafd3eab78c9fec225ada7b2802b5736ff677048eb5d6b4e13ca8d
+boutique    23m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container started
+boutique    23m         Normal    Started                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container started
+boutique    23m         Normal    Created                 pod/productcatalogservice-7d9b7b6f49-vklw9    Container created
+boutique    22m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-8p8v6          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    22m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-vklw9    Stopping container server
+boutique    22m         Warning   Unhealthy               pod/productcatalogservice-7d9b7b6f49-vklw9    Liveness probe failed: Get "http://10.244.1.152:4191/live": dial tcp 10.244.1.152:4191: connect: connection refused
+boutique    22m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-wxsc2
+boutique    22m         Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49   Deleted pod: productcatalogservice-7d9b7b6f49-vklw9
+boutique    22m         Normal    Scheduled               pod/checkoutservice-657ffdfd7f-8p8v6          Successfully assigned boutique/checkoutservice-657ffdfd7f-8p8v6 to mylab99-worker2
+boutique    22m         Normal    Killing                 pod/currencyservice-d4bcd9987-wxsc2           Stopping container linkerd-proxy
+boutique    22m         Normal    Killing                 pod/currencyservice-d4bcd9987-wxsc2           Stopping container server
+boutique    22m         Normal    Started                 pod/checkoutservice-657ffdfd7f-8p8v6          Container started
+boutique    22m         Normal    Created                 pod/checkoutservice-657ffdfd7f-8p8v6          Container created
+boutique    22m         Normal    ScalingReplicaSet       deployment/checkoutservice                    Scaled up replica set checkoutservice-657ffdfd7f from 2 to 3
+boutique    22m         Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-vklw9    Stopping container linkerd-proxy
+boutique    22m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-8p8v6          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    22m         Normal    Started                 pod/checkoutservice-657ffdfd7f-8p8v6          Container started
+boutique    22m         Normal    Created                 pod/checkoutservice-657ffdfd7f-8p8v6          Container created
+boutique    22m         Normal    Started                 pod/checkoutservice-657ffdfd7f-8p8v6          Container started
+boutique    22m         Normal    Created                 pod/checkoutservice-657ffdfd7f-8p8v6          Container created
+boutique    22m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-8p8v6          Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    22m         Normal    Started                 pod/currencyservice-d4bcd9987-mttd5           Container started
+boutique    22m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mttd5           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    22m         Normal    Created                 pod/currencyservice-d4bcd9987-mttd5           Container created
+boutique    22m         Normal    Scheduled               pod/currencyservice-d4bcd9987-mttd5           Successfully assigned boutique/currencyservice-d4bcd9987-mttd5 to mylab99-worker3
+boutique    22m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          Created pod: currencyservice-d4bcd9987-mttd5
+boutique    22m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mttd5           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    22m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:30:05 +0000 UTC: 3144b6b15232197f1f805736a94f3ddeb2ca9b6dd22a3cdbad20455c2bf59529
+boutique    22m         Normal    Created                 pod/currencyservice-d4bcd9987-mttd5           Container created
+boutique    22m         Normal    Started                 pod/currencyservice-d4bcd9987-mttd5           Container started
+boutique    22m         Normal    Pulled                  pod/currencyservice-d4bcd9987-mttd5           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    22m         Normal    Created                 pod/currencyservice-d4bcd9987-mttd5           Container created
+boutique    22m         Normal    Started                 pod/currencyservice-d4bcd9987-mttd5           Container started
+boutique    22m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-mttd5           Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    22m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-mttd5           Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    21m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-mttd5
+boutique    21m         Normal    Killing                 pod/currencyservice-d4bcd9987-mttd5           Stopping container linkerd-proxy
+boutique    21m         Normal    Killing                 pod/currencyservice-d4bcd9987-mttd5           Stopping container server
+boutique    21m         Normal    Started                 pod/checkoutservice-657ffdfd7f-wzzq7          Container started
+boutique    21m         Normal    ScalingReplicaSet       deployment/checkoutservice                    Scaled up replica set checkoutservice-657ffdfd7f from 3 to 4
+boutique    21m         Normal    Injected                deployment/checkoutservice                    Linkerd sidecar proxy injected
+boutique    21m         Normal    Created                 pod/checkoutservice-657ffdfd7f-wzzq7          Container created
+boutique    21m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-wzzq7          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    21m         Normal    Scheduled               pod/checkoutservice-657ffdfd7f-wzzq7          Successfully assigned boutique/checkoutservice-657ffdfd7f-wzzq7 to mylab99-worker2
+boutique    21m         Normal    SuccessfulCreate        replicaset/checkoutservice-657ffdfd7f         (combined from similar events): Created pod: checkoutservice-657ffdfd7f-wzzq7
+boutique    21m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-wzzq7          Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    21m         Normal    Started                 pod/checkoutservice-657ffdfd7f-wzzq7          Container started
+boutique    21m         Normal    Created                 pod/checkoutservice-657ffdfd7f-wzzq7          Container created
+boutique    21m         Warning   Unhealthy               pod/checkoutservice-657ffdfd7f-wzzq7          Startup probe failed: HTTP probe failed with statuscode: 503
+boutique    21m         Normal    IssuedLeafCertificate   serviceaccount/checkoutservice                (combined from similar events): issued certificate for checkoutservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:31:05 +0000 UTC: 4da3e396c63e373adbc2e245e0690f1f14699c119843cf1b898e1e46628c292b
+boutique    21m         Normal    Pulled                  pod/checkoutservice-657ffdfd7f-wzzq7          Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    21m         Normal    Created                 pod/checkoutservice-657ffdfd7f-wzzq7          Container created
+boutique    21m         Normal    Started                 pod/checkoutservice-657ffdfd7f-wzzq7          Container started
+boutique    20m         Normal    Started                 pod/currencyservice-d4bcd9987-pmxnb           Container started
+boutique    20m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          Created pod: currencyservice-d4bcd9987-pmxnb
+boutique    20m         Normal    Scheduled               pod/currencyservice-d4bcd9987-pmxnb           Successfully assigned boutique/currencyservice-d4bcd9987-pmxnb to mylab99-worker3
+boutique    20m         Normal    Pulled                  pod/currencyservice-d4bcd9987-pmxnb           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    20m         Normal    Created                 pod/currencyservice-d4bcd9987-pmxnb           Container created
+boutique    20m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:31:35 +0000 UTC: 7e77633a84f179de76a25043575e934c4f137fd3a115009e70aa137b1b079f63
+boutique    20m         Normal    Started                 pod/currencyservice-d4bcd9987-pmxnb           Container started
+boutique    20m         Normal    Pulled                  pod/currencyservice-d4bcd9987-pmxnb           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    20m         Normal    Created                 pod/currencyservice-d4bcd9987-pmxnb           Container created
+boutique    20m         Normal    Started                 pod/currencyservice-d4bcd9987-pmxnb           Container started
+boutique    20m         Normal    Created                 pod/currencyservice-d4bcd9987-pmxnb           Container created
+boutique    20m         Normal    Pulled                  pod/currencyservice-d4bcd9987-pmxnb           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    20m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-pmxnb           Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    20m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-pmxnb           Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    19m         Normal    Killing                 pod/currencyservice-d4bcd9987-pmxnb           Stopping container server
+boutique    19m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-pmxnb
+boutique    19m         Normal    Killing                 pod/currencyservice-d4bcd9987-pmxnb           Stopping container linkerd-proxy
+boutique    19m         Normal    Pulled                  pod/currencyservice-d4bcd9987-zg47d           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    19m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          Created pod: currencyservice-d4bcd9987-zg47d
+boutique    19m         Normal    Scheduled               pod/currencyservice-d4bcd9987-zg47d           Successfully assigned boutique/currencyservice-d4bcd9987-zg47d to mylab99-worker3
+boutique    19m         Normal    Started                 pod/currencyservice-d4bcd9987-zg47d           Container started
+boutique    19m         Normal    Created                 pod/currencyservice-d4bcd9987-zg47d           Container created
+boutique    19m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:33:05 +0000 UTC: 9c05ccd9cde6b395e4bd812b8f434490a11b9c089dad31a56f45b60eb502befa
+boutique    19m         Normal    Started                 pod/currencyservice-d4bcd9987-zg47d           Container started
+boutique    19m         Normal    Created                 pod/currencyservice-d4bcd9987-zg47d           Container created
+boutique    19m         Normal    Pulled                  pod/currencyservice-d4bcd9987-zg47d           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    19m         Normal    Created                 pod/currencyservice-d4bcd9987-zg47d           Container created
+boutique    19m         Normal    Pulled                  pod/currencyservice-d4bcd9987-zg47d           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    19m         Normal    Started                 pod/currencyservice-d4bcd9987-zg47d           Container started
+boutique    19m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-zg47d           Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    19m         Warning   Unhealthy               pod/currencyservice-d4bcd9987-zg47d           Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    18m         Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled down replica set currencyservice-d4bcd9987 from 2 to 1
+boutique    18m         Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-zg47d
+boutique    18m         Normal    Killing                 pod/currencyservice-d4bcd9987-zg47d           Stopping container server
+boutique    18m         Normal    Killing                 pod/currencyservice-d4bcd9987-zg47d           Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/scaler-deepscaler2-7b754b9777-fl7vj       Stopping container controller
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-m8dgg          Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-xdmw2    Stopping container server
+boutique    15m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-pwjd5
+boutique    15m         Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-78b8v
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-d5c9p                 Stopping container server
+boutique    15m         Normal    SuccessfulDelete        replicaset/checkoutservice-657ffdfd7f         Deleted pod: checkoutservice-657ffdfd7f-wzzq7
+boutique    15m         Normal    ScalingReplicaSet       deployment/frontend                           Scaled down replica set frontend-6f97854785 from 4 to 1
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-pwjd5                 Stopping container server
+boutique    15m         Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled down replica set recommendationservice-7cf46f44b9 from 3 to 1
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-8p8v6          Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-m8dgg          Stopping container server
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-d5c9p                 Stopping container linkerd-proxy
+boutique    15m         Normal    SuccessfulDelete        replicaset/checkoutservice-657ffdfd7f         Deleted pod: checkoutservice-657ffdfd7f-m8dgg
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-pwjd5                 Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-xdmw2    Stopping container linkerd-proxy
+boutique    15m         Normal    SuccessfulDelete        replicaset/checkoutservice-657ffdfd7f         Deleted pod: checkoutservice-657ffdfd7f-8p8v6
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-wzzq7          Stopping container server
+boutique    15m         Normal    ScalingReplicaSet       deployment/checkoutservice                    Scaled down replica set checkoutservice-657ffdfd7f from 4 to 1
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-78b8v                 Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-7hzkk    Stopping container server
+boutique    15m         Normal    Killing                 pod/recommendationservice-7cf46f44b9-7hzkk    Stopping container linkerd-proxy
+boutique    15m         Normal    Killing                 pod/frontend-6f97854785-78b8v                 Stopping container server
+boutique    15m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-xdmw2
+boutique    15m         Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-7hzkk
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-8p8v6          Stopping container server
+boutique    15m         Normal    Killing                 pod/checkoutservice-657ffdfd7f-wzzq7          Stopping container linkerd-proxy
+boutique    15m         Normal    InjectionSkipped        deployment/scaler-patternscaler               Linkerd sidecar proxy injection skipped: pod has the annotation "linkerd.io/inject:disabled"
+boutique    15m         Normal    ScalingReplicaSet       deployment/scaler-patternscaler               Scaled up replica set scaler-patternscaler-bf9b7f45b from 0 to 1
+boutique    15m         Normal    Scheduled               pod/scaler-patternscaler-bf9b7f45b-tjthr      Successfully assigned boutique/scaler-patternscaler-bf9b7f45b-tjthr to mylab99-worker2
+boutique    15m         Normal    SuccessfulCreate        replicaset/scaler-patternscaler-bf9b7f45b     Created pod: scaler-patternscaler-bf9b7f45b-tjthr
+boutique    15m         Normal    Created                 pod/scaler-patternscaler-bf9b7f45b-tjthr      Container created
+boutique    15m         Normal    Started                 pod/scaler-patternscaler-bf9b7f45b-tjthr      Container started
+boutique    15m         Normal    Pulled                  pod/scaler-patternscaler-bf9b7f45b-tjthr      Container image "bottleneck/patternscaler:v1" already present on machine and can be accessed by the pod
+boutique    12m         Normal    ScalingReplicaSet       deployment/frontend                           Scaled up replica set frontend-6f97854785 from 1 to 2
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-x2b4w                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Scheduled               pod/frontend-6f97854785-x2b4w                 Successfully assigned boutique/frontend-6f97854785-x2b4w to mylab99-worker3
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-x2b4w                 Container created
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-x2b4w                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-x2b4w                 Container started
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-x2b4w                 Container created
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-x2b4w                 Container started
+boutique    12m         Normal    Started                 pod/frontend-6f97854785-x2b4w                 Container started
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/frontend                       issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:40:08 +0000 UTC: 1119334f92bab4ff26206b317e663f7219ed8739a559cff9d04674f891c5a1da
+boutique    12m         Normal    Scheduled               pod/currencyservice-d4bcd9987-fk6cn           Successfully assigned boutique/currencyservice-d4bcd9987-fk6cn to mylab99-worker
+boutique    12m         Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled up replica set currencyservice-d4bcd9987 from 1 to 2
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-fk6cn           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Created                 pod/frontend-6f97854785-x2b4w                 Container created
+boutique    12m         Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          Created pod: currencyservice-d4bcd9987-fk6cn
+boutique    12m         Normal    Pulled                  pod/frontend-6f97854785-x2b4w                 Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    IssuedLeafCertificate   serviceaccount/currencyservice                issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:40:09 +0000 UTC: 34ed84084ef4885fa38a2ddd92654b5ca610842b2db639e2e7fcb8b1a67e18fc
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-fk6cn           Container started
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-fk6cn           Container created
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-fk6cn           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-fk6cn           Container started
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-fk6cn           Container created
+boutique    12m         Normal    Created                 pod/currencyservice-d4bcd9987-fk6cn           Container created
+boutique    12m         Normal    Started                 pod/currencyservice-d4bcd9987-fk6cn           Container started
+boutique    12m         Normal    Pulled                  pod/currencyservice-d4bcd9987-fk6cn           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    12m         Normal    ScalingReplicaSet       deployment/recommendationservice              (combined from similar events): Scaled up replica set recommendationservice-7cf46f44b9 from 1 to 2
+boutique    12m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-7vnm7    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    12m         Normal    SuccessfulCreate        replicaset/recommendationservice-7cf46f44b9   Created pod: recommendationservice-7cf46f44b9-7vnm7
+boutique    12m         Normal    Scheduled               pod/recommendationservice-7cf46f44b9-7vnm7    Successfully assigned boutique/recommendationservice-7cf46f44b9-7vnm7 to mylab99-worker3
+boutique    12m         Normal    Created                 pod/recommendationservice-7cf46f44b9-7vnm7    Container created
+boutique    11m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-7vnm7    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    11m         Normal    Created                 pod/recommendationservice-7cf46f44b9-7vnm7    Container created
+boutique    11m         Normal    Started                 pod/recommendationservice-7cf46f44b9-7vnm7    Container started
+boutique    11m         Normal    Started                 pod/recommendationservice-7cf46f44b9-7vnm7    Container started
+boutique    11m         Normal    IssuedLeafCertificate   serviceaccount/recommendationservice          issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:40:17 +0000 UTC: ef14ac5f6f73fe85be8ba257fb27c9d74add3f89935d1a586f2996cd4c232b09
+boutique    11m         Normal    Created                 pod/recommendationservice-7cf46f44b9-7vnm7    Container created
+boutique    11m         Normal    Pulled                  pod/recommendationservice-7cf46f44b9-7vnm7    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    11m         Normal    Started                 pod/recommendationservice-7cf46f44b9-7vnm7    Container started
+boutique    11m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-7vnm7    Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    11m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-7vnm7    Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    11m         Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-7vnm7    Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    8m25s       Normal    SuccessfulCreate        replicaset/frontend-6f97854785                Created pod: frontend-6f97854785-gcj8b
+boutique    8m25s       Normal    Scheduled               pod/frontend-6f97854785-gcj8b                 Successfully assigned boutique/frontend-6f97854785-gcj8b to mylab99-worker2
+boutique    8m25s       Normal    ScalingReplicaSet       deployment/frontend                           Scaled up replica set frontend-6f97854785 from 2 to 3
+boutique    8m24s       Normal    Started                 pod/frontend-6f97854785-gcj8b                 Container started
+boutique    8m24s       Normal    Created                 pod/frontend-6f97854785-gcj8b                 Container created
+boutique    8m24s       Normal    Pulled                  pod/frontend-6f97854785-gcj8b                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m23s       Normal    Created                 pod/frontend-6f97854785-gcj8b                 Container created
+boutique    8m23s       Normal    Pulled                  pod/frontend-6f97854785-gcj8b                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m23s       Normal    IssuedLeafCertificate   serviceaccount/frontend                       issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:43:52 +0000 UTC: c90083bd432652a5ecf13346ac5c04074c2dca2792af2a0dc58b5098ceba818e
+boutique    8m23s       Normal    Started                 pod/frontend-6f97854785-gcj8b                 Container started
+boutique    8m22s       Normal    Created                 pod/frontend-6f97854785-gcj8b                 Container created
+boutique    8m22s       Normal    Pulled                  pod/frontend-6f97854785-gcj8b                 Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m22s       Normal    Started                 pod/frontend-6f97854785-gcj8b                 Container started
+boutique    8m17s       Normal    Scheduled               pod/currencyservice-d4bcd9987-4ph9l           Successfully assigned boutique/currencyservice-d4bcd9987-4ph9l to mylab99-worker3
+boutique    8m17s       Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled up replica set currencyservice-d4bcd9987 from 2 to 3
+boutique    8m17s       Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          Created pod: currencyservice-d4bcd9987-4ph9l
+boutique    8m16s       Normal    IssuedLeafCertificate   serviceaccount/currencyservice                issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:43:59 +0000 UTC: 619300228c039a6bfa3435d6deb1b39f53dc8f7692e46bedbc5f722e3a9ba7e1
+boutique    8m16s       Normal    Started                 pod/currencyservice-d4bcd9987-4ph9l           Container started
+boutique    8m16s       Normal    Created                 pod/currencyservice-d4bcd9987-4ph9l           Container created
+boutique    8m16s       Normal    Pulled                  pod/currencyservice-d4bcd9987-4ph9l           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m16s       Normal    Started                 pod/currencyservice-d4bcd9987-4ph9l           Container started
+boutique    8m16s       Normal    Created                 pod/currencyservice-d4bcd9987-4ph9l           Container created
+boutique    8m16s       Normal    Pulled                  pod/currencyservice-d4bcd9987-4ph9l           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m15s       Normal    Scheduled               pod/frontend-6f97854785-5rrlx                 Successfully assigned boutique/frontend-6f97854785-5rrlx to mylab99-worker
+boutique    8m15s       Normal    Started                 pod/currencyservice-d4bcd9987-4ph9l           Container started
+boutique    8m15s       Normal    ScalingReplicaSet       deployment/frontend                           Scaled up replica set frontend-6f97854785 from 3 to 4
+boutique    8m15s       Normal    Pulled                  pod/currencyservice-d4bcd9987-4ph9l           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m15s       Normal    Injected                deployment/frontend                           Linkerd sidecar proxy injected
+boutique    8m15s       Normal    Created                 pod/currencyservice-d4bcd9987-4ph9l           Container created
+boutique    8m14s       Warning   Unhealthy               pod/currencyservice-d4bcd9987-4ph9l           Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    8m14s       Normal    Pulled                  pod/frontend-6f97854785-5rrlx                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m14s       Normal    Scheduled               pod/recommendationservice-7cf46f44b9-42fjg    Successfully assigned boutique/recommendationservice-7cf46f44b9-42fjg to mylab99-worker2
+boutique    8m14s       Normal    IssuedLeafCertificate   serviceaccount/frontend                       issued certificate for frontend.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:44:01 +0000 UTC: 2ca5c4cc4d5b37a39c9efd2f31fad26e2df6f3e45c46ee282291706f8febd9a4
+boutique    8m14s       Normal    Created                 pod/frontend-6f97854785-5rrlx                 Container created
+boutique    8m14s       Normal    Started                 pod/frontend-6f97854785-5rrlx                 Container started
+boutique    8m14s       Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled up replica set recommendationservice-7cf46f44b9 from 2 to 3
+boutique    8m14s       Normal    SuccessfulCreate        replicaset/recommendationservice-7cf46f44b9   Created pod: recommendationservice-7cf46f44b9-42fjg
+boutique    8m14s       Warning   Unhealthy               pod/currencyservice-d4bcd9987-4ph9l           Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    8m14s       Normal    Pulled                  pod/frontend-6f97854785-5rrlx                 Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m14s       Normal    Created                 pod/frontend-6f97854785-5rrlx                 Container created
+boutique    8m14s       Normal    Started                 pod/frontend-6f97854785-5rrlx                 Container started
+boutique    8m13s       Normal    Created                 pod/recommendationservice-7cf46f44b9-42fjg    Container created
+boutique    8m13s       Normal    Started                 pod/recommendationservice-7cf46f44b9-42fjg    Container started
+boutique    8m13s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-42fjg    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m13s       Normal    Started                 pod/frontend-6f97854785-5rrlx                 Container started
+boutique    8m13s       Normal    Created                 pod/frontend-6f97854785-5rrlx                 Container created
+boutique    8m13s       Normal    Pulled                  pod/frontend-6f97854785-5rrlx                 Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m12s       Normal    Created                 pod/recommendationservice-7cf46f44b9-42fjg    Container created
+boutique    8m12s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-42fjg    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m12s       Normal    IssuedLeafCertificate   serviceaccount/recommendationservice          issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:44:03 +0000 UTC: b170c9776582d3410fa0172cc1fc4caf5447052a11da1d98dfedcd212b169df8
+boutique    8m12s       Normal    Started                 pod/recommendationservice-7cf46f44b9-42fjg    Container started
+boutique    8m11s       Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled up replica set currencyservice-d4bcd9987 from 3 to 4
+boutique    8m11s       Normal    Started                 pod/recommendationservice-7cf46f44b9-42fjg    Container started
+boutique    8m11s       Normal    Scheduled               pod/currencyservice-d4bcd9987-7qcjb           Successfully assigned boutique/currencyservice-d4bcd9987-7qcjb to mylab99-worker
+boutique    8m11s       Normal    Injected                deployment/currencyservice                    Linkerd sidecar proxy injected
+boutique    8m11s       Normal    Created                 pod/recommendationservice-7cf46f44b9-42fjg    Container created
+boutique    8m11s       Normal    Pulled                  pod/recommendationservice-7cf46f44b9-42fjg    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m11s       Normal    SuccessfulCreate        replicaset/currencyservice-d4bcd9987          (combined from similar events): Created pod: currencyservice-d4bcd9987-7qcjb
+boutique    8m10s       Normal    Created                 pod/currencyservice-d4bcd9987-7qcjb           Container created
+boutique    8m10s       Normal    Created                 pod/currencyservice-d4bcd9987-7qcjb           Container created
+boutique    8m10s       Normal    Started                 pod/currencyservice-d4bcd9987-7qcjb           Container started
+boutique    8m10s       Normal    Pulled                  pod/currencyservice-d4bcd9987-7qcjb           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m10s       Normal    Started                 pod/currencyservice-d4bcd9987-7qcjb           Container started
+boutique    8m10s       Normal    SuccessfulCreate        replicaset/productcatalogservice-7d9b7b6f49   Created pod: productcatalogservice-7d9b7b6f49-7xgmf
+boutique    8m10s       Normal    ScalingReplicaSet       deployment/productcatalogservice              Scaled up replica set productcatalogservice-7d9b7b6f49 from 1 to 2
+boutique    8m10s       Normal    Scheduled               pod/productcatalogservice-7d9b7b6f49-7xgmf    Successfully assigned boutique/productcatalogservice-7d9b7b6f49-7xgmf to mylab99-worker
+boutique    8m10s       Normal    Pulled                  pod/currencyservice-d4bcd9987-7qcjb           Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m10s       Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-42fjg    Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    8m10s       Normal    IssuedLeafCertificate   serviceaccount/currencyservice                (combined from similar events): issued certificate for currencyservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:44:05 +0000 UTC: 46cdab27b66200b8dc148b9fe0d0199922867045c97aadeb6f55ec96b856aa80
+boutique    8m10s       Normal    Injected                deployment/productcatalogservice              Linkerd sidecar proxy injected
+boutique    8m9s        Normal    Created                 pod/currencyservice-d4bcd9987-7qcjb           Container created
+boutique    8m9s        Normal    IssuedLeafCertificate   serviceaccount/productcatalogservice          issued certificate for productcatalogservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:44:06 +0000 UTC: aca27b61c254e22d22ab02d89eb35c6a26e663d104c53f2fdd7664d0f480b0fa
+boutique    8m9s        Normal    Started                 pod/currencyservice-d4bcd9987-7qcjb           Container started
+boutique    8m9s        Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-42fjg    Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    8m9s        Normal    Pulled                  pod/currencyservice-d4bcd9987-7qcjb           Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m9s        Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-7xgmf    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m9s        Normal    Created                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container created
+boutique    8m9s        Normal    Started                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container started
+boutique    8m9s        Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-7xgmf    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m9s        Normal    Created                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container created
+boutique    8m9s        Normal    Started                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container started
+boutique    8m8s        Normal    Pulled                  pod/productcatalogservice-7d9b7b6f49-7xgmf    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/productcatalogservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m8s        Normal    Created                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container created
+boutique    8m8s        Normal    Started                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Container started
+boutique    8m8s        Warning   Unhealthy               pod/currencyservice-d4bcd9987-7qcjb           Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    8m8s        Warning   Unhealthy               pod/currencyservice-d4bcd9987-7qcjb           Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    8m8s        Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-42fjg    Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    8m5s        Normal    SuccessfulCreate        replicaset/recommendationservice-7cf46f44b9   Created pod: recommendationservice-7cf46f44b9-dfdzf
+boutique    8m5s        Normal    Injected                deployment/recommendationservice              Linkerd sidecar proxy injected
+boutique    8m5s        Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled up replica set recommendationservice-7cf46f44b9 from 3 to 4
+boutique    8m5s        Normal    Scheduled               pod/recommendationservice-7cf46f44b9-dfdzf    Successfully assigned boutique/recommendationservice-7cf46f44b9-dfdzf to mylab99-worker3
+boutique    8m4s        Normal    Pulled                  pod/recommendationservice-7cf46f44b9-dfdzf    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m4s        Normal    Started                 pod/recommendationservice-7cf46f44b9-dfdzf    Container started
+boutique    8m4s        Normal    Created                 pod/recommendationservice-7cf46f44b9-dfdzf    Container created
+boutique    8m3s        Normal    IssuedLeafCertificate   serviceaccount/recommendationservice          issued certificate for recommendationservice.boutique.serviceaccount.identity.linkerd.cluster.local until 2026-12-15 20:44:12 +0000 UTC: 7a62dede20d154025aaaf6b04663cd9d080628678839f6492236425513c25fe7
+boutique    8m3s        Normal    Created                 pod/recommendationservice-7cf46f44b9-dfdzf    Container created
+boutique    8m3s        Normal    Started                 pod/recommendationservice-7cf46f44b9-dfdzf    Container started
+boutique    8m3s        Normal    Pulled                  pod/recommendationservice-7cf46f44b9-dfdzf    Container image "cr.l5d.io/linkerd/proxy:edge-26.9.3" already present on machine and can be accessed by the pod
+boutique    8m2s        Normal    Pulled                  pod/recommendationservice-7cf46f44b9-dfdzf    Container image "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/recommendationservice:v0.10.7" already present on machine and can be accessed by the pod
+boutique    8m2s        Normal    Created                 pod/recommendationservice-7cf46f44b9-dfdzf    Container created
+boutique    8m2s        Normal    Started                 pod/recommendationservice-7cf46f44b9-dfdzf    Container started
+boutique    8m1s        Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-dfdzf    Readiness probe failed: timeout: health rpc did not complete within 5s
+boutique    8m          Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-dfdzf    Readiness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    7m59s       Warning   Unhealthy               pod/recommendationservice-7cf46f44b9-dfdzf    Liveness probe failed: error: health rpc probe failed: rpc error: code = Unavailable desc =
+boutique    2m56s       Normal    Killing                 pod/currencyservice-d4bcd9987-7qcjb           Stopping container linkerd-proxy
+boutique    2m56s       Normal    ScalingReplicaSet       deployment/currencyservice                    Scaled down replica set currencyservice-d4bcd9987 from 4 to 2
+boutique    2m56s       Normal    Killing                 pod/currencyservice-d4bcd9987-7qcjb           Stopping container server
+boutique    2m56s       Normal    Killing                 pod/currencyservice-d4bcd9987-fk6cn           Stopping container linkerd-proxy
+boutique    2m56s       Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-7qcjb
+boutique    2m56s       Normal    SuccessfulDelete        replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-fk6cn
+boutique    2m56s       Normal    Killing                 pod/currencyservice-d4bcd9987-fk6cn           Stopping container server
+boutique    2m54s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-7vnm7    Stopping container linkerd-proxy
+boutique    2m54s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-7vnm7    Stopping container server
+boutique    2m54s       Normal    ScalingReplicaSet       deployment/recommendationservice              Scaled down replica set recommendationservice-7cf46f44b9 from 4 to 2
+boutique    2m54s       Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-dfdzf
+boutique    2m54s       Normal    SuccessfulDelete        replicaset/recommendationservice-7cf46f44b9   Deleted pod: recommendationservice-7cf46f44b9-7vnm7
+boutique    2m54s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-dfdzf    Stopping container server
+boutique    2m54s       Normal    Killing                 pod/recommendationservice-7cf46f44b9-dfdzf    Stopping container linkerd-proxy
+boutique    2m49s       Normal    ScalingReplicaSet       deployment/productcatalogservice              Scaled down replica set productcatalogservice-7d9b7b6f49 from 2 to 1
+boutique    2m49s       Normal    SuccessfulDelete        replicaset/productcatalogservice-7d9b7b6f49   Deleted pod: productcatalogservice-7d9b7b6f49-7xgmf
+boutique    2m49s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Stopping container linkerd-proxy
+boutique    2m49s       Warning   Unhealthy               pod/productcatalogservice-7d9b7b6f49-7xgmf    Liveness probe failed: Get "http://10.244.3.166:4191/live": dial tcp 10.244.3.166:4191: connect: connection refused
+boutique    2m49s       Normal    Killing                 pod/productcatalogservice-7d9b7b6f49-7xgmf    Stopping container server
+boutique    2m49s       Normal    ScalingReplicaSet       deployment/frontend                           (combined from similar events): Scaled down replica set frontend-6f97854785 from 4 to 2
+boutique    2m49s       Normal    Killing                 pod/frontend-6f97854785-45n5q                 Stopping container linkerd-proxy
+boutique    2m49s       Normal    Killing                 pod/frontend-6f97854785-45n5q                 Stopping container server
+boutique    2m49s       Normal    SuccessfulDelete        replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-45n5q
+boutique    2m49s       Normal    Killing                 pod/frontend-6f97854785-5rrlx                 Stopping container linkerd-proxy
+boutique    2m49s       Normal    Killing                 pod/frontend-6f97854785-5rrlx                 Stopping container server

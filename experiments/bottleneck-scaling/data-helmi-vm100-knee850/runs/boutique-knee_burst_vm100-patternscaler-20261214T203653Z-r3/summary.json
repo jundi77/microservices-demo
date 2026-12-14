@@ -1,0 +1,198 @@
+{
+  "experiment_id": "boutique-knee_burst_vm100-patternscaler-20261214T203653Z-r3",
+  "profile": "knee_burst_vm100",
+  "autoscale_mode": "patternscaler",
+  "replicate": 3,
+  "stages": "240:259 30:1158:29.97 240:1158 30:259:29.97 210:259",
+  "stage_trim_seconds": 15,
+  "requests": 108605.0,
+  "failed": 22.0,
+  "error_rate": 0.00020256894249804337,
+  "mean_client_cv_10s": 0.027838202251001136,
+  "mean_server_cv_10s": 0.025431554401306865,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 240,
+      "users": 259,
+      "client_rps": {
+        "n": 225,
+        "mean": 65.04888888888888,
+        "std": 10.207766262189395,
+        "cv": 0.15692452917413324
+      },
+      "client_cv_10s": 0.034861404187272446,
+      "server_rps": {
+        "n": 225,
+        "mean": 78.28202012740742,
+        "std": 10.080005397352183,
+        "cv": 0.12876526922716777
+      },
+      "server_cv_10s": 0.08499852668088236,
+      "rps_per_user": 0.25115401115401115,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.00020497403662202789
+    },
+    {
+      "stage": 2,
+      "start_s": 240,
+      "end_s": 270,
+      "users": 1158,
+      "client_rps": {
+        "n": 15,
+        "mean": 270.73333333333335,
+        "std": 110.05937791331853,
+        "cv": 0.4065231885495636
+      },
+      "client_cv_10s": 0.0,
+      "server_rps": {
+        "n": 15,
+        "mean": 198.775091648337,
+        "std": 39.50868087364206,
+        "cv": 0.1987607227143874
+      },
+      "server_cv_10s": 0.0,
+      "rps_per_user": 0.2337938975244675,
+      "p95_latency_ms_median": 680.0,
+      "error_rate": 0.0002462447672986949
+    },
+    {
+      "stage": 3,
+      "start_s": 270,
+      "end_s": 510,
+      "users": 1158,
+      "client_rps": {
+        "n": 224,
+        "mean": 284.14285714285717,
+        "std": 57.888071549107316,
+        "cv": 0.20372875859414338
+      },
+      "client_cv_10s": 0.03220226704769638,
+      "server_rps": {
+        "n": 224,
+        "mean": 356.10461154482783,
+        "std": 3.6440885563173633,
+        "cv": 0.010233196757853924
+      },
+      "server_cv_10s": 0.008861026559625524,
+      "rps_per_user": 0.2453737971872687,
+      "p95_latency_ms_median": 290.0,
+      "error_rate": 0.0001410636196924813
+    },
+    {
+      "stage": 4,
+      "start_s": 510,
+      "end_s": 540,
+      "users": 259,
+      "client_rps": {
+        "n": 15,
+        "mean": 124.06666666666666,
+        "std": 87.1127895044011,
+        "cv": 0.70214499869211
+      },
+      "client_cv_10s": 0.0,
+      "server_rps": {
+        "n": 15,
+        "mean": 286.1933983804912,
+        "std": 31.134040374572237,
+        "cv": 0.10878671748109245
+      },
+      "server_cv_10s": 0.0,
+      "rps_per_user": 0.479021879021879,
+      "p95_latency_ms_median": 680.0,
+      "error_rate": 0.0005373455131649651
+    },
+    {
+      "stage": 5,
+      "start_s": 540,
+      "end_s": 750,
+      "users": 259,
+      "client_rps": {
+        "n": 192,
+        "mean": 63.7265625,
+        "std": 11.389095209559379,
+        "cv": 0.17871817908834137
+      },
+      "client_cv_10s": 0.07212734002003686,
+      "server_rps": {
+        "n": 192,
+        "mean": 81.24861326388888,
+        "std": 5.209294854306538,
+        "cv": 0.06411549249938793
+      },
+      "server_cv_10s": 0.033298218766026455,
+      "rps_per_user": 0.24604850386100385,
+      "p95_latency_ms_median": 15.0,
+      "error_rate": 0.00040756439517443757
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 1.0,
+      "max": 4.0,
+      "changes": 4
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 4.0,
+      "changes": 4
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 2.0,
+      "changes": 2
+    },
+    "recommendationservice": {
+      "min": 1.0,
+      "max": 4.0,
+      "changes": 3
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "scaler-patternscaler": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {}
+}
