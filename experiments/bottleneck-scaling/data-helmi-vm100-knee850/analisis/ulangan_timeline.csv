@@ -9,3 +9,8 @@ knee_periodic_vm100,cpu,r1,boutique-knee_periodic_vm100-cpu-20261214T091413Z-r1,
 knee_periodic_vm100,pbscaler,r3,boutique-knee_periodic_vm100-pbscaler-20261214T105159Z-r3,0.087
 knee_periodic_vm100,deepscaler2,r2,boutique-knee_periodic_vm100-deepscaler2-20261214T133423Z-r2,0.136
 knee_periodic_vm100,patternscaler,r2,boutique-knee_periodic_vm100-patternscaler-20261214T155617Z-r2,0.085
+knee_burst_vm100,none,r1,boutique-knee_burst_vm100-none-20261214T173826Z-r1,0.708
+knee_burst_vm100,cpu,r2,boutique-knee_burst_vm100-cpu-20261214T184304Z-r2,0.297
+knee_burst_vm100,pbscaler,r1,boutique-knee_burst_vm100-pbscaler-20261214T191521Z-r1,0.125
+knee_burst_vm100,deepscaler2,r2,boutique-knee_burst_vm100-deepscaler2-20261214T202040Z-r2,0.125
+knee_burst_vm100,patternscaler,r3,boutique-knee_burst_vm100-patternscaler-20261214T203653Z-r3,0.126
