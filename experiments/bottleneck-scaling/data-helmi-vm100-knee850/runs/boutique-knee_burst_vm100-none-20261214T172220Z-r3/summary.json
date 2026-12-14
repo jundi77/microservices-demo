@@ -1,0 +1,193 @@
+{
+  "experiment_id": "boutique-knee_burst_vm100-none-20261214T172220Z-r3",
+  "profile": "knee_burst_vm100",
+  "autoscale_mode": "none",
+  "replicate": 3,
+  "stages": "240:259 30:1158:29.97 240:1158 30:259:29.97 210:259",
+  "stage_trim_seconds": 15,
+  "requests": 98074.0,
+  "failed": 12.0,
+  "error_rate": 0.00012235658788261925,
+  "mean_client_cv_10s": 0.016582830252334785,
+  "mean_server_cv_10s": 0.025675435154043115,
+  "per_stage": [
+    {
+      "stage": 1,
+      "start_s": 0,
+      "end_s": 240,
+      "users": 259,
+      "client_rps": {
+        "n": 225,
+        "mean": 65.85333333333334,
+        "std": 12.11738715353155,
+        "cv": 0.18400567655696823
+      },
+      "client_cv_10s": 0.033649485337106426,
+      "server_rps": {
+        "n": 225,
+        "mean": 79.39261925925926,
+        "std": 10.705778837690978,
+        "cv": 0.13484602142588215
+      },
+      "server_cv_10s": 0.09011663042204732,
+      "rps_per_user": 0.25425997425997426,
+      "p95_latency_ms_median": 52.0,
+      "error_rate": 0.00020247013565499088
+    },
+    {
+      "stage": 2,
+      "start_s": 240,
+      "end_s": 270,
+      "users": 1158,
+      "client_rps": {
+        "n": 14,
+        "mean": 234.17857142857142,
+        "std": 46.27825837045078,
+        "cv": 0.1976195263645908
+      },
+      "client_cv_10s": 0.0,
+      "server_rps": {
+        "n": 14,
+        "mean": 193.04,
+        "std": 36.22388842059467,
+        "cv": 0.18764964992019617
+      },
+      "server_cv_10s": 0.0,
+      "rps_per_user": 0.202226745620528,
+      "p95_latency_ms_median": 835.0,
+      "error_rate": 0.0
+    },
+    {
+      "stage": 3,
+      "start_s": 270,
+      "end_s": 510,
+      "users": 1158,
+      "client_rps": {
+        "n": 225,
+        "mean": 243.51111111111112,
+        "std": 18.31522373969045,
+        "cv": 0.0752130925612402
+      },
+      "client_cv_10s": 0.01995971507407515,
+      "server_rps": {
+        "n": 225,
+        "mean": 304.90648888888893,
+        "std": 4.233678178680436,
+        "cv": 0.013885169168122335
+      },
+      "server_cv_10s": 0.013035683262727554,
+      "rps_per_user": 0.2102859336019958,
+      "p95_latency_ms_median": 1100.0,
+      "error_rate": 0.0001642635517430188
+    },
+    {
+      "stage": 4,
+      "start_s": 510,
+      "end_s": 540,
+      "users": 259,
+      "client_rps": {
+        "n": 15,
+        "mean": 124.26666666666667,
+        "std": 40.23052619709613,
+        "cv": 0.32374350480495817
+      },
+      "client_cv_10s": 0.0,
+      "server_rps": {
+        "n": 15,
+        "mean": 260.072,
+        "std": 24.059536630141977,
+        "cv": 0.09251106089906633
+      },
+      "server_cv_10s": 0.0,
+      "rps_per_user": 0.4797940797940798,
+      "p95_latency_ms_median": 180.0,
+      "error_rate": 0.0
+    },
+    {
+      "stage": 5,
+      "start_s": 540,
+      "end_s": 750,
+      "users": 259,
+      "client_rps": {
+        "n": 192,
+        "mean": 64.2109375,
+        "std": 13.077238735240773,
+        "cv": 0.2036606105500449
+      },
+      "client_cv_10s": 0.029304950850492346,
+      "server_rps": {
+        "n": 192,
+        "mean": 81.47708333333333,
+        "std": 4.04034623902941,
+        "cv": 0.049588744144164185
+      },
+      "server_cv_10s": 0.025224862085440683,
+      "rps_per_user": 0.2479186776061776,
+      "p95_latency_ms_median": 50.0,
+      "error_rate": 0.0
+    }
+  ],
+  "scaling": {
+    "adservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "cartservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "checkoutservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "currencyservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "emailservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "frontend": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "loadgenerator": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 0
+    },
+    "paymentservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "productcatalogservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "recommendationservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "redis-cart": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    },
+    "shippingservice": {
+      "min": 1.0,
+      "max": 1.0,
+      "changes": 0
+    }
+  },
+  "hpa_events": {}
+}

@@ -1,0 +1,29 @@
+NAMESPACE   LAST SEEN   TYPE     REASON              OBJECT                                        MESSAGE
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-79nbc           Stopping container linkerd-proxy
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-79nbc           Stopping container server
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-cnmw7           Stopping container linkerd-proxy
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-cnmw7           Stopping container server
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-pjldd           Stopping container server
+boutique    58m         Normal   Killing             pod/currencyservice-d4bcd9987-pjldd           Stopping container linkerd-proxy
+boutique    58m         Normal   SuccessfulDelete    replicaset/currencyservice-d4bcd9987          Deleted pod: currencyservice-d4bcd9987-79nbc
+boutique    58m         Normal   ScalingReplicaSet   deployment/currencyservice                    Scaled down replica set currencyservice-d4bcd9987 from 4 to 1
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-4hbcg    Stopping container server
+boutique    58m         Normal   ScalingReplicaSet   deployment/recommendationservice              Scaled down replica set recommendationservice-7cf46f44b9 from 4 to 1
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-m5v8j    Stopping container server
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-m5v8j    Stopping container linkerd-proxy
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-5p94g    Stopping container server
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-5p94g    Stopping container linkerd-proxy
+boutique    58m         Normal   Killing             pod/recommendationservice-7cf46f44b9-4hbcg    Stopping container linkerd-proxy
+boutique    57m         Normal   ScalingReplicaSet   deployment/productcatalogservice              Scaled down replica set productcatalogservice-7d9b7b6f49 from 2 to 1
+boutique    57m         Normal   Killing             pod/productcatalogservice-7d9b7b6f49-vqz9k    Stopping container linkerd-proxy
+boutique    57m         Normal   Killing             pod/productcatalogservice-7d9b7b6f49-vqz9k    Stopping container server
+boutique    57m         Normal   SuccessfulDelete    replicaset/productcatalogservice-7d9b7b6f49   Deleted pod: productcatalogservice-7d9b7b6f49-vqz9k
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-prr7p                 Stopping container server
+boutique    57m         Normal   ScalingReplicaSet   deployment/frontend                           Scaled down replica set frontend-6f97854785 from 4 to 1
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-4wdfl                 Stopping container linkerd-proxy
+boutique    57m         Normal   SuccessfulDelete    replicaset/frontend-6f97854785                Deleted pod: frontend-6f97854785-prr7p
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-4wdfl                 Stopping container server
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-prr7p                 Stopping container linkerd-proxy
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-7w7bg                 Stopping container server
+boutique    57m         Normal   Killing             pod/frontend-6f97854785-7w7bg                 Stopping container linkerd-proxy
+boutique    57m         Normal   Killing             pod/scaler-patternscaler-bf9b7f45b-h7mhr      Stopping container controller
