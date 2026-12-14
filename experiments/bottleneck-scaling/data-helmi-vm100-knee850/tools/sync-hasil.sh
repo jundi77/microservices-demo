@@ -11,7 +11,7 @@ WBN=$WT/experiments/bottleneck-scaling
 D=$WBN/data-helmi-vm100-knee850
 mkdir -p "$D/runs" "$D/kalibrasi" "$D/tools"
 for f in black_sale knee_periodic knee_burst knee_calib2 knee_calib3; do cp "$BN/scenarios/${f}_vm100.env" "$WBN/scenarios/"; done
-cp "$HOME/run-main.sh" "$HOME/run-knee-calib.sh" "$HOME/run-calib2.sh" "$HOME/run-calib3.sh" "$HOME/sync-hasil.sh" "$D/tools/"
+cp "$HOME/run-main.sh" "$HOME/run-knee-calib.sh" "$HOME/run-calib2.sh" "$HOME/run-calib3.sh" "$HOME/run-burst.sh" "$HOME/sync-hasil.sh" "$D/tools/"
 NEW=0
 copy_run() {
   local src=$BN/results/$1 dst=$2/$1
@@ -39,6 +39,6 @@ if git diff --cached --quiet; then echo "$(date '+%F %T') tidak ada yang baru"; 
 N=$(find "$D/runs" -mindepth 1 -maxdepth 1 -type d | wc -l)
 AN=$(git -C "$REPO" log -1 --format=%an origin/helmi/replika-bottleneck-vm100)
 AE=$(git -C "$REPO" log -1 --format=%ae origin/helmi/replika-bottleneck-vm100)
-git -c user.name="$AN" -c user.email="$AE" commit -q -m "data-helmi-vm100-knee850: $N/30 run"
+git -c user.name="$AN" -c user.email="$AE" commit -q -m "data-helmi-vm100-knee850: $N/45 run"
 git push -q -u origin "$BR" </dev/null
-echo "$(date '+%F %T') push $N/30 run"
+echo "$(date '+%F %T') push $N/45 run"

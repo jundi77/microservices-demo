@@ -22,12 +22,13 @@ Mesin sama dengan `data-helmi-vm100`: VM 100, 6 vCPU, 26 GB RAM, kind (Kubernete
 ## Skenario (`scenarios/*_vm100.env`)
 - `black_sale_vm100`: dibuat dengan `make_blacksale.py --knee 850`, puncak 1.062 user.
 - `knee_periodic_vm100`: 259 ↔ 1.030 user, 3 siklus.
-- `knee_burst_vm100`: 259 → 1.158 user. Belum dijalankan.
+- `knee_burst_vm100`: 259 → 1.158 user dalam 30 s, bertahan 4 menit, lalu turun lagi.
 - `*.knee345.bak` (versi knee 345) tidak disertakan.
 
 ## Yang dijalankan (`runs/`)
 - Mode none, cpu, pbscaler, deepscaler2, patternscaler; skenario black_sale_vm100 dan knee_periodic_vm100;
-  3 ulangan. Mode berjalan berurutan (`tools/run-main.sh`); urutan ulangan diacak `scripts/run-batch.sh`
+  3 ulangan. Setelah itu knee_burst_vm100 dengan mode dan jumlah ulangan yang sama (`tools/run-burst.sh`,
+  seed 20261215). Mode berjalan berurutan (`tools/run-main.sh`); urutan ulangan diacak `scripts/run-batch.sh`
   dengan seed 20261214. Image patternscaler dibangun dengan `scripts/build-images.sh patternscaler`
   tepat sebelum mode-nya.
 - Folder ini diperbarui selama antrean berjalan (`tools/sync-hasil.sh`). Hanya run yang sudah punya

@@ -46,8 +46,8 @@ by.to_csv(os.path.join(out, "by_mode.csv"), index=False)
 
 now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 L = [f"# Hasil sementara VM 100 (knee 850)", "",
-     f"Dibuat otomatis oleh `tools/ringkas_knee850.py`, {now}. Run utama selesai: {len(df)} dari 30 "
-     "(black_sale_vm100 dan knee_periodic_vm100, 5 mode x 3 ulangan).", "",
+     f"Dibuat otomatis oleh `tools/ringkas_knee850.py`, {now}. Run selesai: {len(df)} dari 45 "
+     "(black_sale_vm100, knee_periodic_vm100, knee_burst_vm100; 5 mode x 3 ulangan).", "",
      "Pelanggaran = share request di jendela 1 menit dengan p90 klien > 200 ms (`p90viol_req_total`); "
      "jendela = jumlah jendela melanggar per ulangan. Load = median `host_load1` VM (6 vCPU).", ""]
 for p in PROFILES:
