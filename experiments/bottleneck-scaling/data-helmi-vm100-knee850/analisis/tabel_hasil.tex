@@ -1,0 +1,17 @@
+\begin{tabular}{llrrrr}
+\toprule
+Workload & Mode & Violation, median (min--max) & Pods & Errors (\%) & Load VM \\
+\midrule
+black\_sale & No scaling & 0.689 (0.687--0.717) & 10.0 & 0.034 & 1.42 \\
+ & HPA (CPU) & 0.606 (0.463--0.736) & 18.5 & 0.033 & 9.38 \\
+ & PBScaler & 0.543 (0.543--0.544) & 15.4 & 0.039 & 9.10 \\
+ & DeepScaler2 & 0.218 (0.166--0.529) & 15.8 & 0.033 & 4.38 \\
+ & PatternScaler & 0.469 (0.393--0.539) & 17.2 & 0.038 & 9.70 \\
+\midrule
+knee\_periodic & No scaling & 0.684 (0.681--0.692) & 10.0 & 0.015 & 1.62 \\
+ & HPA (CPU) & 0.141 (0.000--0.235) & 18.3 & 0.019 & 8.07 \\
+ & PBScaler & 0.087 (0.053--0.138) & 13.3 & 0.019 & 6.37 \\
+ & DeepScaler2 & 0.136 (0.087--0.221) & 17.9 & 0.017 & 5.56 \\
+ & PatternScaler & 0.085 (0.000--0.150) & 17.0 & 0.024 & 8.92 \\
+\bottomrule
+\end{tabular}

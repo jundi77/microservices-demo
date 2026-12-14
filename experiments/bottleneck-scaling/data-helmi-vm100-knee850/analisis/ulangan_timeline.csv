@@ -1,0 +1,11 @@
+profile,mode,rep,run,p90viol_req_total
+black_sale_vm100,none,r1,boutique-black_sale_vm100-none-20261214T054640Z-r1,0.689
+black_sale_vm100,cpu,r2,boutique-black_sale_vm100-cpu-20261214T074041Z-r2,0.606
+black_sale_vm100,pbscaler,r2,boutique-black_sale_vm100-pbscaler-20261214T100046Z-r2,0.543
+black_sale_vm100,deepscaler2,r3,boutique-black_sale_vm100-deepscaler2-20261214T115828Z-r3,0.218
+black_sale_vm100,patternscaler,r2,boutique-black_sale_vm100-patternscaler-20261214T144419Z-r2,0.469
+knee_periodic_vm100,none,r2,boutique-knee_periodic_vm100-none-20261214T063251Z-r2,0.684
+knee_periodic_vm100,cpu,r1,boutique-knee_periodic_vm100-cpu-20261214T091413Z-r1,0.141
+knee_periodic_vm100,pbscaler,r3,boutique-knee_periodic_vm100-pbscaler-20261214T105159Z-r3,0.087
+knee_periodic_vm100,deepscaler2,r2,boutique-knee_periodic_vm100-deepscaler2-20261214T133423Z-r2,0.136
+knee_periodic_vm100,patternscaler,r2,boutique-knee_periodic_vm100-patternscaler-20261214T155617Z-r2,0.085
