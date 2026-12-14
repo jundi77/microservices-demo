@@ -1,6 +1,6 @@
 # Hasil sementara VM 100 (knee 850)
 
-Dibuat otomatis oleh `tools/ringkas_knee850.py`, 2026-12-14 13:53 UTC. Run selesai: 22 dari 45 (black_sale_vm100, knee_periodic_vm100, knee_burst_vm100; 5 mode x 3 ulangan).
+Dibuat otomatis oleh `tools/ringkas_knee850.py`, 2026-12-14 14:23 UTC. Run selesai: 24 dari 45 (black_sale_vm100, knee_periodic_vm100, knee_burst_vm100; 5 mode x 3 ulangan).
 
 Pelanggaran = share request di jendela 1 menit dengan p90 klien > 200 ms (`p90viol_req_total`); jendela = jumlah jendela melanggar per ulangan. Load = median `host_load1` VM (6 vCPU).
 
@@ -20,4 +20,4 @@ Pelanggaran = share request di jendela 1 menit dengan p90 klien > 200 ms (`p90vi
 | none | 3 | 0.684 (0.681–0.692) | r1:9/18 r2:9/18 r3:9/18 | 10.0 | 0.015 | 1.62 |
 | cpu | 3 | 0.141 (0.000–0.235) | r1:2/18 r2:0/18 r3:3/18 | 18.3 | 0.019 | 8.07 |
 | pbscaler | 3 | 0.087 (0.053–0.138) | r1:2/18 r2:1/18 r3:1/18 | 13.3 | 0.019 | 6.37 |
-| deepscaler2 | 1 | 0.087 (0.087–0.087) | r3:1/18 | 19.6 | 0.017 | 5.56 |
+| deepscaler2 | 3 | 0.136 (0.087–0.221) | r1:3/18 r2:2/18 r3:1/18 | 17.9 | 0.017 | 5.56 |

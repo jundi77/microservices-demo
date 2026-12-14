@@ -1,9 +1,10 @@
 #!/bin/bash
-# knee_burst_vm100 (5 mode x 3 ulangan), dijalankan setelah antrean utama (run-main.sh) selesai.
+# knee_burst_vm100 (5 mode x 3 ulangan). Mulai setelah run-main.sh selesai DAN file ~/burst-go dibuat
+# (dibuat setelah analisis hasil antrean utama selesai).
 cd ~/microservices-demo/experiments/bottleneck-scaling
 export PATH=$PATH:$HOME/cloud2023/kubernetes/bin HOST_IP=192.168.18.60 NAMESPACE=boutique CLOUD2023_RESEARCH=$HOME/cloud2023/kubernetes/research
-echo "$(date '+%F %T') WAIT run-main.sh"
-while pgrep -f run-main.sh >/dev/null; do sleep 60; done
+echo "$(date '+%F %T') WAIT run-main.sh + ~/burst-go"
+while pgrep -f run-main.sh >/dev/null || [ ! -f ~/burst-go ]; do sleep 60; done
 MODES="none cpu pbscaler deepscaler2 patternscaler"
 if grep -q 'BUILD FAILED' ~/run-main.log; then MODES="none cpu pbscaler deepscaler2"; echo "$(date '+%F %T') patternscaler dilewati (build gagal)"; fi
 for MODE in $MODES; do
